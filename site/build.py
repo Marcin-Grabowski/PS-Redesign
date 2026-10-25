@@ -607,15 +607,12 @@ def home():
   </div>
 </section>'''
 
-    opinions = [('Konkretnie i bez lania wody. Po dwóch weekendach sama przygotowuję grafiki do sklepu.', 'Kursantka, Photoshop'),
-                ('Najbardziej przydało mi się przygotowanie plików do druku. Drukarnia nie odsyła już poprawek.', 'Absolwent, Grafika DTP'),
-                ('Zaczynałam od zera, a na koniec miałam gotowy render do portfolio. Zajęcia online bez problemów.', 'Kursantka, Blender 3D'),
-                ('Po roku miałam portfolio, z którym dostałam pierwszą pracę jako projektantka UI.', 'Absolwentka, Web Designer UI/UX'),
-                ('Małe grupy robią różnicę — prowadzący znał mój projekt i pomagał go dopracować.', 'Absolwent, Graphic Designer')]
-    stars = ''.join(svg(STAR, 'h-5 w-5 text-amber-400', stroke=False) for _ in range(5))
+    # PRODUCT.md: nie zmyślamy opinii — oznaczone miejsca na prawdziwe opinie z wizytówki Google szkoły
+    opinions = [('[OPINIA] Miejsce na prawdziwą opinię z wizytówki Google szkoły. Wkleić dosłownie, z imieniem autora.', '[Imię z opinii] · [kurs]')] * 5
+    stars = ''.join(svg(STAR, 'h-5 w-5 text-gray-300', stroke=False) for _ in range(5))
     cards = ''.join(f'''<article class="flex w-[411px] shrink-0 snap-start flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
-  <p class="flex gap-0.5" role="img" aria-label="Ocena 5 na 5">{stars}</p>
-  <blockquote class="mt-4 flex-1 text-lg leading-7 text-gray-800">„{t}”</blockquote>
+  <p class="flex gap-0.5" role="img" aria-label="[OCENA] do uzupełnienia">{stars}</p>
+  <blockquote class="mt-4 flex-1 text-lg leading-7 text-gray-800">{t}</blockquote>
   <div class="mt-6 flex items-center justify-between gap-4 border-t border-gray-100 pt-4"><p class="text-sm font-medium text-gray-900">{n}</p><span class="text-xs text-gray-500">Opinia z Google</span></div>
 </article>''' for t, n in opinions)
     reviews_html = f'''<section class="container-page py-20" data-carousel>
