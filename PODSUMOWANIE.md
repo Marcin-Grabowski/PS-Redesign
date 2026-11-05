@@ -22,6 +22,28 @@ Stan na 25.10.2026. Zebrane z 12 rozmów w projekcie.
 - Warstwy i sekcje mają nazwy według roli. Stopka jest wspólnym komponentem.
 - Jest krytyka hero podstrony Web Designer z propozycją skrócenia go o połowę.
 
+**Stan na 30.10.2026: 16 stron.**
+- **Strony:**
+  - Home, Kursy krótkie, Kurs krótki,
+  - 4 kursy roczne (Web Designer UI/UX, Grafika 3D, Grafika DTP, Graphic Designer),
+  - Jak się zapisać, Dofinansowanie, Dla firm, O szkole, Kadra, Prace absolwentów, Kontakt, Blog, Blog / Artykuł.
+- **Nawigacja:** każdy link z menu i stopki prowadzi do istniejącej ramki. Wyjątki:
+  - Formularz zapisu: jest sekcją na stronie kursu, nie osobną stroną,
+  - strony prawne: brak treści w repo.
+- **Nagłówek:**
+  - przycisk „Zapisz się”, na Dla firm „Zapytaj o szkolenie”,
+  - menu rozwijane Kurs, Zapisy i O nas są wypełnione według `copy-deck.md`.
+- **Ikony:**
+  - 22 ikony Material Symbols zaimportowane na stronę „icon”,
+  - lista: [docs/ikony-material-symbols.md](docs/ikony-material-symbols.md).
+- **Opinie:** w makiecie zostają zmyślone, zgodnie z decyzją z 30.10.
+- **Plan dnia:** [docs/superpowers/plans/2026-10-30-makieta-braki.md](docs/superpowers/plans/2026-10-30-makieta-braki.md).
+- **Do zrobienia:**
+  - wersja mobilna,
+  - stan „nabór zamknięty” na Home,
+  - linki prototypu między ramkami,
+  - zdjęcia prac (karty galerii mają ten sam obraz).
+
 ### Aplikacja `app/` (Next.js i shadcn)
 - Jest skonfigurowana i ma stronę Kontakt z formularzem w kolorach marki, z walidacją i zgodą RODO.
 
