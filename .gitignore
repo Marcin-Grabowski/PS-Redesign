@@ -17,3 +17,8 @@ next-env.d.ts
 # stan robocze narzędzi i kopie zapasowe
 .impeccable/
 .backup/
+
+# design files and tool output kept outside git
+*.fig
+.playwright-mcp/
+CLAUDE.local.md

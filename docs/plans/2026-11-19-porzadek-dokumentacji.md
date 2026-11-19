@@ -326,3 +326,21 @@ Uruchom: `ls ~/*.md 2>/dev/null; git worktree list; python3 scripts/sprawdz_docs
 Oczekiwane: brak plików projektu w `~`, jeden worktree (`main`), kod 0.
 
 - [ ] **Krok 4: Przekaż użytkownikowi instrukcję na dokumenty z aplikacji Claude.** Eksport do `docs/_do-przejrzenia/`, potem przyporządkowanie w nowej rozmowie, według tabeli w `docs/README.md`.
+
+---
+
+## Execution notes (2026-11-19)
+
+The owner changed one thing at the start of execution: folders, new files and header conventions are in English ("nikt nie pracuje w j. polskim"). Document content stays in its original language. The names used in this plan map as follows:
+
+| In this plan | As built |
+|---|---|
+| `strategia/`, `architektura/`, `audyty/`, `plany/`, `prompty/`, `referencje/`, `archiwum/`, `specyfikacje/`, `_do-przejrzenia/` | `strategy/`, `architecture/`, `audits/`, `plans/`, `prompts/`, `references/`, `archive/`, `specs/`, `_inbox/` |
+| `design-system/ikony/`, `design-system/kolory-grup/` | `design-system/icons/`, `design-system/group-colors/` |
+| `decyzje.md`, `figma-linki.md` | `decisions.md`, `figma-links.md` |
+| `kolory-figma-tailwind.md`, `architektura-strony.md`, `dla-firm-tresc.md` | `colors-figma-tailwind.md`, `site-architecture.md`, `for-business-content.md` |
+| audits / archive file names | `2026-11-16-audit-publishing-school.md`, `2026-11-16-social-proof-analysis.md`, `2026-11-17-audit-for-business-architecture.md`, `2026-10-25-summary.md`, `2026-11-05-design-system-plan.md`, `2026-11-05-gradient-*.md` (git date wins over PNG dates), `2026-11-16-body-colors-v4.md` |
+| `scripts/sprawdz_docs.py`, marker `sprawdz-docs: pomin` | `scripts/check_docs.py`, marker `check-docs: skip` |
+| `Typ: żywy/migawka/archiwum`, `Status: szkic/do przeglądu/zatwierdzony`, `Zastąpiony przez:`, `Uwagi:` | `Type: living/snapshot/archive`, `Status: draft/in review/approved`, `Superseded by:`, `Notes:` |
+
+Other deviations: `figma-dostepnosc.md` is a snapshot (it is a dated audit), not living. The checker also skips placeholder paths (`*`, `<…>`, `YYYY`) and the forbidden file names it warns about. `AGENTS.md` and new docs are written in English.
