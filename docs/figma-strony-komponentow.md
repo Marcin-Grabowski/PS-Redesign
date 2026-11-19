@@ -701,3 +701,72 @@ Ręczne ramki `feature-item` (ikona ✓ + tekst) zastąpione instancjami `List /
 | Card / Feature, Card / Course, Card / Review | `card.tsx` (+ `avatar.tsx`) |
 
 - Brak w kodzie (do zbudowania przy wdrożeniu): Switch, Radio, Alert, Pagination, Link (dziś klasy w `page.tsx`), Tabs, Link List.
+
+## Ikony 20 px jako komponenty (05.11.2026)
+
+- Grupy przygotowane przez użytkownika w sekcji „20px” zamienione na komponenty `20/<nazwa>`: calendar_month, alarm, location_on, keyboard_arrow_down, keyboard_arrow_up, chevron_right, check, paid, close_small (wektor wyśrodkowany w 20×20, kolor jak w ikonach 24 px).
+- Wszystkie ikony 24 px wyświetlane w 12–20 px podmienione na wersje 20 px: check 2404, calendar_month / alarm / location_on po 285, keyboard_arrow_down 129, chevron_right 26, keyboard_arrow_up 4. Usunięty wcześniej `20/check_small` → `20/check`.
+- Po podmianie przywrócone kolory znacznika: Checkbox / Icon (`color/text/on-brand`), List / Item check (`foreground`), soft (`primary`), solid (`primary-foreground`), Select / Item (`color/text/brand`); nadpisania ikon w instancjach wyczyszczone (≈3500 instancji odświeżonych), żeby dziedziczyły kolor i tryb Dark.
+- Brak wersji 20 px: `home` (Breadcrumb, Nav Link) — nadal pomniejszona 24 px.
+
+## Button Icon = Button (05.11.2026)
+
+Porównanie 30 wariantów Button Icon z Button (te same `variant`/`state`/`surface`): wymiary, promień 24, tła i obrysy były zgodne. Poprawione różnice:
+- ikona miała zawsze `color/icon/primary` (czarna także na magencie) → kolor ikony = kolor tekstu odpowiadającego wariantu Button (np. primary biała, secondary hover/active `color/text/on-brand`, disabled tokeny disabled);
+- cienie i focus skopiowane z Button (focus: poświata ring teal + odstęp);
+- `ghost`: ikona `color/text/primary` / `color/text/inverse`, hover `color/bg/muted`, active `color/neutral/200` (jasne tło), focus jak pozostałe (poświata zamiast obrysu);
+- właściwość `Icon` → `icon`.
+- **Button `variant=ghost`** (10 wariantów, jasne i ciemne tło) — style jak Button Icon ghost: tekst i ikony `color/text/primary` / `color/text/inverse`, hover `color/bg/muted` (ciemne: biel 15%), active `color/neutral/200` (ciemne: biel 10%), focus poświata ring teal. Siatka zestawu rozszerzona do 6 rzędów (primary, secondary, ghost × light, dark). W stanie focus bez tła dodane prawie przezroczyste wypełnienie (0,1%), żeby poświata się renderowała — także w Button Icon ghost.
+
+## Card / Body — jeden zestaw kart (05.11.2026)
+
+- Zestaw `Card / Body` (6308:40701): osie `type` = course | gallery | teacher | feature | step | highlight | review, `state` = default | hover; właściwości TEXT: `title`, `subtitle`, `description`, `meta`, `value`, `label`, `role`, `initials`. Wysokość kart HUG.
+- Przepięto 535 instancji najwyższego poziomu (Course 266, Gallery 84, Step 63, Teacher 30, Review 24, Highlight 18) i 70 zagnieżdżonych podmian (Feature 36, new 4, Step 30); własne teksty zachowane, domyślne teksty starych kart Step i Review przywrócone.
+- Usunięte: `Card / Course`, `Card / Gallery`, `Card / Teacher`, `Card / Feature`, `Card / new`, `Card / Step`, `Card / Highlight`, `Card` (Review).
+- Do zrobienia: styl `feature / hover` (obecnie = default), stany hover/open galerii (stara karta miała je, ale nie były używane).
+
+## Karty = ramka + Card / Body (05.11.2026, korekta)
+
+- Układ docelowy (decyzja użytkownika): osobne komponenty kart z zagnieżdżonym, wystawionym `Card / Body` — `Card / Course`, `Card / Gallery`, `Card / Feature` (state: default | hover), `Card / Review` (state), `Card / Teacher`, `Card / Step`, `Card / Highlight`. Ramka: bez tła i paddingu, stała szerokość, body FILL.
+- `Card / Body` odzyskał właściwości TEXT (zniknęły przy przywracaniu wersji).
+- Ekrany przepięte z `Card / Body` na karty: 485 instancji najwyższego poziomu + zagnieżdżone; teksty, widoczność i podmiany ikon zachowane (0 strat w weryfikacji). Bezpośrednich instancji `Card / Body` poza kartami: 0.
+- Poprzedni wpis (usunięcie starych kart) cofnięty przez użytkownika z historii wersji.
+
+## Badge white — tokeny (06.11.2026)
+
+- Nowe: `component/badge/white/{accent, on-accent, bg, fg, border}` → white, neutral/900, neutral/200, white, white (aliasy, scope i code syntax jak w `neutral`).
+- Default/secondary: tekst `on-accent` (17,9 / 14,2:1). Outline/ghost: tekst `fg` (biel) — tylko na ciemnym tle; na teal/700 4,45:1 (poniżej AA), na #B04090 5,3:1.
+
+## Badge — rozmiary (06.11.2026)
+
+- Nowa oś `size=sm | default` (66 wariantów). Typografia na skali Tailwinda (`text-xs/medium` 12/16).
+- `sm`: 20 px, px-2 py-0.5 (`padding/2`, `size/0-5`), gap 1 — jak `badge.tsx` (shadcn). `default`: 24 px, px-2 py-1 (`padding/1`) — Tailwind Plus.
+- 199 istniejących instancji → `size=sm` (wcześniej 36 px, text-sm regular). Kolory i tokeny bez zmian.
+- Kod: dopisać `size` w `badgeVariants` (`sm`: obecne klasy, `default`: `py-1 h-6`).
+
+## Cienie i siatki — bez Preline (06.11.2026)
+
+- Style `shadow/2xs … shadow/2xl` = skala Tailwind v4 (shadcn), dwuwarstwowe jak w CSS; zmienne Primitive `shadow/{offset-y,blur,spread}/<rozmiar>` + `-2` dla drugiej warstwy. Nowy `shadow/2xs`; nazwy stylów małymi literami.
+- 44 węzły z cieniem podpiętym wprost pod zmienne → style. Button, Button Icon, Paginacja → `shadow/xs` (jak shadcn); karty, zakładki, akordeon → `sm`; panele → `md`; menu/nakładki → `lg`.
+- Strona Cienie: nowa plansza „Cienie (Shadow)”; dokumentacja Preline ukryta jako `_archiwum / Preline shadows` (nieusunięta). Strona „Inne” nadal ma 130 stylów Preline (archiwum).
+- Siatki wg Tailwinda: mobile < md (768), `grid/tablet-768` md 768–1023 (było tablet-1024, próg 1199), desktop ≥ lg (1024; było 1200).
+
+## Semantic: magenta + neutral + statusy (10.11.2026, A-Design-system)
+
+- Teal zostaje wyłącznie w focus: `color/ring`, `color/ring-inverse`, shadcn `ring`, `component/*/focus`, `component/input/border-focus`.
+- Przepięte (19): `brand/secondary` → neutral/900; info (`text`, `bg`, `border`, `border-subtle`) → neutral/700, 100, 500, 300; `badge/info` → neutral/100, 800, 800, white; link secondary → neutral/700, hover/active magenta/600; link tertiary hover/active + ikony → magenta/600; `icon/secondary` → neutral/700, hover magenta/600, inverse neutral/300.
+- `color/brand/tertiary` (olive) bez zmian — nieużywany, do porządków.
+- Nadpisania koloru w instancjach ikon (14) przepięte ze zdalnych na lokalne tokeny.
+- Do zrobienia: `globals.css` (info, link secondary) i PS-Lo-Fi po przepięciu biblioteki.
+
+## A-Design-system — porządki przed zamknięciem (10.11.2026)
+
+- Decyzja A: biblioteka = komponenty. Sekcje → PS-Lo-Fi (tam są ich oryginały na stronie „Deskotop”). Strona sekcji w bibliotece zarchiwizowana jako `_archiwum (Sekcje → PS-Lo-Fi)`, komponenty z prefiksem `_` (poza publikacją, nic nie usunięte). `Section / Contact` (zbudowany wyłącznie z komponentów systemu) przeniesiony na nową stronę „Wzorce (Patterns)”.
+- Nazwy właściwości: Tabs `direction=Default` → `horizontal`; Body / Course `show email` → `show-email`; Textarea `show button` → `show-button`; Gallery / Grid `image=One…image8` → `1…8`; Carousel `Property 1` → `slide=1|2|3`; Numbers — usunięta oś `Property=Defloult`.
+- Opisy 162 ikon (nazwa Material Symbol, rozmiar, użycie, kod).
+- Usunięte palety Primitive `orange` i `yellow` (22 zmienne, 0 użyć).
+
+## Spis treści biblioteki i strona Sections w PS-Lo-Fi (10.11.2026)
+
+- A-Design-system: strony po angielsku w działach — 📘 Cover, 📖 Getting started, FOUNDATIONS (Colors, Typography, Spacing & Radius, Shadows, Grids, Icons), COMPONENTS (Accordion … Tabs), FORMS (Input & Textarea, Checkbox & Radio, Select, Switch), NAVIGATION (Anchor nav, Pagination), PATTERNS (Patterns), ARCHIVE (_archive). Nowe strony Cover, Getting started, Colors, Typography, Spacing & Radius, Grids — puste, do wypełnienia w Etapie 6.
+- PS-Lo-Fi: 30 komponentów sekcji przeniesionych z „Deskotop” na nową stronę „Sections”, w 14 grupach w kolejności strony WWW (Header → Footer). Instancje na ekranach zachowane.
