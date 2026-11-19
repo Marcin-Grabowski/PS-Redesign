@@ -26,6 +26,11 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 3. Hero: shorten it on course pages; move the Kontakt form higher.
 4. Materials from the owner: photos of student work, brand-book colours, enrolment dates.
 
+**Open since 2026-10-12, status not confirmed** (from the Marcin-OS notes in workspaces/client-publishing-school/CURRENT.md, outside this repo):
+- Course cards: show dates with month and year (today "23, 25, 28 i 29.09"); the variant was not chosen.
+- Icon tokens (colour, size, padding): waiting for approval.
+- Social proof copy: waiting for approval; see the [social proof analysis](audits/2026-11-16-social-proof-analysis.md) from 2026-11-16.
+
 ## Document map
 
 | Document | Type | Status | Answers |

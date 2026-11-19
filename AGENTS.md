@@ -21,6 +21,14 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Test the checker: `python3 -m unittest scripts/test_check_docs.py`
 - Download Material Symbols SVGs: `bash scripts/download-icons.sh` (add `design/icons/material-symbols --missing` for only the new ones)
 
+## Folders
+
+- `app/` — Next.js + shadcn app; code work happens here. Keep this path — 17 Figma component descriptions point to `app/components/ui/…`.
+- `prototype/` — static prototype; edit `build.py`, never the generated `.html`; one-off experiments go to `prototype/drafts/`.
+- `design/` — design inputs that are not docs: icon SVGs for Figma, visual references, exports for review. Local `.fig` copies stay outside git in `/Users/marcin/Work/PS-redesign/figma/`.
+- `docs/` — all documentation (rules below). `scripts/` — repo tooling.
+- The repo root holds only entry files (`AGENTS.md`, `README.md`, `PRODUCT.md`) and tool configs that must sit there (`.mcp.json`, `skills-lock.json`, `.claude/`, `.agents/`). Do not add a root `package.json`; the shadcn MCP runs via `npx`.
+
 ## Documents
 
 - Save documents only under `docs/`, in the folder for their content type (table in `docs/README.md`); never in `~` — scattered files in the home folder are why this structure exists.
@@ -48,7 +56,6 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Do not create `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the repo root (also not via `/init`) — any of them stops Claude Code from reading this file. `app/CLAUDE.md` is fine.
 - `app/` uses a Next.js version with breaking changes; read `app/AGENTS.md` before touching it.
 - `PRODUCT.md` must stay in the repo root — the impeccable skill reads it there, and code comments point to it.
-- `.fig` files are outside git, in `/Users/marcin/Work/PS-redesign/figma/`.
 - GitHub repos `kurs-ai` and `kurs-ai-repository` are not part of this project.
 
 ## Working habits

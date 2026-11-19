@@ -150,11 +150,14 @@ def check_instructions_file(root: Path) -> list[str]:
 
 
 def check_repo_root(root: Path) -> list[str]:
-    return [
+    problems = [
         f"{p.name}:0: markdown in repo root; move it to docs/"
         for p in sorted(root.glob("*.md"))
         if p.name not in ROOT_MD_ALLOWED and p.name not in FORBIDDEN_ROOT_FILES
     ]
+    if (root / "package.json").exists():
+        problems.append("package.json:0: npm package in repo root; dependencies belong in app/ (the shadcn MCP runs via npx)")
+    return problems
 
 
 CHECKS = [check_links, check_code_paths, check_old_names, check_headers,

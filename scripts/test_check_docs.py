@@ -116,6 +116,10 @@ class CheckDocsTest(unittest.TestCase):
         self.assertEqual(cd.check_repo_root(self.t.root), [])
         self.t.write("PODSUMOWANIE.md")
         self.assertEqual(len(cd.check_repo_root(self.t.root)), 1)
+        self.t.write("app/package.json", "{}")
+        self.assertEqual(len(cd.check_repo_root(self.t.root)), 1)
+        self.t.write("package.json", "{}")
+        self.assertEqual(len(cd.check_repo_root(self.t.root)), 2)
 
     def test_exclusions(self):
         for rel in ("node_modules/x/README.md", "app/AGENTS.md", ".claude/worktrees/w/README.md"):
