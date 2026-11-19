@@ -50,7 +50,7 @@ class CheckDocsTest(unittest.TestCase):
 
     def test_backtick_paths(self):
         self.t.write("docs/exists.md")
-        self.t.write("docs/a.md", "`docs/missing.md` `docs/exists.md` `copy-deck.md` `docs/figma-*.md` `docs/plans/<name>.md`\n")
+        self.t.write("docs/a.md", "`docs/missing.md` `docs/exists.md` `copy-deck.md` `docs/figma-*.md` `docs/plans/<name>.md` `.claude/CLAUDE.md`\n")
         problems = cd.check_code_paths(self.t.root)
         self.assertEqual(len(problems), 1)
         self.assertIn("docs/missing.md", problems[0])

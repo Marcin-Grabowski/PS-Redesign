@@ -1,0 +1,35 @@
+# Decisions
+
+Type: living
+Status: in review
+
+Every decision the project owner made, newest first. Add a row for each new decision; never delete a row — mark it `superseded → <date>` and add the new one. Sources in Polish are quoted as written.
+
+| Date | Area | Decision | Reason | Source | Status |
+|---|---|---|---|---|---|
+| 2026-11-19 | Docs | `AGENTS.md` is the only instructions file for Claude Code and Codex. No `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the repo root or in `PS-redesign/`. | One source for both tools; any root `CLAUDE.md` stops Claude Code from reading `AGENTS.md`. | Conversation 2026-11-19; [Claude Code memory docs](https://code.claude.com/docs/en/memory) | in force |
+| 2026-11-19 | Docs | Folders are named in English after the content type, never after the tool that produced the file. Default output paths of skills and plugins (e.g. `docs/superpowers/plans/`) are ignored. | Many skills and plugins are in use; nobody on the project works in Polish. | Conversation 2026-11-19 | in force |
+| 2026-11-19 | Docs | All project documents live in this repo under `docs/`; nothing in `~`. Sessions start in the repo folder. | Documents scattered across `~`, the repo and the Claude app were the reason for this cleanup. | Conversation 2026-11-19 | in force |
+| 2026-11-19 | Design system | One gradient: `bg/gradient`. The `banner-magenta-glow` and `overprint-tide` variants are archived; their PNG previews were deleted. | Figma already has one gradient. | Conversation 2026-11-19 | in force |
+| 2026-11-19 | Repo | `*.fig`, `.playwright-mcp/` and `CLAUDE.local.md` stay out of git. The Figma copy lives in `PS-redesign/figma/`. | 35 MB binary; browser tool output; local-only file. | Conversation 2026-11-19 | in force |
+| 2026-11-16 | Figma | Do not change the Figma file unless told to execute a specific part; write proposed changes into the relevant doc in `docs/`. Nothing is deleted without an approved list. | The owner approves changes before they are applied. | Claude memory `ps-lofi-design-system-plan`, 2026-11-16 | in force |
+| 2026-11-16 | Figma | The `HEADER` instance (80 px) ignores auto layout for the duration of the project. Reserve its height in the first section's top padding; same for `Section / Anchor nav`. | The header carries the mega-menu prototype overlay. | Claude memory `ps-lofi-header-ignores-auto-layout`; `design-system.md` ch. 11 | in force |
+| 2026-11-16 | Colours | Only the owner's `Semantic` variables. Every `shadcn` variable is replaced by a `Semantic` one; the `shadcn` collection is not exported and is removed after rebinding. External-library bindings (~780) are rebound to local variables of the same name; the Preline kit on archive pages stays untouched. | „chcę korzystać ze swoich kolorów, kolory shadcn mają być moimi”; parallel colour sources caused the variable mess. | Claude memory `ps-lofi-own-colors-over-shadcn`; `design-system.md` ch. 12 | in force |
+| 2026-11-16 | Colours | White page background, `#F5F5F5` (neutral/100) alternate surface. | Minimal set from plan v4, kept in v5. | `design-system.md`; [v4](archive/2026-11-16-body-colors-v4.md) | in force |
+| 2026-11-16 | Cards | Cards are a grey fill with no border and no shadow. | — | `design-system.md` ch. 10, decision 1 | in force |
+| 2026-11-16 | Cards | Cards on the gradient are white 15% with white text. | Same treatment the Dofinansowanie cards and accordion items already had. | `design-system.md` ch. 10, decision 5 | in force |
+| 2026-11-16 | Gradient | Dark sections that already have the gradient keep it (no "one gradient section per page" rule). | — | `design-system.md` ch. 10, decision 2 | in force |
+| 2026-11-16 | Theme | No dark mode is designed. | — | `design-system.md` ch. 10, decision 4 | in force |
+| 2026-11-16 | Rating | Rating stars are gold `amber/600`, contrast at least 4:1. | — | `design-system.md`, "Zmiany po Twoich decyzjach" | in force |
+| 2026-11-16 | Content | Enrolment for annual courses is open. | — | [Audit 2026-11-16](audits/2026-11-16-audit-publishing-school.md), "Przyjęte ustalenia" | in force |
+| 2026-11-16 | Content | Price 739 zł × 11 instalments = 8 129 zł is owner-supplied; the issue is only that the block also appears on the short-course page. | — | Audit 2026-11-16 | in force |
+| 2026-11-16 | Content | Fictional names and two demo portraits on mockup cards are intentional. | Mockup should look filled. | Audit 2026-11-16 | in force |
+| 2026-11-16 | Components | The gallery uses the component „Gallery uczniow” (`6706:54108`). | — | Audit 2026-11-16 | in force |
+| 2026-11-13 | Typography | Extend the owner's existing styles and variables; never build a parallel set; ask when in doubt. Roles only: `heading/h1–h4`, `subtitle` (20, Mobile 18), `body/md` (16), `body/sm` (14), `caption` (12), each with `/regular`, `/medium`, `/semibold`, `/bold` (caption: regular, medium) — 30 styles. No `label`, `body/lg` or `text-*`. | A duplicate typography set was created by mistake on 13.11 („teraz posiadam dwie takie same grupy”). | Claude memory `figma-rozszerzaj-istniejace` | in force |
+| 2026-11-10 | Naming | Design library (A-Design-system): pages and dividers in English only. Mockup file PS-Lo-Fi keeps „Polska nazwa (EnglishName)” until the owner decides otherwise. | — | Claude memory `figma-nazewnictwo`; [figma-nazewnictwo.md](design-system/figma/figma-nazewnictwo.md) | in force |
+| 2026-11-10 | Repos | GitHub repos `kurs-ai` and `kurs-ai-repository` are not part of this project. | Owner stated it. | Claude memory `repo-kurs-ai-nie-ten-projekt` | in force |
+| 2026-11-09 | Design system | Nothing from Preline (variables, styles, components, icons, docs). Replace leftovers with a local equivalent of the same value or an own element (e.g. Material Symbols). | The system must be self-contained and match the code (shadcn + Tailwind v4). | Claude memory `bez-preline` | in force |
+| 2026-11-03 | Naming | Preline kit dropped. Components named as in shadcn (`Accordion`, `Accordion / Item`); variant props lowercase (`variant=default/secondary/outline/ghost/link`, `size`, `state`, `surface`); toggles `show-<part>`. | Readable for designers and consistent with code in `app/`. | Claude memory `figma-nazewnictwo` | in force |
+| 2026-11-03 | Components | Section components are flat; nest only small shared elements (button, badge, accordion, card). | Nested panels block layout edits (e.g. max-width) in instances. | Claude memory `figma-plaskie-komponenty` | in force |
+| 2026-10-30 | Content | Testimonials and the „4.9 / 5.0 (ponad 280 opinii)” rating in the **Figma mockup** are made up; do not replace them with `[OPINIA]`. | „opinie mają być zmyślone” — the mockup must look filled. | Claude memory `makieta-opinie-zmyslone` | in force (Figma only) |
+| 2026-09-18 | Content | In **code** (`site/`, `app/`) no invented reviews or numbers; use `[OPINIA]` placeholders. | Trust; the page must not mislead. Applies alongside the Figma exception above. | [PRODUCT.md](../PRODUCT.md) | in force (code only) |
