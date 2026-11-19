@@ -18,7 +18,7 @@ Prototype of the new website for Publishing School, a computer-graphics school i
 | `app/` | Next.js + shadcn app |
 | `docs/` | All project documentation — see `docs/README.md` |
 | `scripts/` | Repo tooling, e.g. `check_docs.py` |
-| `ikony-material/` | Material Symbols SVG icons |
+| `design/` | Design inputs that are not docs: Material Symbols SVGs for Figma (`design/icons/material-symbols/`), visual references (`design/references/`) |
 
 ## Run
 

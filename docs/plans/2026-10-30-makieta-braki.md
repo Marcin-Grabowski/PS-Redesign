@@ -6,7 +6,7 @@
 
 **Podejście:** wszystkie zmiany w pliku Figma przez `use_figma` (Plugin API). Nowe podstrony powstają jako kopie istniejących ramek-szablonów, a treść pochodzi wyłącznie z repo. Brakujące ikony importujemy z Material Symbols jako komponenty w stylu już używanym w pliku.
 
-**Narzędzia:** Figma, plik `KEeYXa2v9EHcMh95C4xxpc`, sekcja „PS lo-fi” `3873:18430` (strona Work). Skills: `figma:figma-use` i `figma:figma-generate-design`. Ikony: Material Symbols Outlined, pobierane skryptem `docs/design-system/icons/pobierz-ikony.sh`.
+**Narzędzia:** Figma, plik `KEeYXa2v9EHcMh95C4xxpc`, sekcja „PS lo-fi” `3873:18430` (strona Work). Skills: `figma:figma-use` i `figma:figma-generate-design`. Ikony: Material Symbols Outlined, pobierane skryptem `scripts/download-icons.sh`.
 
 **Źródła:** `PRODUCT.md`, `copy-deck.md`, `prototype/*.html`, `docs/design-system/icons/ikony-material-symbols.md`, `docs/archive/2026-10-25-summary.md`.
 
@@ -53,11 +53,11 @@
 
 ### Zadanie 3: Ikony — pobranie, import, podmiana
 
-**Pliki:** `docs/design-system/icons/pobierz-ikony.sh`, `docs/design-system/icons/ikony-material-symbols.md` (sekcja D). Strona Figmy „icon” `464:32699`.
+**Pliki:** `scripts/download-icons.sh`, `docs/design-system/icons/ikony-material-symbols.md` (sekcja D). Strona Figmy „icon” `464:32699`.
 
 **Wzorzec:** ikony 24 px są w serii `5458:*` (np. `paid` `5458:36444`), ikony 48 px do Art-icon w serii `5460:*` (np. `computer` `5460:55615`). Nowe komponenty mają mieć ten sam rozmiar, nazwę równą nazwie Material Symbols i kolor przez fill wektora.
 
-- [ ] **Krok 1:** `bash docs/design-system/icons/pobierz-ikony.sh ikony-material --brakujace`. Oczekiwane: „Pobrano 22 ikon”.
+- [ ] **Krok 1:** `bash scripts/download-icons.sh design/icons/material-symbols --brakujace`. Oczekiwane: „Pobrano 22 ikon”.
 - [ ] **Krok 2:** zaimportować 22 SVG (`figma.createNodeFromSvg`) na stronę „icon” jako komponenty 24 px. 5 z nich (`history`, `verified`, `receipt_long`, `assignment`, `workspace_premium`) także w wersji 48 px. Zwrócić ID nowych komponentów.
 - [ ] **Krok 3:** podmienić 5 ikon (rozmiar 24, social-proof):
   - „Od 1998 roku” na 7 stronach: `calendar_month` → `history`,

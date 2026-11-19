@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Pobiera ikony Material Symbols Outlined (24 px) z listy docs/design-system/icons/ikony-material-symbols.md
-# do folderu ikony-material/ (outline) i ikony-material/fill/ (wersja wypełniona).
+# Downloads Material Symbols Outlined icons (24 px) listed in docs/design-system/icons/ikony-material-symbols.md
+# into design/icons/material-symbols/ (outline) and design/icons/material-symbols/fill/ (filled).
+# Usage: bash scripts/download-icons.sh [output-dir] [--missing]
 set -euo pipefail
-OUT="${1:-ikony-material}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="${1:-$ROOT/design/icons/material-symbols}"
 mkdir -p "$OUT/fill"
 BASE="https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web"
 ICONS=(
@@ -17,8 +19,8 @@ ICONS=(
   work account_balance savings handshake percent edit_document photo_camera forum contract
   event credit_card mark_email_read
 )
-if [[ "${2:-}" == "--brakujace" ]]; then
-  # tylko ikony, których nie ma jeszcze w pliku Figma
+if [[ "${2:-}" == "--missing" || "${2:-}" == "--brakujace" ]]; then
+  # only icons that are not in the Figma file yet
   ICONS=(
     history verified receipt_long assignment workspace_premium
     download videocam payments star_half groups work account_balance savings handshake
@@ -29,4 +31,4 @@ for n in "${ICONS[@]}"; do
   curl -fsSL "$BASE/$n/materialsymbolsoutlined/${n}_24px.svg" -o "$OUT/${n}.svg"
   curl -fsSL "$BASE/$n/materialsymbolsoutlined/${n}_fill1_24px.svg" -o "$OUT/fill/${n}.svg" || true
 done
-echo "Pobrano ${#ICONS[@]} ikon do $OUT/"
+echo "Downloaded ${#ICONS[@]} icons to $OUT/"

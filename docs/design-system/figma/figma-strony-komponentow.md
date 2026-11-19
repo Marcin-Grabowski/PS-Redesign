@@ -513,7 +513,7 @@ Tryb `Dark` włącza się na ramce sekcji albo na samym elemencie. Wtedy wszystk
 - Podglądu (zrzutu ekranu) nie udało się wykonać, bo połączenie z Figmą się zrywało. Sprawdzone tylko na wymiarach.
 
 **Ikony 20 px i znaczniki list (04.11.2026):**
-- Nowa sekcja `20px` na stronie Ikony: `20/check_small`, `20/close_small` (Material Symbols Outlined, rozmiar optyczny 20 px, grubsza linia niż pomniejszona ikona 24 px). Kolor `color/icon/primary`. Pliki SVG w `ikony-material/20/`.
+- Nowa sekcja `20px` na stronie Ikony: `20/check_small`, `20/close_small` (Material Symbols Outlined, rozmiar optyczny 20 px, grubsza linia niż pomniejszona ikona 24 px). Kolor `color/icon/primary`. Pliki SVG w `design/icons/material-symbols/20/`.
 - `List / Item`, typy `soft` i `solid`: ikona `24/check` w rozmiarze 16 px zastąpiona przez `20/check_small` (20 px w znaczniku 24 px). Kolory jak wcześniej: soft `primary`, solid `primary-foreground`.
 - Zmiany projektanta zostawione: znaczniki soft i solid jako zaokrąglone kwadraty, `check` w kolorze tekstu.
 - Ikony do treści list (do podmiany przez `icon`):
@@ -529,7 +529,7 @@ Tryb `Dark` włącza się na ramce sekcji albo na samym elemencie. Wtedy wszystk
 
 - **Ikony 20 px** (sekcja `20px`, Material Symbols, rozmiar optyczny 20):
   - `20/star` (pełna), `20/star_half`, `20/star_border` (pusta);
-  - SVG w `ikony-material/20/`.
+  - SVG w `design/icons/material-symbols/20/`.
 - **Tokeny:**
   - `color/rating/fill` = `amber/500` (najbliższy dawnemu #FFA100);
   - `color/rating/empty` = `neutral/300`.
@@ -624,7 +624,7 @@ Listy linków przygotowane przez użytkownika (domyślna i do stopki) leżały j
 - **Link tertiary (poprawka):** tekst, ikona i podkreślenie mają ten sam kolor: default `color/text/primary` → hover/active/focus teal/800 → disabled `color/text/disabled`. Tokeny `tertiary/icon*` aliasują tokeny tekstu.
 - **Switch** (strona „Przełącznik (Switch)”, zestaw 6269:38899): nowy komponent wg shadcn. `checked=false|true` × `state=default|hover|focus|disabled`; `label-start`, `label-end`, `show-label-start`, `show-label-end`. Tor 42×24: wył. shadcn `input`, wł. shadcn `primary`; hover neutral/500 / button primary hover; focus obwódka `color/ring` 2 px z odstępem 2 px; disabled 50% krycia. Aktywna etykieta `color/text/primary`, druga `color/text/muted`. 6 instancji w Cenniku podmienione (etykiety „Raty 0%” / „Jednorazowo za rok” zachowane). Stary komponent Preline usunięty.
 - **Pagination** (zestaw `Pagination / Item` 6269:41706, `Pagination / Ellipsis`, `Pagination`): numer strony 48×48 jak Button Icon; `state=default|hover|current|focus|disabled`, właściwość `label`; current = `color/brand/primary` + `color/text/on-brand`; poprzednia/następna = Button Icon ghost z chevronami. Stare ramki Preline (Pagination, Pagination Examples) usunięte — nie były używane poza stroną.
-- **Alert** (zestaw 6269:42930): `variant=default|info|success|warning|error`; `title`, `description`, `show-title`, `show-description`, `show-icon`. Tło `color/bg/<status>`, ramka `color/border/<status>-subtle`, ikona i tytuł `color/text/<status>`, opis `color/text/primary`, padding `padding/4`, promień `radius/lg`. Ikony: info, check_circle oraz nowe `24/warning` i `24/error` (Material Symbols, pliki w `ikony-material/24/`). Ikona zależy od wariantu (bez INSTANCE_SWAP — właściwość podmiany była wspólna dla wszystkich wariantów). Stary Alert Preline usunięty (0 instancji poza stroną).
+- **Alert** (zestaw 6269:42930): `variant=default|info|success|warning|error`; `title`, `description`, `show-title`, `show-description`, `show-icon`. Tło `color/bg/<status>`, ramka `color/border/<status>-subtle`, ikona i tytuł `color/text/<status>`, opis `color/text/primary`, padding `padding/4`, promień `radius/lg`. Ikony: info, check_circle oraz nowe `24/warning` i `24/error` (Material Symbols, pliki w `design/icons/material-symbols/24/`). Ikona zależy od wariantu (bez INSTANCE_SWAP — właściwość podmiany była wspólna dla wszystkich wariantów). Stary Alert Preline usunięty (0 instancji poza stroną).
 - **Accordion / Item:** oś `state=Default|Active` zamieniona na `open=false|true` + `state=default|hover|focus` (6 wariantów). Hover: podkreślenie tytułu. Focus: obwódka `color/ring` 2 px wokół nagłówka. Nowa właściwość `title` (TEXT) — istniejące tytuły zachowane.
 
 ## Zadanie 5 planu: formularze bez Preline (05.11.2026)

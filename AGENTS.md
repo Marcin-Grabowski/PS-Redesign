@@ -19,6 +19,7 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - App: `cd app && npm run dev` · `npm run lint` · `npm run typecheck`
 - Check docs: `python3 scripts/check_docs.py` (exit 0 = OK)
 - Test the checker: `python3 -m unittest scripts/test_check_docs.py`
+- Download Material Symbols SVGs: `bash scripts/download-icons.sh` (add `design/icons/material-symbols --missing` for only the new ones)
 
 ## Documents
 

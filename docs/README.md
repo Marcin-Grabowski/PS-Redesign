@@ -43,7 +43,6 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 | [audits/](audits/) | snapshot | — | What did each audit find on a given date? |
 | [plans/](plans/) | plan | — | Step-by-step plans, newest last. |
 | [prompts/](prompts/) | — | — | Reusable prompts for agents. |
-| [references/](references/) | images | — | Visual references (e.g. PKO menu). |
 | [archive/](archive/) | archive | — | Superseded docs; each names its replacement. |
 
 ## Where to save a new document
@@ -60,6 +59,8 @@ Pick the folder by what the document **is**, regardless of the skill, plugin or 
 | a Figma frame link | a row in `figma-links.md` | — | — |
 | content strategy or copy | `strategy/` | `topic.md` | `Type: living`, `Status: draft` |
 | a replaced document | `archive/` | `YYYY-MM-DD-topic.md` | `Type: archive`, `Superseded by: <path>` |
+| a design input: screenshot, visual reference, icon set, export for review | `../design/` (outside `docs/`) | `topic` | — |
+| code | `../app/` (Next.js) or `../prototype/` (static); a new codebase gets its own folder in the repo root | — | — |
 
 Rules:
 - Update an existing document instead of creating a duplicate.

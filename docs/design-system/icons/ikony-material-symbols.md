@@ -6,7 +6,7 @@ Status: in review
 Zestaw: **Material Symbols Outlined**, 24 px, weight 400, grade 0, fill 0 (w Art-icon z `Fill=Yes` wersja fill 1).
 Źródło: https://fonts.google.com/icons (Google, licencja Apache 2.0).
 Bezpośredni SVG: `https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web/<nazwa>/materialsymbolsoutlined/<nazwa>_24px.svg`
-Pobranie wszystkich naraz: `bash docs/design-system/icons/pobierz-ikony.sh`
+Pobranie wszystkich naraz: `bash scripts/download-icons.sh` (zapis do `design/icons/material-symbols/`)
 
 Inwentarz zrobiony 29.10.2026 na 11 stronach z sekcji „PS lo-fi” (3873:18430).
 
@@ -105,6 +105,6 @@ Wcześniej do pobrania — niepasujące, bo właściwej ikony nie było w pliku:
 Do pobrania — brakujące w pliku, potrzebne dla treści z listy C:
 `download`, `videocam`, `payments`, `star_half`, `groups`, `work`, `account_balance`, `savings`, `handshake`, `percent`, `edit_document`, `photo_camera`, `forum`, `contract`, `event`, `credit_card`, `mark_email_read`.
 
-Same te ikony pobierzesz poleceniem `bash docs/design-system/icons/pobierz-ikony.sh ikony-material --brakujace`.
+Same te ikony pobierzesz poleceniem `bash scripts/download-icons.sh design/icons/material-symbols --missing`.
 
-**02.11.2026:** dodane `content_copy` (6049:25710) i `info` (6049:25717), 24 px, w ramce „24px” na stronie „icon”. SVG w `ikony-material/` i `ikony-material/fill/`. Na stronie Kontakt `content_copy` stoi przy numerze konta, a `info` przy dopiskach w kartach z danymi (zamiast checkboxa i `workspace_premium`).
+**02.11.2026:** dodane `content_copy` (6049:25710) i `info` (6049:25717), 24 px, w ramce „24px” na stronie „icon”. SVG w `design/icons/material-symbols/` i `design/icons/material-symbols/fill/`. Na stronie Kontakt `content_copy` stoi przy numerze konta, a `info` przy dopiskach w kartach z danymi (zamiast checkboxa i `workspace_premium`).
