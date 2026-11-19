@@ -1,5 +1,8 @@
 # Plan: profesjonalny design system PS (stan na 05.11.2026)
 
+Type: archive
+Superseded by: ../design-system/design-system.md
+
 ## Do czego jest najbliżej
 
 Najbliższy wzorzec to **shadcn/ui na Tailwindzie**, z warstwą semantyczną nazwaną jak w **Atlassian i Polaris** oraz z komponentami formularzy pożyczonymi z kitu **Preline UI**.
@@ -31,7 +34,7 @@ Wniosek: fundament jest „Tailwind + shadcn”, a nazewnictwo semantyczne idzie
 Legenda: ✅ zrobione · 🟡 w toku · ⬜ do zrobienia.
 
 ### 1. Zasady i źródło prawdy 🟡
-- ✅ Spisane nazewnictwo: [figma-nazewnictwo.md](figma-nazewnictwo.md).
+- ✅ Spisane nazewnictwo: [figma-nazewnictwo.md](../design-system/figma/figma-nazewnictwo.md).
 - ⬜ Decyzja, gdzie mieszka prawda o tokenach. Proponuję: zmienne Figma → eksport do `app/app/globals.css`, żeby kod był odbiciem Figmy, a nie odwrotnie.
 - ⬜ Rozdzielenie plików: **biblioteka** (tokeny, komponenty, dokumentacja) i **makiety** (ekrany). Ekrany korzystają z opublikowanej biblioteki.
 - ⬜ Konwencja API komponentów, jedna dla wszystkich: `State`, `Variant`, `Size`, `Surface`, `Show …` (wielka litera, angielski).
@@ -107,7 +110,7 @@ Kolejność według listy stron, Alerty na końcu. Na każdej stronie:
 - Automatyczny eksport tokenów do `globals.css` (code syntax `var(--…)` w każdej zmiennej).
 
 ### 10. Publikacja i utrzymanie ⬜
-- Biblioteka publikowana z numerem wersji i notą zmian. Zalążek notatek już istnieje w `docs/figma-*.md`.
+- Biblioteka publikowana z numerem wersji i notą zmian. Zalążek notatek już istnieje w `docs/design-system/figma/figma-*.md`.
 - Zasada wycofywania: oznaczenie `_deprecated` → okres przejściowy → usunięcie po zerowym użyciu.
 - Proces zgłaszania zmian: kto proponuje, kto zatwierdza.
 - Mierniki: liczba odpiętych instancji, udział warstw z tokenami (dziś 85% wypełnień na ekranach), komponenty bez opisu.
@@ -122,7 +125,7 @@ Kolejność według listy stron, Alerty na końcu. Na każdej stronie:
 
 ## Stan 05.11.2026 — wersja 1.0 biblioteki
 
-Wykonane wg [planu dokończenia](superpowers/plans/2026-11-05-dokonczenie-design-systemu.md): zadania 1–9 (szczegóły w [figma-strony-komponentow.md](figma-strony-komponentow.md), dostępność w [figma-dostepnosc.md](figma-dostepnosc.md)).
+Wykonane wg [planu dokończenia](../plans/2026-11-05-dokonczenie-design-systemu.md): zadania 1–9 (szczegóły w [figma-strony-komponentow.md](../design-system/figma/figma-strony-komponentow.md), dostępność w [figma-dostepnosc.md](../design-system/figma/figma-dostepnosc.md)).
 
 Otwarte (wymagają decyzji lub działań poza API):
 - **Rozdzielenie plików** biblioteka / makiety i **publikacja biblioteki** — ręcznie w Figmie (API pluginów nie przenosi stron między plikami ani nie publikuje).

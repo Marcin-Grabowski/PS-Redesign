@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pobiera ikony Material Symbols Outlined (24 px) z listy docs/ikony-material-symbols.md
+# Pobiera ikony Material Symbols Outlined (24 px) z listy docs/design-system/icons/ikony-material-symbols.md
 # do folderu ikony-material/ (outline) i ikony-material/fill/ (wersja wypełniona).
 set -euo pipefail
 OUT="${1:-ikony-material}"

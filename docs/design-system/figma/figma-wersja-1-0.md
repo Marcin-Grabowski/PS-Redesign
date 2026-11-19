@@ -1,5 +1,7 @@
 # PS-Lo-Fi — nota wersji 1.0 (05.11.2026)
 
+Type: snapshot
+
 ## Nowe
 - Komponenty: Switch, Pagination (Item, Ellipsis), Alert, Textarea, Field, Checkbox (+ Checkbox / Icon, indeterminate), Radio, Select (+ Item, Content), Link List, Link `variant=tertiary`.
 - Tokeny: statusy `color/bg|border|text/{error,success,warning,info}` (+ `-subtle`), `component/input/*`, `component/link/tertiary/*`; style tekstu ról `heading/h1–h4`, `body/lg|md|sm`, `label`, `caption`.
@@ -22,5 +24,5 @@
 - Pola formularzy: stan `invalid` + `Field.show-error`.
 
 ## Publikacja (ręcznie)
-1. Assets → Publish library → opis: „1.0 — zob. docs/figma-wersja-1-0.md”.
+1. Assets → Publish library → opis: „1.0 — zob. docs/design-system/figma/figma-wersja-1-0.md”.
 2. Opcjonalnie: przenieść strony komponentów do osobnego pliku biblioteki, a ekrany zostawić w pliku makiet podłączonym do biblioteki.

@@ -33,7 +33,7 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 ## Capabilities and Constraints
 
 - Prototyp statyczny: `site/build.py` składa strony z komponentów, Tailwind CSS, interakcje w `site/assets/app.js`. Lo-fi makiety w katalogu głównym.
-- Treści: `copy-deck.md` (fakty z publishingschool.pl, stan na 15.09.2026).
+- Treści: `docs/strategy/copy-deck.md` (fakty z publishingschool.pl, stan na 15.09.2026).
 - Język strony: polski. Zwracamy się na „Ty”.
 - Informacje o dofinansowaniu są ogólne i wymagają zastrzeżenia, że nie są poradą prawną ani finansową.
 
@@ -45,7 +45,7 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 
 ## Evidence on Hand
 
-- Fakty, ceny, terminy, kontakt, numery rejestrów: `copy-deck.md`.
+- Fakty, ceny, terminy, kontakt, numery rejestrów: `docs/strategy/copy-deck.md`.
 - **Status projektu: nieoficjalna propozycja redesignu dla szkoły.** Szkoła nie dostarczyła materiałów. Nie wolno zmyślać: liczby absolwentów, opinii i testimoniali, wyników zatrudnienia, zdjęć kadry i sali, prac absolwentów. Tam, gdzie ich brak, używamy oznaczonych miejsc na materiały.
 
 ## Product Principles

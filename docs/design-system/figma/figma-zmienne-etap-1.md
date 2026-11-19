@@ -1,5 +1,7 @@
 # Zmienne Figma — etap 1 (26.10.2026)
 
+Type: snapshot
+
 Plik: [PS-Lo-Fi](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi). Zmiany w istniejących kolekcjach `Primitive` i `Semantic`. Identyfikatory zmiennych się nie zmieniły, więc podpięcia na ekranach i w komponentach zostały.
 
 ## Zmienione wartości
@@ -135,7 +137,7 @@ Każda grupa kursów ma trzy tokeny: `bg` (tło kafelka ikony i plakietki), `fg`
 | `color/category/web-i-ux` | magenta/100 | magenta/700 | magenta/500 | 6,2:1 |
 | `color/category/grafika-i-marketing` | orange/100 | orange/800 | orange/500 | 6,4:1 |
 
-Pierwsza wersja (tego samego dnia) miała DTP w olive i grafikę i marketing w nowej skali amber. Zamienione na popularne kolory kategorii (blue, orange) z istniejących skal Tailwinda — plansza: [kolory-grup/plansza.png](kolory-grup/plansza.png). Skala `color/amber/50–950` (kotwica `#D97706`) została w palecie, obecnie nieużywana.
+Pierwsza wersja (tego samego dnia) miała DTP w olive i grafikę i marketing w nowej skali amber. Zamienione na popularne kolory kategorii (blue, orange) z istniejących skal Tailwinda — plansza: [group-colors/plansza.png](../group-colors/plansza.png). Skala `color/amber/50–950` (kotwica `#D97706`) została w palecie, obecnie nieużywana.
 
 Podpięte: kafelki ikon w kartach kursów na Home (4 roczne + Blender) i na liście kursów krótkich (6 kart) oraz plakietki grup na dole kart.
 

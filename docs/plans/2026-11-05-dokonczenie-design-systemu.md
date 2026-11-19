@@ -4,11 +4,11 @@
 
 **Cel:** doprowadzić plik Figma PS-Lo-Fi (`KEeYXa2v9EHcMh95C4xxpc`) do stanu biblioteki bez zależności od Preline, ze spójnymi tokenami, wszystkimi komponentami przejrzanymi i zgodnością z kodem `app/`.
 
-**Podejście:** praca strona po stronie w Figmie przez Plugin API (`use_figma`), każda zmiana weryfikowana skryptem kontrolnym + zrzutem, opisana w changelogu `docs/figma-*.md`. Kod (`app/app/globals.css`) synchronizujemy z Figmą na końcu każdego etapu tokenów.
+**Podejście:** praca strona po stronie w Figmie przez Plugin API (`use_figma`), każda zmiana weryfikowana skryptem kontrolnym + zrzutem, opisana w changelogu `docs/design-system/figma/figma-*.md`. Kod (`app/app/globals.css`) synchronizujemy z Figmą na końcu każdego etapu tokenów.
 
 **Technologie:** Figma Plugin API (MCP), zmienne Figma (Primitive / Semantic / shadcn Light-Dark), Next.js + Tailwind v4 + shadcn w `app/`.
 
-**Źródło:** [docs/plan-design-systemu.md](../../plan-design-systemu.md) (kroki 1–10), [docs/figma-nazewnictwo.md](../../figma-nazewnictwo.md).
+**Źródło:** [docs/archive/2026-11-05-design-system-plan.md](../archive/2026-11-05-design-system-plan.md) (kroki 1–10), [docs/design-system/figma/figma-nazewnictwo.md](../design-system/figma/figma-nazewnictwo.md).
 
 ## Zasady globalne
 
@@ -39,7 +39,7 @@
 - [ ] Decyzja użytkownika: wariant A/B.
 - [ ] Przepiąć `color/icon/secondary*`, `component/link/secondary*` na wybrane wartości.
 - [ ] Kontrola: skrypt kontrastu (Python `cr()`) dla 15 wariantów × tła → 0 wyników < progu.
-- [ ] Zrzut sekcji Linki; wpis w `docs/figma-strony-komponentow.md`.
+- [ ] Zrzut sekcji Linki; wpis w `docs/design-system/figma/figma-strony-komponentow.md`.
 
 ### Zadanie 2: Tokeny — statusy, focus, component → semantic (krok 2)
 
@@ -94,7 +94,7 @@ Strony: 537:7300, 4205:43238, 4205:46563, 4205:48369, 4205:46884, 4205:49671, 42
 **Skille:** design:accessibility-review, web-design-guidelines.
 
 - [ ] Kontrast wszystkich komponentów na każdym `surface`, focus w każdym interaktywnym, cel dotyku ≥ 44 px (mobile) / ≥ 24 px (WCAG 2.5.8).
-- [ ] Raport w `docs/figma-dostepnosc.md`.
+- [ ] Raport w `docs/design-system/figma/figma-dostepnosc.md`.
 
 ### Zadanie 8: Synchronizacja z kodem i Code Connect (krok 9)
 
@@ -110,4 +110,4 @@ Strony: 537:7300, 4205:43238, 4205:46563, 4205:48369, 4205:46884, 4205:49671, 42
 
 - [ ] Szablon strony komponentu (przegląd, anatomia, warianty, kiedy używać, tokeny, dostępność) na każdej stronie.
 - [ ] Rozdzielenie: biblioteka vs makiety; publikacja wersji 1.0 z notą zmian.
-- [ ] Aktualizacja `docs/plan-design-systemu.md` — wszystkie kroki ✅.
+- [ ] Aktualizacja `docs/archive/2026-11-05-design-system-plan.md` — wszystkie kroki ✅.

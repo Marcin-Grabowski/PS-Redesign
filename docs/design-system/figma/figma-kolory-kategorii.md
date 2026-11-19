@@ -1,5 +1,8 @@
 # Kolory kategorii kursów rocznych (03.11.2026)
 
+Type: living
+Status: in review
+
 ## Walidacja propozycji
 
 | Propozycja | Kolor | Ocena |

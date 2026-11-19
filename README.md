@@ -11,7 +11,7 @@ Prototyp nowej strony szkoły grafiki komputerowej Publishing School.
 | `site/assets/tailwind.config.js` | Konfiguracja Tailwinda (font, promienie, cień) |
 | `site/assets/app.js` | Interakcje: menu, przełącznik ceny, filtry, zakładki, karuzela, galeria |
 | `*.html` w katalogu głównym | Wcześniejsze makiety lo-fi |
-| `copy-deck.md` | Teksty na strony |
+| `docs/strategy/copy-deck.md` | Teksty na strony |
 
 ## Uruchomienie
 

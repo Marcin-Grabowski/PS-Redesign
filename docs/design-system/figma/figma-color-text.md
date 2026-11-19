@@ -1,5 +1,8 @@
 # color/text — korekta (03.11.2026)
 
+Type: living
+Status: in review
+
 Plik: [PS-Lo-Fi](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi), kolekcja `Semantic`.
 
 ## Co było nie tak

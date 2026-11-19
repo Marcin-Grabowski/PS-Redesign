@@ -1,5 +1,8 @@
 # Porządkowanie stron komponentów
 
+Type: living
+Status: in review
+
 Plik: [PS-Lo-Fi](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi). Kolejność według listy stron. Alerty (`Alert`) zostawione na koniec.
 
 ## Akordeon (Accordion) — 03.11.2026

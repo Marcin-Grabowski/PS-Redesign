@@ -73,7 +73,7 @@ def check_code_paths(root: Path) -> list[str]:
     for path, rel, text in _md_files(root):
         for no, line in _lines(text):
             for token in CODE_RE.findall(line):
-                if "/" not in token:
+                if "/" not in token or any(c in token for c in "*<>…"):
                     continue
                 if not ((root / token).exists() or (path.parent / token).exists()):
                     problems.append(f"{rel}:{no}: missing path {token}")

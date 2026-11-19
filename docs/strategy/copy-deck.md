@@ -1,5 +1,8 @@
 # Copy deck: Publishing School (makiety lo-fi)
 
+Type: living
+Status: in review
+
 Teksty zamiast lorem ipsum dla wszystkich makiet. Fakty (ceny, godziny, terminy, nazwiska, adresy) pochodzą z publishingschool.pl, stan na 15.09.2026. Teksty marketingowe są napisane od nowa, nie skopiowane ze strony.
 
 **Odbiorca:** dorosły, 25–50 lat, pracuje albo szuka pracy, chce zdobyć konkretną umiejętność lub zmienić zawód. Boi się, że „nie da rady”, że „to za drogo” i że straci czas.

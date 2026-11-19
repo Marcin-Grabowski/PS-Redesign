@@ -1,5 +1,7 @@
 # Dostępność — audyt biblioteki PS-Lo-Fi (05.11.2026)
 
+Type: snapshot
+
 Zakres: wszystkie zestawy komponentów na 21 stronach komponentów („•  …”). Audyt skryptem (Plugin API) + ręczna weryfikacja wyników.
 
 ## Metoda

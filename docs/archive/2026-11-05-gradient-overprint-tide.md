@@ -1,5 +1,8 @@
 # Overprint Tide
 
+Type: archive
+Superseded by: ../design-system/design-system.md (one gradient: bg/gradient)
+
 Ruch zakłada, że kolor nie leży na powierzchni, tylko na nią nachodzi. Dwie farby spotykają się jak fale na płyciźnie i żadna nie wygrywa. Najwięcej dzieje się tam, gdzie się przenikają. W miejscu styku nie powstaje czerń, tylko trzeci, głęboki odcień, którego nie ma w żadnej z farb osobno. Dzieło buduje się z tej strefy przejścia, a nie z czystych barw.
 
 Przestrzeń jest prosta i spokojna. Jedno duże pole koloru zajmuje środek, a wokół niego jest szeroki, jasny margines w odcieniu papieru. To nie pusta przestrzeń, tylko miejsce, w którym oko odpoczywa. Pole nie ma ramy. Wyznaczają je znaczniki pasowania, takie jak na arkuszu drukarskim, celowo odsunięte od krawędzi. Kompozycja ma wyglądać jak próbna odbitka przed nakładem: ostatnia kontrola przed tym, co ostateczne. Każdy milimetr marginesu ma wyglądać na wymierzony z precyzją mistrza, po niezliczonych przymiarkach.

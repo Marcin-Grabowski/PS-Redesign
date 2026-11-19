@@ -1,5 +1,7 @@
 # Porządki w Figmie — etap 2 (01.11.2026)
 
+Type: snapshot
+
 Plik: [PS-Lo-Fi](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi). Sprawdzone wszystkie 47 stron.
 
 „Nieużywane” znaczy: nie jest podpięte do żadnej warstwy ani stylu i żaden używany token nie wskazuje na nie aliasem. Zmienne `prototype/*` pominięte celowo.

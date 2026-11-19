@@ -1,6 +1,9 @@
 # Gradient banera „magenta glow” — wersja z palety
 
-Odtworzenie układu światła z banera referencyjnego: poświata u góry pośrodku, lekko rozjaśniona lewa krawędź, ciemniejsze dno i prawy dolny róg. Użyte są wyłącznie prymitywy `magenta/*`. Podgląd: [banner-magenta-glow.png](banner-magenta-glow.png).
+Type: archive
+Superseded by: ../design-system/design-system.md (one gradient: bg/gradient)
+
+Odtworzenie układu światła z banera referencyjnego: poświata u góry pośrodku, lekko rozjaśniona lewa krawędź, ciemniejsze dno i prawy dolny róg. Użyte są wyłącznie prymitywy `magenta/*`. Podgląd usunięty 2026-11-19; obowiązujący gradient: `bg/gradient`, zob. `docs/design-system/design-system.md`.
 
 ## W Figmie
 
