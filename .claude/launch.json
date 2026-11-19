@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "makiety",
+      "name": "prototype",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "python3 -m http.server \"${PORT:-8765}\" --bind 127.0.0.1 --directory site"],
+      "runtimeArgs": ["-c", "python3 -m http.server \"${PORT:-8765}\" --bind 127.0.0.1 --directory prototype"],
       "port": 8765,
       "autoPort": true
     },

@@ -83,7 +83,7 @@ Palety `azure`, `violet` i `apricot` mają kroki 50–950. Spójność:
 
 Na tealu marki biały tekst ma tylko 2,6:1, dlatego pełna etykieta `info` ma ciemny tekst `teal/950` (5,2:1).
 
-**Kursy krótkie (z `site/build.py`) — proponowane przypisanie:**
+**Kursy krótkie (z `prototype/build.py`) — proponowane przypisanie:**
 
 | Kurs krótki | `color` |
 |---|---|

@@ -8,11 +8,11 @@
 
 **Narzędzia:** Figma, plik `KEeYXa2v9EHcMh95C4xxpc`, sekcja „PS lo-fi” `3873:18430` (strona Work). Skills: `figma:figma-use` i `figma:figma-generate-design`. Ikony: Material Symbols Outlined, pobierane skryptem `docs/design-system/icons/pobierz-ikony.sh`.
 
-**Źródła:** `PRODUCT.md`, `copy-deck.md`, `site/*.html`, `docs/design-system/icons/ikony-material-symbols.md`, `docs/archive/2026-10-25-summary.md`.
+**Źródła:** `PRODUCT.md`, `copy-deck.md`, `prototype/*.html`, `docs/design-system/icons/ikony-material-symbols.md`, `docs/archive/2026-10-25-summary.md`.
 
 ## Ograniczenia globalne
 
-- **Fakty:** tylko z `site/*.html`, `copy-deck.md` albo publishingschool.pl.
+- **Fakty:** tylko z `prototype/*.html`, `copy-deck.md` albo publishingschool.pl.
 - **Nic zmyślonego:** `PRODUCT.md` zabrania wymyślania liczby absolwentów, wyników zatrudnienia, prac absolwentów oraz zdjęć kadry i sali. Brakujące materiały oznaczamy `[PRACA]`, `[ZDJĘCIE]`. **Wyjątek (decyzja użytkownika 30.10):** opinie i ocena w makiecie mają być zmyślone, więc zadanie 1 cofnięte.
 - **Kadra:** imiona zmyślone, z inicjałem nazwiska i tytułem „mgr”. Portrety zostają placeholderami.
 - **Ramki stron:** szerokość 1440, w sekcji `3873:18430`, nazwy po polsku (np. „Kontakt”).
@@ -40,13 +40,13 @@
 
 **Interfejs:** sekcje `testimonials` (Home) i `reviews-carousel` (O szkole).
 
-- [ ] **Krok 1:** w każdej karcie opinii ustawić cytat „[OPINIA] Miejsce na prawdziwą opinię z wizytówki Google szkoły. Wkleić dosłownie, z imieniem autora.” (tekst z `site/index.html:177`). Podpis: „[IMIĘ] · [KURS]”.
-- [ ] **Krok 2:** ocenę „4.9 / 5.0 (ponad 280 opinii)” zamienić na „[OCENA] do uzupełnienia”. Gwiazdki szare (jak w `site/index.html:176`).
+- [ ] **Krok 1:** w każdej karcie opinii ustawić cytat „[OPINIA] Miejsce na prawdziwą opinię z wizytówki Google szkoły. Wkleić dosłownie, z imieniem autora.” (tekst z `prototype/index.html:177`). Podpis: „[IMIĘ] · [KURS]”.
+- [ ] **Krok 2:** ocenę „4.9 / 5.0 (ponad 280 opinii)” zamienić na „[OCENA] do uzupełnienia”. Gwiazdki szare (jak w `prototype/index.html:176`).
 - [ ] **Krok 3:** weryfikacja. Skan obu ramek na „opinia z Google”, „4.9” i „280” daje 0 trafień, zrzut sekcji pokazuje oznaczenia.
 
 ### Zadanie 2: Przycisk w nagłówku zgodny z PRODUCT.md
 
-**Stan:** 29.10 przycisk zmieniono na „Zapytaj o kurs” (według `site/*.html`). `PRODUCT.md` i `copy-deck.md` ustalają „Zapisz się”, zgodnie z zasadą nr 1 (ścieżka zapisu zawsze widoczna).
+**Stan:** 29.10 przycisk zmieniono na „Zapytaj o kurs” (według `prototype/*.html`). `PRODUCT.md` i `copy-deck.md` ustalają „Zapisz się”, zgodnie z zasadą nr 1 (ścieżka zapisu zawsze widoczna).
 
 - [ ] **Krok 1:** w instancjach `header` na wszystkich ramkach poza Dla firm ustawić etykietę `cta` na „Zapisz się”. Na Dla firm zostaje „Zapytaj o szkolenie”.
 - [ ] **Krok 2:** weryfikacja. Na 10 obecnych ramkach skan nagłówków daje 9 trafień „Zapisz się” i 1 „Zapytaj o szkolenie”. Nowe ramki z zadań 4–7 dziedziczą „Zapisz się” z szablonu.
@@ -70,7 +70,7 @@
 
 ### Zadanie 4: Podstrona Kontakt
 
-**Źródło:** `copy-deck.md` (sekcja „Kontakt”), `site/kontakt.html`. **Szablon:** ramka Kadra `5855:54646` (hero centered + jedna sekcja + cta-final).
+**Źródło:** `copy-deck.md` (sekcja „Kontakt”), `prototype/kontakt.html`. **Szablon:** ramka Kadra `5855:54646` (hero centered + jedna sekcja + cta-final).
 
 - [ ] **Krok 1:** zduplikować Kadrę, nazwać „Kontakt” i ustawić za Blogiem w sekcji.
 - [ ] **Krok 2:** treść hero:
@@ -87,7 +87,7 @@
 
 ### Zadanie 5: Podstrona Prace absolwentów
 
-**Źródło:** `site/prace-absolwentow.html`, `copy-deck.md` (menu: „Galeria portfolio”). Prac nie mamy, więc tylko oznaczone miejsca.
+**Źródło:** `prototype/prace-absolwentow.html`, `copy-deck.md` (menu: „Galeria portfolio”). Prac nie mamy, więc tylko oznaczone miejsca.
 
 - [ ] **Krok 1:** zduplikować Kadrę, nazwać „Prace absolwentów” i ustawić breadcrumb „Strona główna › O nas › Prace absolwentów” (albo 2 poziomy, jeśli hero ich nie ma, jak na Kadrze).
 - [ ] **Krok 2:** filtry kierunków takie jak na Kadrze: Wszyscy, DTP, Web i UX, Grafika 3D, Graphic Designer, Kursy krótkie.
@@ -96,7 +96,7 @@
 
 ### Zadanie 6: Trzy brakujące kursy roczne
 
-**Źródła:** `site/kurs-grafika-3d.html`, `site/kurs-grafika-dtp.html`, `site/kurs-graphic-designer.html`. **Szablon:** „Kurs roczny / Web Designer UI/UX” `4129:28137`.
+**Źródła:** `prototype/kurs-grafika-3d.html`, `prototype/kurs-grafika-dtp.html`, `prototype/kurs-graphic-designer.html`. **Szablon:** „Kurs roczny / Web Designer UI/UX” `4129:28137`.
 
 - [ ] **Krok 1:** zduplikować szablon 3 razy, nazwy „Kurs roczny / Grafika 3D”, „Kurs roczny / Grafika DTP”, „Kurs roczny / Graphic Designer”.
 - [ ] **Krok 2:** w każdej kopii podmienić teksty sekcji hero, audience, learning-outcomes, curriculum (moduły i godziny), career-paths, pricing i faq na treść z pliku kierunku. Breadcrumb „Strona główna › Kursy roczne › [kierunek]”.
@@ -104,7 +104,7 @@
 
 ### Zadanie 7: Artykuł bloga
 
-**Źródło:** `site/blog-artykul.html` („Jak zbudować pierwsze portfolio UX bez doświadczenia”). **Szablon:** ramka Blog `5385:23302` (hero) i sekcje tekstowe z O szkole.
+**Źródło:** `prototype/blog-artykul.html` („Jak zbudować pierwsze portfolio UX bez doświadczenia”). **Szablon:** ramka Blog `5385:23302` (hero) i sekcje tekstowe z O szkole.
 
 - [ ] **Krok 1:** nowa ramka „Blog / Artykuł”:
   - breadcrumb „Strona główna › Blog › Jak zbudować pierwsze portfolio UX…”,

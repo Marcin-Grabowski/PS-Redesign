@@ -32,7 +32,7 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 
 ## Capabilities and Constraints
 
-- Prototyp statyczny: `site/build.py` składa strony z komponentów, Tailwind CSS, interakcje w `site/assets/app.js`. Lo-fi makiety w katalogu głównym.
+- Prototyp statyczny: `prototype/build.py` składa strony z komponentów, Tailwind CSS, interakcje w `prototype/assets/app.js`.
 - Treści: `docs/strategy/copy-deck.md` (fakty z publishingschool.pl, stan na 15.09.2026).
 - Język strony: polski. Zwracamy się na „Ty”.
 - Informacje o dofinansowaniu są ogólne i wymagają zastrzeżenia, że nie są poradą prawną ani finansową.

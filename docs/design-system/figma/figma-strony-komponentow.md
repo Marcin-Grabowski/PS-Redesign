@@ -257,7 +257,7 @@ Razem 30 wariantów (3 × 5 × 2). Instancje w lightboxie galerii, karuzelach i 
 
 ## Karty (Card) — rozdzielenie, 04.11.2026
 
-`Card` był jednym komponentem z 8 różnymi kartami (`Type=…`). Po walidacji użycia na ekranach i w kodzie strony (`site/build.py`) jest 7 osobnych komponentów, każdy w swojej sekcji:
+`Card` był jednym komponentem z 8 różnymi kartami (`Type=…`). Po walidacji użycia na ekranach i w kodzie strony (`prototype/build.py`) jest 7 osobnych komponentów, każdy w swojej sekcji:
 
 | Komponent | Z czego | Instancje | Kod strony |
 |---|---|---|---|

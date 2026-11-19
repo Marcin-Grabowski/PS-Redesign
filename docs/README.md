@@ -3,7 +3,7 @@
 Type: living
 Status: in review
 
-Redesign of the Publishing School website. Mockups in Figma ([links](figma-links.md)), static prototype in `site/`, target app in `app/`. Product goals and audience: [PRODUCT.md](../PRODUCT.md). Owner decisions: [decisions.md](decisions.md).
+Redesign of the Publishing School website. Mockups in Figma ([links](figma-links.md)), static prototype in `prototype/`, Next.js app in `app/`. Product goals and audience: [PRODUCT.md](../PRODUCT.md). Owner decisions: [decisions.md](decisions.md).
 
 ## Project status (2026-11-19)
 
@@ -21,7 +21,7 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 - A03: main CTAs do not lead to the next step.
 
 **Open since 2026-10-25** ([summary](archive/2026-10-25-summary.md); items 1–2 there are closed):
-1. Choose the target implementation: `site/` or `app/`.
+1. Choose the target implementation: `prototype/` or `app/`.
 2. Audit fixes in code: mobile, contrast, keyboard support.
 3. Hero: shorten it on course pages; move the Kontakt form higher.
 4. Materials from the owner: photos of student work, brand-book colours, enrolment dates.

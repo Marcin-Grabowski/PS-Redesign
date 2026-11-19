@@ -14,10 +14,7 @@ Prototype of the new website for Publishing School, a computer-graphics school i
 
 | Path | Contents |
 |---|---|
-| `site/` | Desktop prototype built from the mockups (Tailwind CSS) |
-| `site/build.py` | Page generator: reusable components + page assembly |
-| `site/assets/tailwind.config.js` | Tailwind config (font, radii, shadow) |
-| `site/assets/app.js` | Interactions: menu, price toggle, filters, tabs, carousel, gallery |
+| `prototype/` | Static desktop prototype built from the mockups (Tailwind CSS); see `prototype/README.md` |
 | `app/` | Next.js + shadcn app |
 | `docs/` | All project documentation — see `docs/README.md` |
 | `scripts/` | Repo tooling, e.g. `check_docs.py` |
@@ -26,11 +23,11 @@ Prototype of the new website for Publishing School, a computer-graphics school i
 ## Run
 
 ```bash
-cd site && python3 build.py          # rebuild pages after changing components
-python3 -m http.server 8765          # from the repo root
+cd prototype && python3 build.py                     # rebuild pages after changing components
+python3 -m http.server 8765 --directory prototype    # from the repo root
 ```
 
-Site: http://localhost:8765/site/index.html
+Prototype: http://localhost:8765/index.html
 
 App: `cd app && npm run dev`
 
