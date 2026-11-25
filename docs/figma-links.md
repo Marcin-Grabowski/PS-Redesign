@@ -30,6 +30,10 @@ Node ids below come from the docs that reference them. Frame names are as writte
 | Kontakt | `6673:96478` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6673-96478) | audit 2026-11-16 |
 | Blog — lista | `5963:25309` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=5963-25309) | audit 2026-11-16 |
 | Blog — artykuł | `5385:23302` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=5385-23302) | audit 2026-11-16 |
+| Home mobile 360 (page Mobile) | `6999:87331` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6999-87331) | [audit mobile 2026-11-23](audits/2026-11-23-audit-mobile.md) |
+| Kurs krótki <wzór> - mobile (page Mobile) | `7056:22145` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=7056-22145) | audit mobile 2026-11-23 |
+| Wzór kursu rocznego - mobile (page Mobile) | `7056:24378` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=7056-24378) | audit mobile 2026-11-23 |
+| Home mobile (old, hero only, page Mobile) | `6999:76851` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6999-76851) | audit mobile 2026-11-23 |
 
 ## Sections
 
@@ -57,5 +61,9 @@ Node ids below come from the docs that reference them. Frame names are as writte
 | Lista kadry | `6747:47760` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6747-47760) | audit 2026-11-16 |
 | Lista prac | `6706:45764` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6706-45764) | audit 2026-11-16 |
 | Component „Gallery uczniow” | `6706:54108` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6706-54108) | audit 2026-11-16 |
+| Mobile 360 components (section „09 Mobile 360 (Home)”, page Mobile) | `6999:87536` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6999-87536) | audit mobile 2026-11-23 |
+| `Section / Hero / Mobile` (Type=Home, Centered) | `7047:21659` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=7047-21659) | audit mobile 2026-11-23 |
+| `Section / Footer` (breakpoint=desktop/mobile, state=expanded/collapsed/courses-open/enrolment-open), Sections page | `7058:12616` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=7058-12616) | audit mobile 2026-11-23 |
+| `Header / mobile` (state=closed/menu/mega-menu/submenu-zapisy) | `6999:45796` | [open](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Lo-Fi?node-id=6999-45796) | audit mobile 2026-11-23 |
 
 Node ids written without a link (e.g. `6903:39539` „Oferta dla firm=”, header `6788:31600`) are in [site-architecture.md](architecture/site-architecture.md). Add new links here when a doc starts referring to a frame.

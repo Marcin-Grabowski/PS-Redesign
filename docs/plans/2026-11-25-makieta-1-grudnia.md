@@ -3,6 +3,8 @@
 Type: plan
 Status: draft (do zatwierdzenia przez właściciela)
 
+> **25.11:** termin przesunięty na niedzielę 29.11, 20:00. Plan wykonawczy: [2026-11-25-makieta-29-listopada.md](2026-11-25-makieta-29-listopada.md).
+
 **Cel:** do wtorku 1 grudnia 2026 działająca makieta strony w kodzie (Codex / Claude Code), zacommitowana na GitHub (`origin/main`) i udostępniona na Vercel (root directory `app`).
 
 **Termin:** dziś środa 25.11, dostawa we wtorek 1.12. Są 6 dni robocze.

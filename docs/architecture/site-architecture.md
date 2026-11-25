@@ -8,39 +8,15 @@ Nic w Figmie nie zmieniono.
 
 ---
 
-## 1. Mapa strony (stan z ekranów + menu)
+## 1. Mapa strony
 
-```
-Strona główna (/)
-├── Kursy (/kursy)                                  header: Kursy ▾
-│   ├── Grafika 3D (/kursy/grafika-3d)              ekran: Wzór kursu rocznego
-│   ├── Web Designer UI/UX (/kursy/web-designer-ui-ux)
-│   ├── Grafika DTP (/kursy/grafika-dtp)
-│   ├── Graphic Designer (/kursy/graphic-designer)
-│   └── Kursy krótkie (/kursy-krotkie)              ekran: Lista kursów krótkich
-│       └── {kurs} (/kursy-krotkie/{slug})          ekran: Kurs krótki <wzór>
-├── Zapisy (/zapisy)                                header: Zapisy ▾
-│   ├── Jak się zapisać (/zapisy/jak-sie-zapisac)   ekran: Jak się zapisać
-│   ├── Formularz zapisu (/zapisy/formularz)        brak ekranu
-│   └── Dofinansowania (/zapisy/dofinansowania)     ekran: Dofinansowanie
-├── Dla firm (/dla-firm)                            ekran: Oferta dla firm (3 wersje)
-├── O szkole (/o-szkole)                            header: „O nas” ▾
-│   ├── Kadra (/o-szkole/kadra)                     ekran: Kadra
-│   ├── Prace absolwentów (/o-szkole/galeria)       ekran: Galeria
-│   └── Opinie (/o-szkole/opinie)                   brak ekranu
-├── Blog (/blog)                                    ekran: Blog <lista>
-│   └── {wpis} (/blog/{slug})                       ekran: Artykuł na bloga
-├── Kontakt (/kontakt)                              ekran: Kontakt
-└── Prawne: /polityka-prywatnosci, /rodo, /procedura-reklamacyjna
-```
-
-Głębokość: maks. 3 poziomy (Home → Kursy krótkie → kurs). Każda ważna strona jest w ≤ 2 kliknięciach. Struktura jest dobra, nie trzeba jej przebudowywać.
+Aktualna mapa strony (25.11.2026): [site-map.md](site-map.md). Stara mapa z adresami `/kursy/…`, `/zapisy/…` i `/o-szkole/…` jest nieaktualna; zostaje w historii gita. Rozdziały 2–5 poniżej to analiza z 17.11.
 
 ## 2. Nawigacja — niespójności
 
 | # | Problem | Gdzie | Propozycja |
 |---|---|---|---|
-| 1 | „O nas” w headerze, „O szkole” w stopce i w breadcrumbach | header vs stopka | Jedna nazwa: **O szkole** (pasuje do URL i treści) |
+| 1 | „O nas” w headerze, „O szkole” w stopce i w breadcrumbach | header vs stopka | Rozstrzygnięte 24.11.2026: **O nas** w headerze i stopce (decisions.md) |
 | 2 | „Dla firm” i „Kontakt” w stopce są w kolumnie **Zapisy** | stopka | Kolumna Zapisy: Jak się zapisać, Formularz, Dofinansowania. „Dla firm” i „Kontakt” do kolumny O szkole albo osobnej „Kontakt” |
 | 3 | „Dofinansowania” (stopka, menu) vs „Dofinansowanie” (ekran) | nazwy | Jedna forma: **Dofinansowanie** |
 | 4 | Brak ekranów: Formularz zapisu, Opinie, Kursy (przegląd /kursy) | menu prowadzi donikąd | Zaprojektować albo usunąć z menu. „Kursy” jako przycisk może otwierać tylko mega menu, wtedy /kursy nie jest potrzebne |

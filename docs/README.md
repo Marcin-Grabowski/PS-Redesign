@@ -38,7 +38,8 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 | [decisions.md](decisions.md) | living | in review | What did the owner decide, and why? |
 | [figma-links.md](figma-links.md) | living | in review | Where is a screen or section in Figma? |
 | [strategy/copy-deck.md](strategy/copy-deck.md) | living | in review | What copy and facts go on each page? |
-| [architecture/site-architecture.md](architecture/site-architecture.md) | living | in review | What is the site map and navigation, and what is wrong with it? |
+| [architecture/site-map.md](architecture/site-map.md) | living | in review | What pages, URLs, menus and breadcrumbs does the site have? |
+| [architecture/site-architecture.md](architecture/site-architecture.md) | living | in review | What was wrong with the old site map, navigation and the "Dla firm" page? |
 | [architecture/for-business-content.md](architecture/for-business-content.md) | living | in review | What content and order should the "Dla firm" page have? |
 | [design-system/design-system.md](design-system/design-system.md) | living | in review | Variables, colours, typography, spacing: rules and what was applied. |
 | [design-system/colors-figma-tailwind.md](design-system/colors-figma-tailwind.md) | living | in review | How Figma colour variables map to Tailwind v4 and shadcn names. |
