@@ -27,9 +27,7 @@ export const CATEGORY: Record<
   },
 }
 
-const SITE = "https://publishingschool.pl"
-
-/** Kursy roczne — opisy i narzędzia z site/build.py. */
+/** Kursy roczne — opisy i narzędzia z site/build.py. Linki prowadzą do szablonu /kurs/[slug]. */
 export const ANNUAL_COURSES = [
   {
     category: "3d",
@@ -37,7 +35,7 @@ export const ANNUAL_COURSES = [
     description:
       "Modelujesz i renderujesz w Blenderze, Cinema 4D i ZBrushu. Kończysz z portfolio 3D pod gry, reklamę i wizualizacje.",
     tools: ["Blender", "Cinema 4D", "Maya", "ZBrush", "Unity"],
-    href: `${SITE}/grafika-3d/`,
+    href: "/kurs/grafika-3d",
   },
   {
     category: "dtp",
@@ -45,7 +43,7 @@ export const ANNUAL_COURSES = [
     description:
       "Składasz książki, katalogi i opakowania w InDesignie. Uczysz się przygotowywać pliki, które drukarnia przyjmie bez poprawek.",
     tools: ["InDesign", "Photoshop", "Illustrator"],
-    href: `${SITE}/poligrafia-dtp/`,
+    href: "/kurs/grafika-dtp",
   },
   {
     category: "web",
@@ -53,7 +51,7 @@ export const ANNUAL_COURSES = [
     description:
       "Projektujesz w Figmie, budujesz strony w WordPressie i Webflow, kodujesz w HTML i CSS. Nie potrzebujesz doświadczenia.",
     tools: ["Figma", "WordPress", "Webflow", "HTML", "CSS"],
-    href: `${SITE}/web-design/`,
+    href: "/kurs/web-designer-ui-ux",
   },
   {
     category: "marketing",
@@ -61,7 +59,7 @@ export const ANNUAL_COURSES = [
     description:
       "Projektujesz kampanie, logo i rolki do internetu i druku, a teksty reklamowe piszesz z pomocą AI.",
     tools: ["Photoshop", "Illustrator", "InDesign", "After Effects", "CapCut"],
-    href: `${SITE}/grafika-reklamowa/`,
+    href: "/kurs/graphic-designer",
   },
 ] as const satisfies readonly {
   category: CategoryKey

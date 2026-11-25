@@ -53,25 +53,27 @@ export const CONTACT = {
 
 /** Odnośniki do aktualnej strony szkoły (strony tej aplikacji jeszcze nie istnieją). */
 export const LINKS = {
+  /** Katalog kursów krótkich — na razie w aktualnej stronie szkoły. */
+  shortCourses: `${SITE}/najblizsze-kursy-2/`,
   privacy: `${SITE}/polityka-prywatnosci/`,
   complaints: `${SITE}/procedura-reklamacyjna/`,
   nav: [
-    { label: "Kurs", href: `${SITE}/najblizsze-kursy-2/` },
-    { label: "Zapisy", href: `${SITE}/rekrutacja/` },
+    { label: "Kurs", href: "/#kursy-roczne" },
+    { label: "Zapisy", href: "/jak-sie-zapisac" },
     { label: "Dla firm", href: "/kontakt#formularz" },
     { label: "O szkole", href: `${SITE}/o-szkole/` },
     { label: "Blog", href: `${SITE}/blog/` },
   ],
   footer: {
     Kursy: [
-      { label: "Grafika 3D", href: `${SITE}/grafika-3d/` },
-      { label: "Web designer UI/UX", href: `${SITE}/web-design/` },
-      { label: "Grafika DTP", href: `${SITE}/poligrafia-dtp/` },
-      { label: "Grafik reklamy", href: `${SITE}/grafika-reklamowa/` },
+      { label: "Grafika 3D", href: "/kurs/grafika-3d" },
+      { label: "Web designer UI/UX", href: "/kurs/web-designer-ui-ux" },
+      { label: "Grafika DTP", href: "/kurs/grafika-dtp" },
+      { label: "Grafik reklamy", href: "/kurs/graphic-designer" },
       { label: "Kursy krótkie", href: `${SITE}/najblizsze-kursy-2/` },
     ],
     Rekrutacja: [
-      { label: "Jak się zapisać", href: `${SITE}/rekrutacja/` },
+      { label: "Jak się zapisać", href: "/jak-sie-zapisac" },
       { label: "Dofinansowanie kursów", href: `${SITE}/dofinansowania/` },
     ],
     "O nas": [
