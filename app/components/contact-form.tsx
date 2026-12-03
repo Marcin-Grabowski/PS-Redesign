@@ -23,6 +23,16 @@ import {
   type ContactFormState,
 } from "@/lib/contact"
 
+// nazwy pól w podsumowaniu błędów, takie same jak etykiety
+const FIELD_LABELS: Record<ContactField, string> = {
+  imie: "Imię i nazwisko",
+  email: "E-mail",
+  telefon: "Telefon",
+  firma: "Firma",
+  wiadomosc: "Wiadomość",
+  zgoda: "Zgoda",
+}
+
 function Hint({ children }: { children: React.ReactNode }) {
   return <span className="font-normal text-muted-foreground">{children}</span>
 }
@@ -34,6 +44,7 @@ export function ContactForm() {
   )
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
+  const summaryRef = useRef<HTMLDivElement>(null)
   // błąd znika, gdy użytkownik zaczyna poprawiać dane pole (stan dotyczy jednego wyniku wysyłki)
   const [editedState, setEditedState] = useState<{
     forState: ContactFormState
@@ -42,11 +53,7 @@ export function ContactForm() {
   const edited = editedState.forState === state ? editedState.fields : {}
 
   useEffect(() => {
-    if (state.status === "error") {
-      formRef.current
-        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-        ?.focus()
-    }
+    if (state.status === "error") summaryRef.current?.focus()
     if (state.status === "success") successRef.current?.focus()
   }, [state])
 
@@ -63,15 +70,16 @@ export function ContactForm() {
           Dziękujemy za wiadomość
         </h3>
         <p className="text-sm text-foreground">
-          Potwierdzenie przyjdzie e-mailem. Odpowiemy najpóźniej następnego dnia
-          roboczego. Jeśli sprawa jest pilna, zadzwoń:{" "}
+          {/* TODO: wysyłka potwierdzenia e-mailem wymaga dostawcy poczty (kontakt/actions.ts) */}
+          Potwierdzenie wysłaliśmy na Twój e-mail. Jeśli sprawa jest pilna,
+          zadzwoń:{" "}
           <a
             href={CONTACT.phones[0].href}
             className="font-medium text-accent-foreground underline underline-offset-4"
           >
             {CONTACT.phones[0].label}
-          </a>{" "}
-          ({CONTACT.phoneHours}).
+          </a>
+          , codziennie od 9:00 do 20:00.
         </p>
       </div>
     )
@@ -81,9 +89,20 @@ export function ContactForm() {
   const touch = (f: ContactField) => () =>
     setEditedState({ forState: state, fields: { ...edited, [f]: true } })
   const v = state.values
+  const invalid = (Object.keys(state.errors) as ContactField[]).map((f) => FIELD_LABELS[f])
 
   return (
     <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-6">
+      {state.status === "error" && invalid.length > 0 && (
+        <div
+          ref={summaryRef}
+          tabIndex={-1}
+          className="rounded-lg border border-destructive/40 p-4 outline-none focus-visible:ring-2 focus-visible:ring-destructive/40"
+        >
+          <FieldError>Popraw pola, żeby wysłać formularz: {invalid.join(", ")}.</FieldError>
+        </div>
+      )}
+
       {/* pole-pułapka dla botów, ukryte przed ludźmi i czytnikami ekranu */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="strona_www">Nie wypełniaj tego pola</label>
@@ -94,7 +113,7 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <Field data-invalid={!!err("imie")}>
             <FieldLabel htmlFor="imie">
-              Imię i nazwisko <Hint>(wymagane)</Hint>
+              Imię i nazwisko
             </FieldLabel>
             <Input
               id="imie"
@@ -110,9 +129,29 @@ export function ContactForm() {
             <FieldError id="imie-error">{err("imie")}</FieldError>
           </Field>
 
+          <Field>
+            <FieldLabel htmlFor="firma">
+              Firma <Hint>(opcjonalnie)</Hint>
+            </FieldLabel>
+            <Input
+              id="firma"
+              name="firma"
+              autoComplete="organization"
+              defaultValue={v.firma}
+              placeholder="np. Przykładowa sp. z o.o."
+              aria-describedby="firma-hint"
+              className="h-11"
+            />
+            <FieldDescription id="firma-hint">
+              Jeśli pytasz o kurs dla zespołu albo fakturę na firmę.
+            </FieldDescription>
+          </Field>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
           <Field data-invalid={!!err("email")}>
             <FieldLabel htmlFor="email">
-              E-mail <Hint>(wymagane)</Hint>
+              E-mail
             </FieldLabel>
             <Input
               id="email"
@@ -128,19 +167,16 @@ export function ContactForm() {
             />
             <FieldError id="email-error">{err("email")}</FieldError>
           </Field>
-        </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
           <Field data-invalid={!!err("telefon")}>
             <FieldLabel htmlFor="telefon">
-              Telefon <Hint>(wymagane)</Hint>
+              Telefon <Hint>(opcjonalnie)</Hint>
             </FieldLabel>
             <Input
               id="telefon"
               name="telefon"
               type="tel"
               autoComplete="tel"
-              required
               defaultValue={v.telefon}
               onChange={touch("telefon")}
               aria-invalid={!!err("telefon")}
@@ -148,38 +184,27 @@ export function ContactForm() {
               className="h-11"
             />
             <FieldDescription id="telefon-hint">
-              Oddzwonimy, jeśli wolisz rozmowę.
+              Podaj, jeśli wolisz rozmowę telefoniczną.
             </FieldDescription>
             <FieldError id="telefon-error">{err("telefon")}</FieldError>
           </Field>
-
-          <Field>
-            <FieldLabel htmlFor="firma">
-              Nazwa firmy <Hint>(opcjonalnie)</Hint>
-            </FieldLabel>
-            <Input
-              id="firma"
-              name="firma"
-              autoComplete="organization"
-              defaultValue={v.firma}
-              className="h-11"
-            />
-            <FieldDescription>Jeśli pytasz o kurs dla zespołu.</FieldDescription>
-          </Field>
         </div>
 
-        <Field>
-          <FieldLabel htmlFor="wiadomosc">
-            Wiadomość <Hint>(opcjonalnie)</Hint>
-          </FieldLabel>
+        <Field data-invalid={!!err("wiadomosc")}>
+          <FieldLabel htmlFor="wiadomosc">Wiadomość</FieldLabel>
           <Textarea
             id="wiadomosc"
             name="wiadomosc"
             rows={5}
+            required
             defaultValue={v.wiadomosc}
-            placeholder="Napisz, który kurs Cię interesuje albo o co chcesz zapytać."
+            onChange={touch("wiadomosc")}
+            aria-invalid={!!err("wiadomosc")}
+            aria-describedby={err("wiadomosc") ? "wiadomosc-error" : undefined}
+            placeholder="np. Który kurs wybrać na początek?"
             className="min-h-32"
           />
+          <FieldError id="wiadomosc-error">{err("wiadomosc")}</FieldError>
         </Field>
 
         <Field orientation="horizontal" data-invalid={!!err("zgoda")}>
@@ -195,8 +220,8 @@ export function ContactForm() {
           <div className="flex flex-col gap-1">
             <FieldLabel htmlFor="zgoda" className="font-normal">
               <span className="leading-snug">
-                Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi
-                zgłoszenia. Szczegóły w{" "}
+                Wyrażam zgodę na przetwarzanie moich danych osobowych przez
+                Publishing School w celu odpowiedzi na wiadomość. Szczegóły w{" "}
                 <a
                   href={LINKS.privacy}
                   target="_blank"
@@ -206,7 +231,7 @@ export function ContactForm() {
                   polityce prywatności
                   <span className="sr-only"> (otwiera się w nowej karcie)</span>
                 </a>
-                . <Hint>(wymagane)</Hint>
+                .
               </span>
             </FieldLabel>
             <FieldError id="zgoda-error">{err("zgoda")}</FieldError>
@@ -217,11 +242,10 @@ export function ContactForm() {
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={pending} className="h-11 px-6">
           <SendIcon data-icon="inline-start" aria-hidden="true" />
-          {pending ? "Wysyłanie…" : "Wyślij"}
+          {pending ? "Wysyłanie…" : "Wyślij wiadomość"}
         </Button>
         <p className="text-sm text-muted-foreground">
-          Potwierdzenie przyjdzie e-mailem. Odpowiadamy najpóźniej następnego dnia
-          roboczego.
+          Telefon odbieramy codziennie od 9:00 do 20:00.
         </p>
       </div>
     </form>

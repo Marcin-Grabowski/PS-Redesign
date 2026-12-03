@@ -5,6 +5,37 @@ Status: in review
 
 Redesign of the Publishing School website. Mockups in Figma ([links](figma-links.md)), static prototype in `prototype/`, Next.js app in `app/`. Product goals and audience: [PRODUCT.md](../PRODUCT.md). Owner decisions: [decisions.md](decisions.md).
 
+## Plan prac — makieta na nd 29.11, 20:00
+
+**Cel:** wszystkie podstrony z [mapy strony](architecture/site-map.md) w Figmie (desktop 1440 i mobile 360) oraz makieta w kodzie na Vercelu. Szczegóły zadań i warunki „gotowe”: [plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-25-makieta-29-listopada.md). Zrobione zadanie oznacz ✓ przy numerze.
+
+**Decyzje właściciela (blokery)**
+
+| # | Decyzja | Do kiedy |
+|---|---|---|
+| D1 ✓ | Next.js 16.4.0 → 16.4.6. Bez tego nie ma builda, testów w przeglądarce ani Vercela | zdecydowane i wykonane 29.11 |
+| D2 | Push `main` na GitHub, razem z audytami z 23–24.11 | na polecenie właściciela |
+| D3 | Projekt na Vercelu, root `app` | sob 28.11, 12:00 |
+| D4 | Akceptacja hero kursu na desktopie. Bez niej mobile kursów nie dostaje zmian | pt 27.11 |
+| D5 ✓ | Termin Blendera; `sekretariat@` czy `krystyna@`; „Nabór 2026/27 trwa” | zdecydowane: termin 28.11, nabór trwa i sekretariat@ 29.11 |
+| D6 | Która ramka „Kurs krótki <wzór> - mobile” zostaje: `7056:22145` czy `7107:48181` | pt 27.11 |
+| D7 | Która wersja „Dla firm” zostaje: `6511:53973` czy `6903:39539` | pt 27.11 |
+
+**Harmonogram**
+
+| Kiedy | Figma | Kod |
+|---|---|---|
+| śr 25.11 | decyzje D1–D7 | C1 sprawdzanie linków |
+| czw 26.11 | F1 lista kursów krótkich · F2 Jak się zapisać, mobile · F3 Kontakt, mobile | C0 Next.js 16.4.6 · C2 adresy kursów · C3 `/rekrutacja/` |
+| pt 27.11 | F4 kurs roczny, mobile · F5 kurs krótki, mobile · F6 poprawki wzorów kursów · F7 Dofinansowanie, mobile | C4 16 kursów krótkich i `/kursy-krotkie/` · C5 nagłówek i stopka |
+| sob 28.11 | F8 Dla firm, desktop · F9 Dla firm, mobile · F10 O szkole, mobile · F11 Kadra, mobile | C6 360/1440 i dostępność |
+| nd 29.11 do 16:00 | F12 Galeria, mobile · F13 Blog – lista · F14 Blog – artykuł · F15 Blog, mobile | — |
+| nd 29.11, 16–20 | F16 strony pomocnicze (prawna, 404, „Dziękujemy”) | R1 dokumentacja · sprawdzenie końcowe |
+
+R2 (push i Vercel) — tylko na polecenie właściciela, bez stałego terminu.
+
+**Przed startem strony (polecenie właściciela 29.11):** podłączyć wysyłkę e-maili formularza (`app/app/kontakt/actions.ts`, TODO). Potwierdzenia w `Contact form` i w kodzie mówią „Potwierdzenie wysłaliśmy na Twój e-mail”, a dziś nic nie jest wysyłane.
+
 ## Project status (2026-11-19)
 
 **Figma — applied on 2026-11-16** ([design-system.md](design-system/design-system.md) ch. 14): corner radii unified, section spacing (7 `spacing/*` variables, four padding patterns, 4-pt grid in components), all planned colour variables added to `Semantic`.

@@ -11,9 +11,9 @@ Polski z ogonkami tam, gdzie nazwę czyta człowiek. ASCII, zwykle po angielsku,
 
 | Co | Jak nazywać | Przykład |
 |---|---|---|
-| Strony pliku | po polsku, w nawiasie nazwa komponentu z kodu | `•   Przyciski (Button)` |
+| Strony pliku (od 30.11.2026) | po angielsku, sama nazwa rodzaju komponentu, bez kropki i nawiasu | `Button`, `Anchor nav` |
 | Status strony | po kropce na końcu: `· nowe`, `· do poprawy`, `· do zrobienia`, `· pusta` | `•   Paginacja (Pagination) · do poprawy` |
-| Grupy stron | wielkimi literami z linią | `FORMULARZE – PODSTAWOWE ━━━━` |
+| Grupy stron (od 30.11.2026) | po angielsku, wielkimi literami z linią | `COMPONENTS ━━━━` |
 | Separatory | `———` | |
 | Sekcje (`SECTION`) na płótnie | `Sekcja: polska nazwa (nazwa z kodu)` | `Sekcja: Cennik (Pricing)` |
 | Ekrany (ramki 1440) | po polsku, jak tytuł strony w serwisie | `Dofinansowanie`, `Kurs roczny / Grafika 3D` |

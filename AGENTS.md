@@ -44,9 +44,10 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Do not delete files, layers, variables or collections without an approved list — deleted Figma nodes and files outside git do not come back.
 - Colours: only the owner's `Semantic` variables; no shadcn default colours and no new roles with shadcn names — parallel colour sources caused the variable mess.
 - Nothing from Preline — the system must be self-contained and match the code (shadcn + Tailwind v4).
+- Do not use the `design-taste-frontend` skill (taste-skill), even when its description matches the task — its house rules contradict project decisions: no carousels, no violet, addresses without house numbers, no real phone numbers, `.example` contacts.
 - Extend existing styles and variables; never build a parallel set; ask when in doubt — a duplicate typography set was created by mistake on 2026-11-13.
 - Section components stay flat; nest only small shared elements (button, badge, accordion, card) — nested panels block layout edits in instances.
-- `HEADER` (80 px) is absolutely positioned on purpose; reserve its height in the first section's top padding — it carries the mega-menu overlay.
+- `HEADER` (desktop 80 px, `Header / mobile` 80 px) is absolutely positioned on purpose; reserve its height in the first section's top padding via `spacing/hero/top` (desktop 160, mobile 112 = 80 + 32) — it carries the mega-menu overlay.
 - One gradient: `bg/gradient`.
 - Testimonials are made up only in the Figma mockup; in `prototype/` and `app/` never — use `[OPINIA]` placeholders. The mockup must look filled; the live site must not mislead.
 - Figma naming rules: `docs/design-system/figma/figma-nazewnictwo.md`.
@@ -64,3 +65,4 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - When the owner says "implement", implement; do not stop for confirmation questions on choices that have a sensible default.
 - After a correction, fix the work; do not restate what was wrong.
 - Separate findings, hypotheses and open questions. Never invent sources, numbers or test results.
+- `git push` only when the owner says so — commits are fine, pushing is the owner's call.

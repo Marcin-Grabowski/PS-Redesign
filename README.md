@@ -4,7 +4,7 @@ Prototype of the new website for Publishing School, a computer-graphics school i
 
 ## Start here
 
-- [docs/README.md](docs/README.md) — project status and document map
+- [docs/README.md](docs/README.md) — work plan (plan prac), project status and document map
 - [PRODUCT.md](PRODUCT.md) — audience, goals, positioning
 - [docs/decisions.md](docs/decisions.md) — owner decisions
 - [docs/figma-links.md](docs/figma-links.md) — Figma file and frames

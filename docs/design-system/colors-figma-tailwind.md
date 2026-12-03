@@ -260,3 +260,17 @@ Opcja B w punkcie 1 oznacza, że programista nie tłumaczy nazw. Opcja A jest cz
 Element klikalny musi pokazać, że zareagował: najechanie przyciemnia go o stopień (magenta 600), wciśnięcie o kolejny (700). shadcn robi to w kodzie przezroczystością (`hover:bg-primary/90`), dlatego nie ma osobnych zmiennych. Figma nie ma modyfikatorów przezroczystości, więc odcienie stanów trzeba zapisać jako kolory.
 
 Nie muszą jednak należeć do grupy marki. Przyciski mają już własne `component/button/*/bg/hover|active`, a link może korzystać z `text/link-hover`. Grupa `brand` może więc mieć tylko jeden kolor (`default`) plus jasne odcienie do teł. Na razie bez zmian w Figmie.
+
+## 10. Body: odpowiednik reguły `body` z CSS (2026-12-03)
+
+W kodzie (`app/app/globals.css`) `body` dostaje tło i kolor tekstu, a `html` krój: `body { @apply bg-background text-foreground; }`, `html { @apply font-sans; }`. W Figmie odpowiada temu grupa `body/*` w kolekcji Semantic. Każda zmienna jest aliasem istniejącej roli, więc wartość ma jedno źródło.
+
+| Figma | Alias | CSS | Wartość |
+|---|---|---|---|
+| `body/bg` | `color/bg/background` | `bg-background` (`--background`) | white |
+| `body/text` | `color/text/primary` | `text-foreground` (`--foreground`) | neutral/950 |
+| `body/font-family` | `typography/family/primary` | `font-sans` (`--font-sans`) | Inter |
+| `body/font-size` | `typography/body-md/size` | domyślny rozmiar przeglądarki | 16 |
+| `body/line-height` | `typography/body-md/line-height` | brak w regule `body` | 24 |
+
+Kolor marki (`--primary`) jest w `:root`, nie w `body`, i zostaje w grupie `color/`.

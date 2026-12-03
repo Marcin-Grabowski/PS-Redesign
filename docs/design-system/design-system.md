@@ -529,6 +529,8 @@ Padding boczny jest spójny: 80 px, kontener 1280. Problem leży w pionie.
 
 ### Zasada
 
+> **Zmiana 30.11.2026:** dwie białe sekcje jedna pod drugą mają razem 96 px (48 + 48), a nie 96 + 96. Przy gradiencie biała sekcja ma 96. Wartości w rozdz. 14.17.
+
 Trzy poziomy odstępu, każdy co najmniej dwa razy większy od poprzedniego: 16 wewnątrz bloku nagłówka, 48 między nagłówkiem a treścią sekcji, 96 na krawędzi sekcji. Padding sekcji jest symetryczny (góra = dół), bo sekcje mają teraz różne tła i każda jest osobnym pasem.
 
 ### Zmienne
@@ -558,6 +560,8 @@ Header zostaje tak, jak jest: 80 px, nad treścią, bez miejsca w układzie. Dla
 | Centered, Course, Contact (z breadcrumbem) | 80 + padding breadcrumba | `spacing/header-offset` 80 | Header 80. Breadcrumb zachowuje własny padding 28, który jest już w skali |
 
 - **Wygląd:** bez zmian. W trakcie prac padding breadcrumba został już ustawiony na 28, więc nie trzeba go ruszać.
+
+**Minimalna wysokość hero (2026-12-03).** Hero bez zdjęcia (`Type=Centered proof`, desktop) ma co najmniej 640 px: zmienna `component/hero/min-height` (Desktop 640, Mobile 0, czyli bez minimum), w kodzie `min-h-160`. Okruszki zostają tuż pod headerem, a treść jest wyśrodkowana w pionie w pozostałej przestrzeni. Hero ze zdjęciem (Home, Course, Profile, Dla firm) mają 676–735 px dzięki zdjęciu i nie mają minimum.
 - **Dół każdego hero:** `spacing/section/y` 96. Hero Centered schodzi ze 128 na 96.
 - **Menu kotwic:** ten sam wzór. Leży nad treścią, więc sekcja pod nim ma górę 160. Wartość zostaje, dostaje zmienną.
 - **Szerokość instancji headera:** 1440 z przypięciem do lewej i prawej krawędzi ekranu (dziś 1920 na 9 ekranach).
@@ -1125,3 +1129,124 @@ Zmiany nazw w Figmie, te same ID, wygląd bez zmian:
 - **Kategorie kursów:** `color/category/*` na osobną grupę `category/*` (16).
 
 Grupa `color/` ma teraz 30 zmiennych: `text` (12), `bg` (8), `border` (2), `icon` (4), `ring` i `ring-inverse` (2), `gradient` (3). Tekst bez zmian, zgodnie z decyzją.
+
+### 14.11 Komponenty zdjęć bez ramki (2026-11-27)
+
+**Wzorzec:** komponent zdjęcia to jedna warstwa. Zdjęcie jest wypełnieniem samego komponentu w trybie `Fill` (w kodzie `object-fit: cover`), bez prostokąta w środku. `Clip content` jest włączone, a narożniki podpięte pod `radius/none`. Zaokrąglenie ustawia się na instancji przez zmienną `radius/*`: zostaje przy podmianie zdjęcia we właściwości „Zdjęcie”, więc nie trzeba wariantów radius. Zdjęcie zmienia się podmianą instancji, nie wypełnieniem.
+
+**Problem:** komponent był ramką z prostokątem `image` w środku. Radius ustawiony na instancji nie zaokrąglał zdjęcia (`clip` wyłączony), zdjęcie trzeba było wybierać w głąb, a pięć zdjęć w trybie `Crop` rozciągało się po zmianie proporcji instancji.
+
+**Wykonane:**
+- 71 komponentów spłaszczonych: 56 `media/*`, 14 `Gallery uczniow/*`, `image` (teacher). Usunięte 67 wewnętrznych prostokątów; 4 komponenty (`workspace-laptop-typing`, `workspace-hands-laptop`, `color-swatches-plans`, `3d-logo-cube`) miały już dobrą budowę.
+- Usunięte niewidoczne wypełnienia pod zdjęciem (szare `#D9D9D9`, ukryte białe, zdjęcia przykryte innym zdjęciem) w 20 komponentach. Wszystkie zdjęcia to JPG bez przezroczystości, więc wygląd bez zmian.
+- `color-loupe`, `print-press-roller`, `ui-design-system`, `workspace-ipad-color-theory`, `workspace-laptop-website-builder`: kadr z trybu `Crop` wypalony w nowym pliku zdjęcia, tryb `Fill`. Kadr jak wcześniej; `color-loupe` i `print-press-roller` nie są już rozciągnięte poziomo (ok. 18%).
+- Instancje: 15 instancji `workspace-laptop-code` (zakładki Funding/Tabbed panel, Split old, 3 w usuniętych komponentach) miało nadpisane puste wypełnienie, które ukryłoby zdjęcie i blokowało podmianę. Nadpisania wyczyszczone, przywrócone nazwa `media`, cień `shadow/md` i szerokość Fill. `Gallery uczniow/6` na stronie Card: zaokrąglenie dolnych narożników (`radius/3xl`) przeniesione z warstwy `image` na instancję. Lista bloga (Deskotop): zdjęcie wklejone jako wypełnienie zamienione na komponent `media/ui-screens-laptop`. Strona Stare: 2 zagnieżdżone instancje w kopiach usuniętego `Section / Hero` dostały zdjęcie jawnie, bo nadpisania zagnieżdżonego nie da się wyczyścić pojedynczo.
+- Kontrola: 71/71 komponentów bez warstw w środku, 197/197 instancji dziedziczy zdjęcie, zrzuty kontekstów (Hero Home, zakładki, karta galerii, lista bloga) bez zmian wyglądu.
+
+**Otwarte:** zamknięte w 14.12 (usunięte portrety, `Aspect Ratio`, nazwy kadry i portfolio).
+
+### 14.12 Bez `Aspect Ratio`, kadra i portfolio (2026-11-27)
+
+**`Aspect Ratio` usunięty** (zestaw desktop/mobile i luźna instancja na stronie zasobów). W 20 miejscach zastąpiło go samo zdjęcie z blokadą proporcji 4:3: 624×468 na desktopie (6 z 12 kolumn siatki), 328×246 na mobile. Dotyczy sekcji `Section / Hero` (Home, Course), `Hero / Mobile` (Home, Course), `School intro` i `/ Mobile`, `Career paths` i `/ Mobile`, `Media split` (Learning outcomes), `Media split / Instructor` i `/ Mobile` oraz nienazwanego zestawu `Frame 1000004017` na Deskotop (6 wariantów). Każda z tych sekcji ma teraz własną właściwość „Zdjęcie” (podmiana instancji). Cień `shadow/md` w Hero Course zachowany. Na ekranach zdjęcia były domyślne poza Hero Course z `people-team-color-swatches` na jednym ekranie Deskotop (przywrócone); drugi taki ekran (`6511:53975`) zniknął z pliku w trakcie pracy.
+
+**Kadra** (sekcja `teacher` → „Kadra”): 7 portretów `media/teacher-<imię-nazwisko>` z wymyślonymi imionami: `anna-zielinska`, `ewa-kowalczyk`, `magdalena-lis`, `karolina-mazur`, `tomasz-kaczmarek`, `piotr-wisniewski`, `jakub-nowicki`. Zastąpiły 5 usuniętych `media/people-portrait-*` (puste awatary w `Hero` → `Centered proof`, karta osoby, Instructor, 8 nadpisań na ekranach). Kadr `magdalena-lis` z trybu `Crop` wypalony w pliku.
+- 36 kart w `Section / List / Teachers` (6, 12, 18) ma różne wymyślone imiona i portret zgodny z płcią roli; wcześniej wszystkie miały „Anna Zielińska” i ten sam portret mężczyzny. Pierwsze karty mają imiona zgodne z nazwami portretów, dalsze nowe imiona z powtórzonymi portretami. Ekran z `Section / List / Kadra` na Deskotop: 7 nadpisanych zdjęć dopasowanych do kart.
+- Karta osoby: domyślny portret `teacher-anna-zielinska` pasuje do domyślnego podpisu „Anna Zielińska”; właściwość `Instance` nazwana „Zdjęcie”. Instructor („mgr Alina Dziura”): portret kobiety `teacher-magdalena-lis` (wcześniej mężczyzna).
+
+**Portfolio** (sekcja `portffolio` → „Portfolio”): `Gallery uczniow/*` → `media/portfolio-<opis>`: `3d-shopping-basket`, `3d-illustrator-ui`, `abstract-pink-waves`, `3d-red-cubes`, `3d-pink-landscape`, `3d-inflatable-sofa`, `3d-cartoon-house`, `web-landing-page`, `3d-green-glass-logo`, `3d-art-lettering`, `3d-purple-sculpture`, `3d-typography-monitor`, `3d-abstract-shape`, `3d-design-monitor`.
+
+**Lista „Zdjęcie”** w nowych właściwościach oraz w `Funding / Panel`, `Blog list / Article row` i karcie osoby: 77 zdjęć alfabetycznie (56 `media/*`, 7 `teacher`, 14 `portfolio`).
+
+**Otwarte:**
+- Właściwość nazywa się „Zdjęcie”, jak w istniejących sekcjach, a `figma/figma-nazewnictwo.md` każe nazywać właściwości po angielsku w ASCII. Do decyzji: zostawić czy zmienić wszędzie na `image`.
+- Imię i nazwisko na karcie osoby to nadpisanie warstwy `title`, bez właściwości tekstowej (rola ma `role`).
+- `Frame 1000004017` na Deskotop to nienazwany zestaw komponentów.
+
+### 14.13 Listy i sekcje sterowane zmiennymi (2026-11-28)
+
+Naprawione trzy rodziny: `List / Courses` (14 stanów), `List / Teachers` (7) i `List / Gallery` (8). Sekcje nadrzędne to `Section / List / Courses` (dotychczasowy komponent), `Section / List / Teachers` i `Section / List / Gallery`. Każda udostępnia `heading`, `description`, widoczność nagłówka/opisu oraz zagnieżdżoną listę. [Podgląd trzech sekcji](https://www.figma.com/design/KEeYXa2v9EHcMh95C4xxpc/PS-Hi-Fi?node-id=7645-40024).
+
+W kolekcji `Prototype`, w trybie `Default`, sześć istniejących zmiennych ma zachowane ID i uporządkowane nazwy:
+
+| Grupa | `filter` (STRING) | `visible-count` (FLOAT) |
+|---|---|---|
+| `lists/courses/` | domyślnie `All` | domyślnie 6 |
+| `lists/teachers/` | domyślnie `All` | domyślnie 6 |
+| `lists/gallery/` | domyślnie `All` | domyślnie 6 |
+
+`Filter` i `Cards` zagnieżdżonych instancji są podpięte do właściwej pary zmiennych. Filtr ustawia kategorię i początkową liczbę kart (maksymalnie 6); „Pokaż kolejne” przechodzi do następnej rzeczywistej liczby wyników. Na ostatnim stanie przycisk jest ukryty. Akcje zawierają też przejście do wariantu, aby działały samodzielne instancje list. Zmienne są wspólne dla instancji tej samej rodziny: kilka takich list w jednym prototypie współdzieli stan.
+
+Poprawione liczniki, filtrowanie kategorii, zaznaczenie zakładek i trzykolumnowa siatka bez luk po ukrytych kartach. Kadra korzysta ze spójnego zestawu 18 istniejących osób; dodane cztery brakujące warianty kategorii. Galeria ma 14 prac; cztery puste karty pozostają ukryte. Na istniejących ekranach kadry i galerii podmienione źródła sekcji na odpowiednie komponenty.
+
+Zgodnie z poleceniem właściciela niczego nie usunięto. Wszystkie 918 wcześniejszych elementów objętego naprawą obszaru nadal istnieją. Kolekcja `Prototype` zachowała 50 zmiennych; 36 dawnych booleanów kursów uporządkowano pod `legacy/Kursy/`. Trzy wcześniejsze zmienne widoczności z `Semantic` pozostają w pliku, ale nie sterują już kartami naprawionych list.
+
+Kontrola: 29/29 stanów przełącza się po zmianie rzeczywistych zmiennych; sprawdzone 172 akcje zakładek i przycisków, liczby i treści kart, wiązania instancji oraz wygląd trzech sekcji. Po kontroli przywrócono wartości `All` i 6. Dotyczy komponentów desktopowych; wersje mobilne poza zakresem tej naprawy.
+
+### 14.14 Galeria 6/16 i Lightbox (2026-11-29)
+
+Aktualizacja galerii zastępuje opis jej stanów z 14.13. Zachowane źródła `List / Gallery`, `Section / List / Gallery` i `Lightbox`. `Cards=6` oznacza Collapsed, `Cards=16` Expanded; przyciski „Pokaż więcej” i „Pokaż mniej” przełączają oba stany. Auto Layout Wrap układa trzy kolumny przy szerokości sekcji 1440 px i jedną przy Mobile 360; sekcja ma wysokość Hug. Filtry zachowane, kategoria Grafika 3D rozwija się z 6 do 9 pozycji.
+
+W galerii jest 16 różnych zasobów: 14 dotychczasowych prac oraz istniejące `media/3d-glass-cube` i `media/3d-car-render`. Dwie dodatkowe pozycje mają podpis „Materiał przykładowy”, bez przypisania wymyślonego autora.
+
+`Lightbox` udostępnia `image` (Instance swap), `author`, `category` i `Show logo`. Istniejący zestaw `Component 1` został wykorzystany jako 16 stanów `Photo=1…16`: dodano tylko cztery brakujące warianty. Każdy korzysta z instancji `Lightbox`, `Carousel / Pagination` i `Button Icon`. Po korekcie właściciela wszystkie 16 zdjęć używa Fill; poprzednie/następne przechodzi cyklicznie przez wszystkie zdjęcia, a licznik pokazuje `n / 16`. Dawne nadmiarowe warstwy pozostają ukryte; żadnej istniejącej warstwy nie usunięto podczas przygotowania galerii. Następnie właściciel usunął przycisk zamknięcia: powrót odbywa się przez kliknięcie przyciemnionego obszaru. Backdrop ma 20% krycia we wszystkich trzech ramkach overlay.
+
+W `Prototype` zachowane `lists/gallery/filter` i `lists/gallery/visible-count`; dodane `lists/gallery/lightbox/index` (FLOAT, 1–16) i `lists/gallery/lightbox/viewport` (STRING, Desktop/Mobile). Miniatura ustawia indeks i wykonuje Open overlay; przejścia mają Dissolve 200 ms. Kliknięcie backdropu wykonuje wyłącznie Close, bez resetowania filtra i liczby kart. Po korekcie Fill potwierdzono 48/48 powiązań zdjęć w trzech instancjach podglądu oraz brak przycisku zamknięcia.
+
+W obszarze `7698:89511` są przepływy `Gallery — Desktop` (1440×900) i `Gallery — Mobile` (360×800), po jednej wspólnej ramce overlay dla każdego rozmiaru. Istniejący ekran „Galeria” na stronie Deskotop ma jedną lokalną ramkę overlay, ponieważ odwołania do ramek z innej strony są usuwane z odziedziczonych interakcji. Wykorzystano tokeny `Semantic`; nie zmieniano współdzielonych źródeł przycisków i ikon.
+
+Po zgłoszeniu marginesów przy zdjęciu 14/16 wykryto dodatkową przyczynę: 12 komponentów zdjęć portfolio miało blokadę `targetAspectRatio=390:224`. Mimo wypełnienia Fill warstwa zajmowała około 1017 px z dostępnych 1080 px. Odblokowanie zagnieżdżonych instancji przez API nie nadpisywało tej wartości; blokadę zdjęto w źródłach tych 12 mediów, zachowując ich rozmiary 720×414. Kontrola 48 stanów w trzech podglądach potwierdza teraz pokrycie całej dostępnej szerokości i wysokości, nie tylko wartość Fill. Zrzut docelowego overlaya ze zdjęciem 14 potwierdza brak jasnych pasów. Usunięto też identyczne, zdublowane reakcje otwierania w instancji listy na ekranie Galeria; wszystkie 7 stanów filtrów mają po jednym otwarciu na kliknięcie miniatury.
+
+Walidacja przez API: 16 zdjęć, liczniki i oba kierunki nawigacji na Desktop i Mobile; 7 stanów filtrów i 16 zdjęć na istniejącym ekranie Galeria; liczby 6/16, wzrost wysokości i brak poziomego przepełnienia na Mobile 360. Po kontroli przywrócono `All`, 6 i indeks 1. Zrzuty potwierdzają układ i kontrast licznika. Odtwarzacz Prototype nie został przeklikany: host dostępu do przeglądarki jest niedostępny. Natywne ustawienia tła overlaya są tylko do odczytu w Plugin API, dlatego zamykanie poza panelem realizuje osobna warstwa Backdrop z akcją Close.
+
+### 14.15 Instancje Tabs w listach (2026-11-29)
+
+We wszystkich 28 wariantach `List / Courses` (14), `List / Teachers` (7) i `List / Gallery` (7) ręczne ramki `Tabs` zastąpiono instancjami istniejącego zestawu `5299:117852`, wskazanego przez właściciela w obszarze `6164:43163`. Nie powstał nowy zestaw komponentów ani nowe zmienne. Dotychczasowe ramki przeniesiono do ukrytej sekcji `Archive / Tabs frames / 2026-11-29` (`7812:19750`); żadnej warstwy nie usunięto. Dofinansowanie, rekrutacja i pricing nie były zmieniane.
+
+Właściwość `active` odpowiada filtrowi danego wariantu listy. Przeniesiono etykiety, widoczność zakładek i 154 interakcje On click: ustawienie istniejących zmiennych `Prototype/lists/*/filter`, `visible-count` i zmianę wariantu listy. Galeria zachowuje Dissolve 200 ms. Instancje Tabs mają Auto Layout Wrap, szerokość Fill i wysokość Hug, z odstępem między rzędami powiązanym z `gap/2`. Na desktopie zakładki pozostają wyśrodkowane w jednym rzędzie; w galerii Mobile 360 mieszczą się w kontenerze 328 px, w trzech rzędach o łącznej wysokości 160 px.
+
+Kontrola zapisanych komponentów: 28/28 wariantów, 154/154 interakcje zgodne z poprzednią konfiguracją, etykiety i aktywne zakładki poprawne. Przełączenie istniejących zmiennych w 28 stanach na ekranach Desktop potwierdziło dobór właściwego wariantu listy i aktywnej zakładki; po kontroli przywrócono `All` i 6. Zrzuty potwierdzają galerię desktop/mobile oraz wybrane stany kursów i kadry. Na stronie Mobile nie znaleziono pozostałych ramek o dokładnej nazwie `Tabs`.
+
+Przy sprawdzaniu galerii wykryto odwołania miniatur do overlayów na stronie Sections. Przywrócono otwieranie lokalnego overlaya `7730:31213` na ekranie Galeria: 44 użycia miniatur w siedmiu stanach filtrów. Cztery odziedziczone podwójne reakcje ujednolicono; ponowny odczyt potwierdził jedno otwarcie i właściwy indeks zdjęcia we wszystkich 44 użyciach. Kontrola przez API i zrzuty nie zastępuje testu kliknięć w odtwarzaczu Prototype — host przeglądarki pozostawał niedostępny.
+
+### 14.16 Prototyp Contact form (2026-11-30)
+
+Po akceptacji właściciela podłączono istniejące 20 wariantów `Contact form` (`7518:20900`): `general`, `course-annual`, `course-short`, `business` × `default`, `error`, `sending`, `failed`, `success`. Nie dodano pól ani wariantów komponentu. Zachowano kolejność pól, ich wymagalność, treść zgód oraz istniejące komponenty UI i kolory Semantic. Wprowadzono zaakceptowaną podpowiedź Firma, podsumowanie „Uzupełnij lub popraw: {lista pól}” i „Wyślij ponownie”. Link w zgodzie prowadzi do `https://publishingschool.pl/polityka-prywatnosci/`.
+
+W istniejącej kolekcji `Prototype` dodano 76 zmiennych w `forms/{type}/`: wartości i stany pól, widoczność błędów wymaganych pól, stan zgody, podsumowanie i jednorazową symulację awarii `fail-next-send`. Wartości pól są wspólne dla stanów danego typu; przejścia ich nie zerują. Kliknięcie pola wstawia przykładową wartość. Submit sprawdza wymagane pola i zgodę; wybrany termin nie jest traktowany jako błąd. Po 1 s stan `sending` przechodzi do `success` lub jednorazowo do `failed`; ponowienie zachowuje dane. Zmiany stanu używają Dissolve 200 ms. `R` przywraca pusty formularz.
+
+Na stronie Sections utworzono obszar `Contact form / Prototype review` (`7871:61172`), launcher `7871:61173` z trzema scenariuszami dla każdego typu oraz pięć podglądów z instancjami: cztery desktopowe i general Mobile 360. `Esc` z podglądu wraca do scenariuszy. Listy Termin i Temat używają istniejącego `Select / Item`; temat ma siedem opcji zgodnych z dokumentem „Dla firm”. Dwa overlaye źródłowe (`7871:61732`, `7871:61740`) i dwie lokalne kopie na Desktop (`7884:88131`, `7884:88133`) obsługują odpowiednio podglądy i użycia na stronach. Wybór ustawia wartość i zamyka listę; `Esc` również ją zamyka. W API położenie overlaya jest tylko do odczytu, dlatego listy otwierają się centralnie, a nie pod polem.
+
+Walidacja: 137/137 kontroli zapisanych warunków i powiązań, wykonanych przez interpreter odczytanych z Figmy reakcji. Obejmują brakujące pola, zgodę, poprawianie błędów, sukces, awarię, ponowienie, zachowanie danych i reset. Sprawdzono podglądy wizualne Desktop i Mobile, poprawiono zawijanie tekstów pomocniczych. To nie jest test kliknięć w odtwarzaczu: host przeglądarki pozostaje niedostępny. Prototyp nie przyjmuje dowolnego tekstu ani nie wysyła wiadomości; realna walidacja i wysyłka należą do implementacji strony.
+
+Końcowy odczyt potwierdził zachowanie wszystkich 20 wariantów i kolejności pól, identyczną treść 16 zgód z aktywnym linkiem oraz przywrócenie 76 wartości początkowych po testach. W 6/6 użyciach list (default/error/failed na Desktop) zapisano dokładnie jedno otwarcie właściwego lokalnego overlaya; usunięto powielone reakcje odziedziczone między stanami.
+
+**Otwarta poprawka wymagająca odpowiedzi właściciela:** tekst błędu w źródłowym `Input / invalid` (`6726:45066`) nie ma powiązania `characters` → `helper-text#58:18`. Zmiana wariantu przywraca tekst „Podaj poprawny adres e-mail.” także dla imienia i telefonu, mimo poprawnych wartości property w formularzu. Lokalne nadpisania nie utrzymują się po zmianie stanu. Przygotowana poprawka: połączyć istniejącą właściwość i włączyć zawijanie tekstu błędu, bez nowego komponentu ani zmiany stylów. Zapytano o wyjątek od ograniczenia „nie zmieniaj komponentów i Design Systemu”; źródłowy Input pozostaje bez zmian do odpowiedzi.
+
+### 14.17 Odstępy sekcji na desktopie (30.11.2026)
+
+Zakres: 11 ekranów z sekcji „Desktop / 1440 px”, bez bloga i mobile. Niczego nie usunięto ani nie przeniesiono.
+
+| Odstęp | Wartość | Zmienna |
+|---|---:|---|
+| Nadtytuł → tytuł → opis | 16 | `gap/4` |
+| Karty, kolumny, treść → przycisk | 32 | `gap/8`, `size/8` |
+| Nagłówek sekcji → treść | 48 | `padding/section/gap` (mobile 32) |
+| Biała sekcja → biała sekcja | 96 | 48 + 48, `padding/12` po obu stronach |
+| Biała sekcja przy gradiencie | 96 | `padding/section/y` |
+| Pod menu kotwic | 160 | `padding/section/y-under-nav` |
+| Ostatnia sekcja → stopka | 96 + 64 | `padding/section/y`, `padding/section/y-compact` |
+| Okruszki → treść hero | 56 | bez zmiennej, celowo: 80 + 24 + 56 = 160 jak na Home |
+
+- Wartości zależne od sąsiada (48 albo 96) są ustawione na ekranach, wartości wewnętrzne w komponentach.
+- `Section / CTA final` na 6 ekranach i listy kart w krokach (Rekrutacja, Dofinansowanie) mają wysokość Hug zamiast stałej.
+- O nas, Kadra i Prace: sekcja ma gap 32, a blok nagłówka dodatkowe 16 na dole, razem 48.
+- Sprawdzone: 41 z 41 styków białych sekcji = 96, 22 z 24 krawędzi przy gradiencie = 96, pozostałe 2 to miejsce pod menu kotwic (160). Liczba połączeń prototypu bez zmian.
+
+Reguła dla kodu:
+
+```css
+.section { padding-block: 96px; }
+.section--white:has(+ .section--white) { padding-bottom: 48px; }
+.section--white + .section--white { padding-top: 48px; }
+[id] { scroll-margin-top: 152px; } /* nagłówek 80 + menu kotwic 72; bez kotwic 80 */
+```

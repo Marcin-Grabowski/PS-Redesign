@@ -26,7 +26,7 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 ## Operating Context
 
 - Zajęcia w weekendy, online albo w Krakowie (ul. Kosynierów 15B, II piętro).
-- Zapis na kurs roczny: 4 kroki (formularz → dokumenty ze zdjęciami → rozmowa wstępna → opłata startowa na 1. zajęciach). Kurs krótki: 3 kroki, bez zdjęć, opłata z góry.
+- Zapis na kurs roczny: 4 kroki (formularz na stronie kierunku → 2 zdjęcia mailem → rozmowa wstępna → opłata startowa na 1. zajęciach). Kurs krótki: 3 kroki, bez zdjęć, opłata z góry.
 - Sekretariat pon–pt 12:30–18:30; telefon codziennie 9:00–20:00.
 - Nabór ma dwa stany (otwarty / zamknięty z listą na kolejny rok), co zmienia przekaz strony głównej.
 
@@ -41,7 +41,7 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 
 - Nazwa: Publishing School, Szkoła Grafiki Komputerowej.
 - Ton: rzeczowy, ciepły, konkretny. Bez żargonu i wykrzykników. Obietnice tylko sprawdzalne.
-- Główny przycisk w nagłówku: „Zapisz się”.
+- Główny przycisk w nagłówku: „Zapytaj o kurs”. Przewija do formularza na bieżącej stronie, a gdzie go nie ma, prowadzi do Kontaktu; na „Dla firm” ma napis „Zamów wycenę”. „Zapisz się” jest na stronach kursów.
 
 ## Evidence on Hand
 

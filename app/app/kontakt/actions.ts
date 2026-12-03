@@ -29,10 +29,15 @@ export async function sendContactMessage(
   }
 
   const errors: ContactFormState["errors"] = {}
-  if (values.imie.length < 2) errors.imie = "Podaj imię i nazwisko."
-  if (!EMAIL_RE.test(values.email)) errors.email = "Podaj poprawny adres e-mail, np. anna@firma.pl."
-  if (!PHONE_RE.test(values.telefon)) errors.telefon = "Podaj numer telefonu, np. 504 068 626."
-  if (formData.get("zgoda") === null) errors.zgoda = "Zgoda jest potrzebna, żebyśmy mogli odpowiedzieć na zgłoszenie."
+  // komunikaty jak w Figmie: komponent Contact form, opis komponentu
+  if (values.imie.length < 2) errors.imie = "Wpisz imię i nazwisko."
+  if (!EMAIL_RE.test(values.email)) errors.email = "Wpisz adres e-mail w formacie nazwa@domena.pl."
+  // telefon jest opcjonalny: sprawdzamy tylko wpisany numer
+  if (values.telefon !== "" && !PHONE_RE.test(values.telefon))
+    errors.telefon = "Wpisz numer telefonu, np. 600 100 200."
+  if (values.wiadomosc.length < 2) errors.wiadomosc = "Napisz, w czym możemy pomóc."
+  if (formData.get("zgoda") === null)
+    errors.zgoda = "Zaznacz zgodę. Bez niej nie możemy odpowiedzieć na wiadomość."
 
   if (Object.keys(errors).length > 0) {
     return { status: "error", errors, values }

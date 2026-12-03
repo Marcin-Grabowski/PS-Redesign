@@ -1,0 +1,161 @@
+{
+  "componentSetId": "8493:25505",
+  "before": {
+    "definitions": {
+      "viewport": {
+        "type": "VARIANT",
+        "defaultValue": "desktop",
+        "variantOptions": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      "Property 2": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Funding overview"
+        ]
+      },
+      "Property 3": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Section"
+        ]
+      },
+      "Property 4": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Funding overview"
+        ]
+      },
+      "Property 5": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Section"
+        ]
+      },
+      "Property 6": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Funding overview"
+        ]
+      },
+      "Property 7": {
+        "type": "VARIANT",
+        "defaultValue": "",
+        "variantOptions": [
+          "Property 72"
+        ]
+      }
+    },
+    "variants": [
+      {
+        "id": "6322:82891",
+        "name": "viewport=desktop",
+        "properties": {
+          "viewport": "desktop"
+        },
+        "modes": {},
+        "width": 1440,
+        "height": 800
+      },
+      {
+        "id": "8522:85991",
+        "name": "viewport=mobile, Property 2=Funding overview, Property 3=Section, Property 4=Funding overview, Property 5=Section, Property 6=Funding overview, Property 7=Property 72",
+        "properties": {
+          "viewport": "mobile",
+          "Property 2": "Funding overview",
+          "Property 3": "Section",
+          "Property 4": "Funding overview",
+          "Property 5": "Section",
+          "Property 6": "Funding overview",
+          "Property 7": "Property 72"
+        },
+        "modes": {
+          "VariableCollectionId:3474:1925": "6533:0"
+        },
+        "width": 390,
+        "height": 1460
+      }
+    ]
+  },
+  "after": {
+    "definitions": {
+      "viewport": {
+        "type": "VARIANT",
+        "defaultValue": "desktop",
+        "variantOptions": [
+          "desktop",
+          "mobile"
+        ]
+      }
+    },
+    "variants": [
+      {
+        "id": "6322:82891",
+        "name": "viewport=desktop",
+        "properties": {
+          "viewport": "desktop"
+        },
+        "modes": {},
+        "width": 1440,
+        "height": 800
+      },
+      {
+        "id": "8522:85991",
+        "name": "viewport=mobile",
+        "properties": {
+          "viewport": "mobile"
+        },
+        "modes": {
+          "VariableCollectionId:3474:1925": "6533:0"
+        },
+        "width": 390,
+        "height": 1460
+      }
+    ]
+  },
+  "instances": [
+    {
+      "instanceId": "6511:50427",
+      "screen": "Page / Strona główna / Desktop 1440",
+      "sourceId": "6322:82891",
+      "viewport": "desktop"
+    },
+    {
+      "instanceId": "6903:39561",
+      "screen": "Page / Dla firm / Desktop 1440",
+      "sourceId": "6322:82891",
+      "viewport": "desktop"
+    },
+    {
+      "instanceId": "7017:95785",
+      "screen": "Page / O nas / Desktop 1440",
+      "sourceId": "6322:82891",
+      "viewport": "desktop"
+    },
+    {
+      "instanceId": "8522:85992",
+      "screen": "Page / Strona główna / Mobile 390",
+      "sourceId": "8522:85991",
+      "viewport": "mobile"
+    },
+    {
+      "instanceId": "8528:230",
+      "screen": "Page / Dla firm / Mobile 390",
+      "sourceId": "8522:85991",
+      "viewport": "mobile"
+    },
+    {
+      "instanceId": "8528:2018",
+      "screen": "Page / O nas / Mobile 390",
+      "sourceId": "8522:85991",
+      "viewport": "mobile"
+    }
+  ]
+}

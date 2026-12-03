@@ -40,6 +40,8 @@ Hero → Zakres (6 kart) → Statystyki (ciemne) → Jak uczymy → „Dla kogo 
 
 ### Proponowana kolejność
 
+> **Nieaktualne od 25.11.2026.** Obowiązuje 7 sekcji z [for-business-content.md](for-business-content.md) ([decisions.md](../decisions.md)). Poniżej zostaje do wglądu.
+
 ```
 Dla firm (/dla-firm)
 1. Hero — CTA „Zamów wycenę” → #zapytanie, „Zadzwoń”
@@ -69,6 +71,8 @@ Karty „Zakres szkoleń” na Dla firm nie są dziś linkami — każda może p
 ---
 
 ## 5. Nowa kolejność i treści — wersja pod konwersję
+
+> **Nieaktualne od 25.11.2026.** Kolejność i zakres sekcji „Dla firm” są w [for-business-content.md](for-business-content.md): bez paska logotypów i bez sekcji opinii, przycisk „Zamów wycenę”. Teksty poniżej można wykorzystać jako materiał.
 
 Cel strony: **wysłane zapytanie o wycenę** (formularz), cel poboczny: telefon.
 Zasady: jedno główne CTA powtarzane co 2–3 sekcje, dowody zaufania wysoko, obiekcje (cena, KFS, forma) przed formularzem, krótszy formularz.

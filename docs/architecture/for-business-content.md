@@ -3,7 +3,7 @@
 Type: living
 Status: in review
 
-Notes: propozycja do makiety, bez zmian w Figmie.
+Notes: kolejność i zakres 7 sekcji zatwierdził właściciel 25.11.2026 ([decisions.md](../decisions.md)). Teksty w sekcjach to propozycja do makiety.
 
 ## Założenie
 
@@ -13,20 +13,22 @@ Odbiorca: osoba zamawiająca szkolenie dla zespołu. Cel strony: uzyskać zapyta
 
 Poniższe opisy korzystają z oferty zapisanej w aktualnej makiecie. Nie stanowią niezależnego potwierdzenia dostępności każdego programu ani warunków organizacji.
 
-## Proponowana kolejność
+## Kolejność (zatwierdzona 25.11)
 
-| Pozycja | Sekcja | Rola w decyzji |
-|---:|---|---|
-| 1 | Hero | Rozpoznać ofertę i od razu móc zapytać o wycenę |
-| 2 | Zakres szkoleń | Znaleźć temat odpowiadający zadaniom zespołu |
-| 3 | Jak pracuje zespół na szkoleniu | Zrozumieć sposób nauki i zakres ustaleń |
-| 4 | Od zapytania do szkolenia | Poznać proces, zanim podejmie się kontakt |
-| 5 | Finansowanie | Wyjaśnić dodatkową ścieżkę, jeśli jest potrzebna |
-| 6 | FAQ | Rozwiązać pozostałe wątpliwości |
-| 7 | Zapytanie o wycenę | Rozpocząć ustalanie oferty |
-| 8 | Stopka | Dane szkoły, dokumenty i nawigacja serwisu |
+| Pozycja | Sekcja | Co zawiera | Rola w decyzji |
+|---:|---|---|---|
+| 1 | Hero | Czego może nauczyć się zespół i co można dopasować. „Zamów wycenę” oraz pomocnicze „Zadzwoń” | Rozpoznać ofertę i od razu zamówić wycenę |
+| 2 | Zakres szkoleń | Tematy opisane przez zadania zespołu, np. materiały marketingowe, projektowanie stron, przygotowanie do druku | Znaleźć temat odpowiadający zadaniom zespołu |
+| 3 | Co dopasujemy (organizacja i sposób nauki) | Zakres i łączenie tematów, poziom grupy, forma, termin i liczba godzin, praca na praktycznych zadaniach | Zobaczyć konkretnie, co da się dopasować |
+| 4 | Jak wygląda współpraca | Zapytanie → ustalenie programu i wyceny → realizacja szkolenia | Poznać proces, zanim podejmie się kontakt |
+| 5 | Finansowanie | Krótka informacja o możliwych ścieżkach i zakresie pomocy szkoły | Wyjaśnić dodatkową ścieżkę, jeśli jest potrzebna |
+| 6 | FAQ | Koszt, dopasowanie programu, organizacja i formalności | Rozwiązać pozostałe wątpliwości |
+| 7 | Formularz wyceny | Temat, potrzeby zespołu, orientacyjna liczba osób i kontakt | Rozpocząć ustalanie oferty |
+| — | Stopka | Dane szkoły, dokumenty i nawigacja serwisu | — |
 
-Menu kotwic: Zakres · Organizacja · Jak zamówić · Finansowanie · FAQ · Wycena.
+Na stronie nie ma: opinii kursantów, ocen Google ani osobnej sekcji logotypów.
+
+Menu kotwic: Zakres · Organizacja · Współpraca · Finansowanie · FAQ · Wycena.
 
 CTA w hero oraz po procesie prowadzą do tego samego formularza. „Zadzwoń” uruchamia kontakt telefoniczny z potwierdzonym numerem. Kliknięcie kategorii, jeśli zostanie wdrożone, może przejść do formularza i ustawić temat; nie powinno wyprowadzać do zapisu na indywidualny kurs.
 
@@ -40,9 +42,9 @@ Opis:
 
 > Wybierz temat z grafiki, DTP, projektowania stron, 3D lub animacji. Dopasujemy program do poziomu uczestników i zadań, które wykonują w firmie.
 
-Główne CTA: **Zapytaj o wycenę**
+Główne CTA: **Zamów wycenę**
 
-Drugie CTA: **Zadzwoń**
+Drugie, pomocnicze CTA: **Zadzwoń** (link `tel:`)
 
 Mikrotekst: **Wycena jest bezpłatna i niezobowiązująca.**
 
@@ -52,56 +54,62 @@ Uzasadnienie: nagłówek wskazuje odbiorcę i zasadę doboru programu. Zachowuje
 
 H2: **Czego ma się nauczyć Twój zespół?**
 
-> Wskaż obszar, w którym potrzebujecie wsparcia. Szczegółowy program ustalimy podczas przygotowania oferty.
+> Wybierz obszar, w którym zespół potrzebuje wsparcia. Szczegółowy program ustalimy przy wycenie.
+
+Decyzja 25.11: to nie jest sekcja z ofertami kursów. Karty mają tylko ikonę, tytuł i opis zadań — bez etykiet kategorii, terminów, godzin i linków do kursów.
 
 | Karta | Treść |
 |---|---|
-| Grafika i materiały marketingowe | Photoshop, Illustrator i Canva do przygotowywania grafik. Zakres może obejmować także treści do social mediów i copywriting. |
-| Skład i przygotowanie do druku | InDesign, typografia i przygotowanie plików dla drukarni. |
-| Grafika 3D | Blender i przygotowywanie wizualizacji produktów. |
-| Wideo i animacja | Montaż w Final Cut Pro oraz animacje w After Effects. |
-| Web i UX | Figma, projektowanie doświadczeń użytkownika oraz tworzenie stron w Webflow i WordPressie. |
+| Materiały marketingowe | Grafiki do social mediów, reklamy i prezentacje w Photoshopie, Illustratorze i Canvie. |
+| Teksty i treści z AI | Posty, opisy produktów i teksty reklamowe pisane z pomocą narzędzi AI. |
+| Wideo i animacja | Montaż filmów i animacje do social mediów w Final Cut Pro i After Effects. |
+| Przygotowanie do druku | Skład katalogów, ulotek i raportów w InDesignie oraz pliki gotowe dla drukarni. |
+| Projektowanie stron | Projekty stron w Figmie, podstawy UX oraz strony w Webflow i WordPressie. |
+| Wizualizacje 3D | Modele i wizualizacje produktów w Blenderze. |
 
-Wskazówka pod kartami:
+Pod kartami link tekstowy: **Zobacz pełną listę kursów →** do `/kursy-krotkie/`. Na liście kursów baner „Szkolisz zespół? Zobacz ofertę szkoleń dla firm” prowadzi z powrotem na tę stronę.
 
-> Nie masz jeszcze gotowego programu? Opisz zadania, które zespół chce lepiej wykonywać.
+## 3. Co dopasujemy (organizacja i sposób nauki)
 
-Uzasadnienie: kategorie opisują zadania, a nazwy programów pozwalają sprawdzić dopasowanie. Pięć kategorii wynika z połączenia nakładających się tematów. Nie dodajemy szóstej wyłącznie dla równego rzędu; ostateczny podział trzeba potwierdzić z ofertą szkoły.
+Etykieta: **Dopasowanie** (kotwica „Dopasowanie” zamiast „Organizacja”)
 
-## 3. Organizacja i sposób nauki
+H2: **Co dopasujemy do Twojego zespołu**
 
-H2: **Zespół ćwiczy w programie na konkretnych zadaniach**
+> Program układamy pod zadania, które zespół wykonuje w firmie. Na zajęciach uczestnicy pracują na praktycznych zadaniach. Przed szkoleniem ustalamy:
 
-> Uczestnicy pracują nad zadaniami graficznymi pod opieką prowadzącego. Przy ustalaniu programu omawiamy poziom zespołu i umiejętności, które chce rozwijać.
+- **Zakres:** jeden temat albo kilka połączonych, np. InDesign i przygotowanie do druku.
+- **Poziom:** od podstaw albo dla osób, które już pracują w programie.
+- **Forma, termin i liczba godzin:** online lub w Krakowie, w terminie ustalonym z firmą `[inne miejsca, np. u klienta — do potwierdzenia]`.
 
-Cztery informacje do pokazania w tej sekcji:
-
-- **Zakres:** tematy dobierane do potrzeb zespołu.
-- **Poziom:** ustalany przed szkoleniem.
-- **Termin:** uzgadniany z firmą.
-- **Dokument:** certyfikat ukończenia szkolenia.
+Nie ma osobnej sekcji o dopasowaniu: ta sekcja pokazuje je konkretnie, a pozostałe wzmianki (hero, zakres, krok 2, FAQ) zostają krótkie. Punkt „pracujemy na materiałach firmy” dodać dopiero po potwierdzeniu przez szkołę; to najmocniejszy argument dla firm. Później warto dodać przykładowy program (np. „16 godz. InDesign dla działu marketingu” z modułami), jeśli szkoła poda prawdziwy.
 
 Uwagi redakcyjne, poza treścią dla użytkownika: właściciel oferty powinien potwierdzić formy i miejsca prowadzenia zajęć, wymagania sprzętowe, możliwą wielkość grup oraz dokument ukończenia. Dopiero wtedy dodać konkretne odpowiedzi. Nie publikować zamiast nich kolejnej ogólnej obietnicy „wszystko dopasujemy”.
 
 Uzasadnienie: ta sekcja zastępuje ogólny opis szkoły i osobny pasek czterech faktów. Jedna sekcja wyjaśnia metodę i organizację, zamiast kilkukrotnie powtarzać dopasowanie programu.
 
-## 4. Proces
+## 4. Jak wygląda współpraca
 
 H2: **Od zapytania do szkolenia w trzech krokach**
 
-1. **Opisz potrzeby zespołu.** Podaj temat, poziom uczestników i orientacyjną liczbę osób. Możesz zacząć od krótkiego opisu zadań w firmie.
-2. **Ustal program i wycenę.** Z sekretariatem omówisz zakres, termin i organizację zajęć.
-3. **Potwierdź ustalenia i rozpocznij szkolenie.** Przed zajęciami uzgodnicie przygotowanie uczestników i kwestie organizacyjne.
+1. **Zapytanie.** Podaj temat, potrzeby zespołu i orientacyjną liczbę osób. Możesz zacząć od krótkiego opisu zadań w firmie.
+2. **Ustalenie programu i wyceny.** Z sekretariatem omówisz zakres, poziom, formę i termin zajęć.
+3. **Realizacja szkolenia.** Zespół ćwiczy na praktycznych zadaniach pod opieką prowadzącego.
 
-CTA: **Zapytaj o wycenę**
+CTA: **Zamów wycenę**
 
 Uzasadnienie: osoba zamawiająca widzi zakres własnego zaangażowania i następny krok. Proces kończy się rozpoczęciem szkolenia, zgodnie z nagłówkiem.
 
 ## 5. Finansowanie
 
-H2: **Zapytaj o ofertę do wniosku o dofinansowanie**
+H2: **Jak można sfinansować szkolenie**
 
-> Jeśli rozważasz finansowanie szkolenia ze środków zewnętrznych, poinformuj o tym sekretariat. Zapytaj o ofertę opisującą zakres wybranego szkolenia.
+Możliwe ścieżki (krótko, bez obietnicy przyznania środków):
+
+- **Budżet firmy** — firma pokrywa całość albo część kosztu.
+- **Krajowy Fundusz Szkoleniowy (KFS)** — w naborze urzędu pracy właściwego dla firmy.
+- **Inne programy** — zależnie od aktualnych naborów.
+
+Zakres pomocy szkoły: przygotowujemy ofertę opisującą program i koszt szkolenia, potrzebną do wniosku `[inne dokumenty i pomoc przy wniosku — do potwierdzenia przez szkołę]`.
 
 > Dostępność wsparcia i wymagane dokumenty zależą od aktualnego programu oraz instytucji finansującej.
 
@@ -113,36 +121,38 @@ Uzasadnienie: sekcja wskazuje użyteczny krok bez deklarowania uprawnienia firmy
 
 H2: **Przed zamówieniem szkolenia**
 
-**Czy musimy mieć gotowy program?**
+Cztery tematy: koszt, dopasowanie programu, organizacja, formalności.
 
-> Możesz zacząć od opisu zadań zespołu i obszarów, które chce rozwijać. Zakres programu ustalisz z sekretariatem.
+**Ile kosztuje szkolenie dla firmy?** (koszt)
 
-**Czy szkolenie musi odpowiadać kursowi z katalogu?**
+> Cena zależy od tematu, liczby godzin, liczby osób i formy zajęć. Wycenę przygotujemy po zapytaniu; jest bezpłatna i niezobowiązująca.
 
-> Szkolenia dla firm mają program ustalany indywidualnie. W zapytaniu wskaż tematy z katalogu lub opisz własne potrzeby.
+**Czy program musi odpowiadać kursowi z katalogu?** (dopasowanie programu)
 
-**Co podać, żeby zapytać o cenę?**
+> Nie. Możesz wskazać tematy z katalogu albo opisać zadania zespołu — program ustalimy pod potrzeby i poziom grupy.
 
-> Podaj temat szkolenia i orientacyjną liczbę uczestników. Jeśli znasz preferowany termin lub formę zajęć, dopisz je w wiadomości. Pozostałe szczegóły ustalicie w kontakcie z sekretariatem.
+**Gdzie i kiedy odbywają się zajęcia?** (organizacja)
 
-**Czy mogę zapytać, jeśli nie znam jeszcze liczby uczestników?**
+> Online albo stacjonarnie `[miejsca do potwierdzenia]`, w terminie uzgodnionym z firmą. `[Wielkość grupy i sprzęt — do potwierdzenia przez szkołę]`
 
-> Tak. Podaj przybliżoną liczbę albo zaznacz, że nie jest jeszcze ustalona.
+**Jakie dokumenty dostanie firma i uczestnicy?** (formalności)
 
-Uwaga redakcyjna: ostatnia odpowiedź wymaga, aby proces obsługi i formularz faktycznie dopuszczały takie zapytanie. Pytania o miejsce, sprzęt i różne poziomy grup dopisać po potwierdzeniu zasad organizacji. Nie powtarzać w FAQ całej sekcji finansowania.
+> `[Do potwierdzenia przez szkołę: faktura, umowa, certyfikat ukończenia, oferta do wniosku o dofinansowanie]`
 
-## 7. Formularz
+Uwaga redakcyjna: odpowiedzi w nawiasach kwadratowych wpisać dopiero po potwierdzeniu przez szkołę. Nie powtarzać w FAQ całej sekcji finansowania.
 
-H2: **Zapytaj o szkolenie dla swojego zespołu**
+## 7. Formularz wyceny
+
+H2: **Zamów wycenę szkolenia dla zespołu**
 
 > Opisz krótko, czego ma się nauczyć zespół. Na tej podstawie ustalimy szczegóły potrzebne do przygotowania programu i wyceny.
 
 | Pole | Wymagane? | Wskazówka |
 |---|---|---|
-| Firma | Tak | np. Przykładowa sp. z o.o. |
-| E-mail do kontaktu | Tak | np. anna@firma.pl; nie blokować innych poprawnych domen |
-| Czego ma się nauczyć zespół? | Tak | np. skład katalogów w InDesign lub grafiki do kampanii |
+| Temat szkolenia | Tak | wybór z listy tematów z sekcji 2 albo „Inny” |
+| Potrzeby zespołu | Tak | np. skład katalogów w InDesign lub grafiki do kampanii |
 | Orientacyjna liczba osób | Nie | Możesz wpisać przybliżenie lub zostawić pole puste. |
+| E-mail | Tak | np. anna@firma.pl; nie blokować innych poprawnych domen |
 | Telefon | Nie | Podaj, jeśli wolisz rozmowę telefoniczną. |
 
 Przycisk: **Wyślij zapytanie o wycenę**
@@ -151,11 +161,13 @@ Mikrotekst: **Zapytanie nie zobowiązuje do zamówienia szkolenia.**
 
 Potwierdzenie po skutecznym wysłaniu:
 
-> Dziękujemy za zapytanie. Skontaktujemy się w sprawie potrzeb zespołu i szczegółów szkolenia.
+> Dziękujemy za zapytanie. Potwierdzenie wysłaliśmy na Twój e-mail. Skontaktujemy się w sprawie potrzeb zespołu i szczegółów szkolenia.
 
 Błąd wysyłki:
 
-> Nie udało się wysłać zapytania. Twoje dane pozostały w formularzu. Spróbuj ponownie lub skontaktuj się z sekretariatem.
+> Nie udało się wysłać formularza. Twoje dane zostały w polach. Spróbuj ponownie albo zadzwoń: +48 504 068 626.
+
+Zgoda (zatwierdzona 29.11.2026): „Wyrażam zgodę na przetwarzanie moich danych osobowych przez Publishing School w celu przygotowania wyceny szkolenia. Szczegóły w polityce prywatności.” Pełna treść formularza we wszystkich kontekstach: [copy-deck.md](../strategy/copy-deck.md), „Formularz kontaktowy i zgłoszeniowy”.
 
 Warunek wdrożenia: komunikaty mają odpowiadać rzeczywistemu działaniu, w tym zachowaniu wpisanych danych. Obok formularza wyświetlić potwierdzony numer, e-mail i godziny sekretariatu. Informację o wykorzystaniu danych dopasować do zapytania B2B i podlinkować właściwą politykę prywatności. Nie kopiować zgody rekrutacyjnej z formularza zapisu na kurs.
 
@@ -165,7 +177,7 @@ Uzasadnienie: wymagany temat pomaga rozpocząć przygotowanie oferty, a brak dok
 
 ## Sygnały zaufania
 
-Nie dodajemy osobnej sekcji z fikcyjnymi referencjami. „Logotypy demo” mogą zostać w prezentacji klientowi jako demonstracja układu; nie są argumentem w treści oferty. Rzeczywistą realizację, opinię lub doświadczenie szkoły można pokazać w sekcji nauczania po potwierdzeniu materiałów i zgód. Dotychczasowe „Od 1998 roku” wymaga wskazania źródła przed traktowaniem jako zweryfikowanego dowodu w finalnej treści.
+Decyzja 25.11: na stronie nie ma opinii kursantów, ocen Google ani osobnej sekcji logotypów. Nie dodajemy też fikcyjnych referencji. Rzeczywistą realizację, opinię lub doświadczenie szkoły można pokazać w sekcji nauczania po potwierdzeniu materiałów i zgód. Dotychczasowe „Od 1998 roku” wymaga wskazania źródła przed traktowaniem jako zweryfikowanego dowodu w finalnej treści.
 
 ## Alternatywy do hero
 
@@ -175,15 +187,16 @@ Nie dodajemy osobnej sekcji z fikcyjnymi referencjami. „Logotypy demo” mogą
 | Krótszy | Szkolenia graficzne dla firm | Warto sprawdzić przy ograniczonej szerokości hero; większa rola opisu. |
 | Z naciskiem na format | Zamknięte szkolenie dla Twojego zespołu | Przy ruchu szukającym szkolenia dedykowanego, z grafiką wskazaną w opisie. |
 
-CTA: „Zapytaj o wycenę” jest rekomendowane, bo trafnie opisuje początek rozmowy. „Zamów wycenę” można porównać jako bardziej stanowczy wariant. Na jednej wersji strony zachować jeden komunikat główny, powtarzany przy naturalnych punktach decyzji.
+CTA (decyzja 25.11): **Zamów wycenę** jako jedyny komunikat główny, powtarzany w hero, po sekcji współpracy i w formularzu. „Zadzwoń” zostaje pomocnicze.
 
 ## Co zmienić w obecnej makiecie
 
-- Zachować hero, zakres, proces, FAQ i formularz, z powyższą treścią.
-- Zastąpić ogólną sekcję „Jak uczymy” sekcją metody i organizacji; włączyć do niej fakty z paska.
-- Przenieść proces przed finansowanie.
-- Zastąpić cztery karty dofinansowań krótką sekcją z linkiem do szczegółów.
-- Zachować logotypy demo wyłącznie jako oznaczoną część prezentacji.
+W Figmie są dwie wersje strony, obie nazwane „Oferta dla firm=”, położone jedna na drugiej. Bliższa tej architekturze jest wersja bez opinii (hero „Szkolenia graficzne dopasowane do pracy Twojego zespołu”).
+
+- Zachować hero, zakres, organizację, współpracę, FAQ i formularz, z powyższą treścią.
+- Dodać sekcję Finansowanie między współpracą a FAQ.
+- Usunąć z układu logotypy demo i pasek CTA między sekcjami; w wersji z opiniami — także karuzelę opinii Google.
+- Wszystkie przyciski główne: „Zamów wycenę”.
 - Podłączyć CTA i kotwice; zapewnić jawny kontakt telefoniczny.
 - Nie dopasowywać liczby akapitów i kart do roboczych placeholderów. Układ powinien wynikać z potrzebnej treści.
 
