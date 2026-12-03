@@ -77,28 +77,29 @@ Kroki (3.12):
   - Eksport zmiennych (Semantic bez `prototype/*`, potrzebne skale Primitive, style tekstu) skryptem tylko do odczytu do `design/tokens/figma-variables.json`.
   - Generator `tokens.css`: wartości Mobile w `:root`, Desktop w `@media (width >= 64rem)`, margines tabletu w `@media (width >= 48rem)`.
   - Typografia jako tokeny `--text-h1…caption` z line-height i tracking, klasy `text-h1` itd.
-  - Role sekcji (`--section-x/y/y-compact/gap`, `--hero-top`, kontener 1280).
-  - `globals.css`: import tokenów i aliasy shadcn; usunięcie `chart-*`, `sidebar-*`, `.dark`, `@custom-variant dark` i nadpisań radius.
+  - Role sekcji (`--padding-section-x|y|y-compact|gap`, `--spacing-hero-top`, kontener 1280).
+  - `globals.css`: import tokenów i aliasy shadcn; usunięcie `chart-*`, `sidebar-*`, `.dark` i nadpisań radius; `@custom-variant dark` nieaktywny (`&:not(*)`), bo bez niego klasy `dark:` z `components/ui` działają przy ciemnym motywie systemu.
   - `layout.tsx`: bez `ThemeProvider`, Geist Mono i `suppressHydrationWarning`; `color-scheme: light`, `metadataBase`. Usunięcie `next-themes`.
   - Ikony: generator SVG → eksporty nazwane, komponent `Icon` (rozmiary 20/24/32/40/48/56).
   - Prymitywy `Section`, `Container`, `SectionHeader`.
-- **Pliki:** utworzyć `design/tokens/figma-variables.json`, `scripts/build_tokens.py`, `scripts/test_build_tokens.py`, `scripts/build_icons.py`, `scripts/test_build_icons.py`, `app/app/tokens.css` (generowany), `app/components/icons/icon.tsx`, `app/components/icons/material-symbols.tsx` (generowany), `app/components/layout/section.tsx`, `app/tests/unit/icon.test.tsx`, `app/tests/e2e/tokens.spec.ts`. Zmienić `app/app/globals.css`, `app/app/layout.tsx`, `app/package.json`. Usunąć `app/components/theme-provider.tsx`.
-- **Interfejsy (produkuje):** klasy `text-h1|h2|h3|h4|subtitle|body-md|body-sm|caption`; zmienne `--section-x`, `--section-y`, `--section-y-compact`, `--section-gap`, `--hero-top`, `--input-min-height`; `Icon({ icon, size = 24, label?, className })`; eksporty `SchoolIcon`, `StarIcon` itd.; `Section({ id?, tone?: "default" | "muted" | "gradient" | "dark", compact?, children })`, `Container`, `SectionHeader({ badge?, title, description?, align? })`.
+- **Pliki:** utworzyć `design/tokens/figma-variables.json`, `scripts/build_tokens.py`, `scripts/test_build_tokens.py`, `scripts/build_icons.py`, `scripts/test_build_icons.py`, `app/app/tokens.css` (generowany), `app/components/icons/icon.tsx`, `app/components/icons/material-symbols.ts` (generowany), `app/components/layout/section.tsx`, `app/tests/unit/icons/icon.test.tsx`, `app/tests/unit/layout/section.test.tsx`, `app/tests/unit/lib/cn.test.ts`, `app/tests/unit/source-rules.test.ts`, `app/tests/e2e/tokens.spec.ts`. Zmienić `app/app/globals.css`, `app/app/layout.tsx`, `app/package.json`, `app/lib/utils.ts` (`cn` zna klasy z tokenów; importy w `components/ui`). Usunąć `app/components/theme-provider.tsx`.
+- **Interfejsy (produkuje):** klasy `text-h1|h2|h3|h4|subtitle|body-md|body-sm|caption`; zmienne z nazw ścieżek Figmy: `--padding-section-x|y|y-compact|gap`, `--spacing-hero-top`, `--component-input-min-height`, `--grid-gutter`; `Icon({ icon, size?, label?, className })` z danymi `<Nazwa>Icon`, `<Nazwa>FilledIcon`, `<Nazwa>Size20Icon`; `Section({ id?, tone?: "default" | "gradient", spacing?: "default" | "compact", children })`, `Container`, `SectionHeader({ badge?, title, description?, align?, as? })`. Kroki i uzasadnienie zmian względem pierwotnej listy: [etap 1](2026-12-03-frontend-etap-1.md).
 - **Skille:** `figma-use` (tylko odczyt), `shadcn` (customization, design-system), `impeccable` (craft-floor), `vercel-react-best-practices` (bundle-barrel-imports, server-hoist-static-io), `ui-ux-pro-max` (weryfikacja tokenów: typografia, kontrast, odstępy, breakpointy).
 - **Zależności:** etap 0.
 - **Kryteria akceptacji:**
   - Wartości zgodne z Figmą: `--foreground` #0a0a0a, `--muted-foreground` #404040, `--input` #737373, `--card` #f5f5f5, `--cat-3d-foreground` #4d3119.
   - h1 36/44 przy 390 px i 48/56 przy 1440 px; h2 30/36 i 40/48.
-  - `--section-x` 20 / 32 / 80 przy 390 / 768 / 1440 px.
+  - `--padding-section-x` 20 / 32 / 80 przy 390 / 768 / 1440 px.
   - `rounded-lg` = 8 px, `shadow-sm` = Tailwind; grep w `app/components` i `app/app`: 0 trafień `#[0-9a-f]{3,6}` poza `tokens.css` i 0 `dark:` poza `components/ui` (te usuwa etap 2).
-- **Testy:** `python3 -m unittest scripts/test_build_tokens.py scripts/test_build_icons.py`; Vitest (`Icon`: rozmiar, `aria-hidden`, `label` → `role="img"`); Playwright `tokens.spec.ts`: `getComputedStyle` na `/` dla `body` i h1 na 390 i 1440 px.
-- **Git:** `feat(tokens): generate tokens from Figma Semantic`, `feat(icons): material symbols`, `refactor(app): remove dark mode`; tag `fe-stage-1`.
+- **Testy:** `python3 -m unittest scripts/test_build_tokens.py scripts/test_build_icons.py`; Vitest (`Icon`: rozmiar, `aria-hidden`, `label` → `role="img"`); Playwright `tokens.spec.ts` na 4 szerokościach: `getComputedStyle` dla `body` i elementów z `text-h1`, `text-h2`, `px-(--padding-section-x)`; ciemny motyw systemu nie zmienia kolorów na `/` i `/kontakt`.
+- **Git:** `feat(tokens): generate tokens from Figma Semantic and remove dark mode`, `feat(icons): generate Material Symbols icon data`, `feat(layout): add Section, Container and SectionHeader`, `docs: stage 1 plan, spec and changelog`; tag `fe-stage-1`. Etap zaakceptowany 3.12 ([odbiór](2026-12-03-frontend-etap-1.md#odbiór-312)).
 
 ## Etap 2. Prymitywy UI
 
 - **Zakres:**
   - Button: `variant` primary/secondary/ghost/link, `surface` light/dark, 48 px, ikony przez `data-icon`, focus teal 2 px z odstępem 2, bez cienia (D5).
-  - Badge: `variant` × `color` (web, 3d, dtp, marketing, neutral, important, info, white) × `size` sm/default.
+  - Badge: `variant` × `color` (web, 3d, dtp, marketing, neutral, important, info, white) × `size` sm/default. Kolor `white` według D10 ze [specu](../specs/frontend-hi-fi.md) po akceptacji właściciela; do tego czasu bez pary `white/fg` na `white/bg` (decyzja z 3.12).
+  - Decyzja właściciela na starcie etapu: wyłączenie domyślnej palety Tailwinda (`@theme { --color-*: initial; }`; przeniesiona z etapu 1, [backlog](../backlog.md) B19).
   - Card: domyślnie `bg-card rounded-3xl`, `CardTitle` z `render` na nagłówek.
   - Input, Textarea, Select, Field według D1.
   - Checkbox; Accordion (motyw light/dark, `padding-y` 32, ikony Material).

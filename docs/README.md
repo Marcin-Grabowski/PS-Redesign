@@ -12,13 +12,16 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 | Etap | Zakres | Stan |
 |---|---|---|
 | 0 | Dokumentacja, decyzje, narzędzia testowe, zależności i bezpieczeństwo | ✓ zakończony (tag `fe-stage-0`), raport do odbioru |
-| 1 | Tokeny i fundamenty | czeka na akceptację startu |
-| 2–5 | Kontrolki UI, dane i trasy, nagłówek i stopka, formularz | — |
+| 1 | Tokeny i fundamenty | ✓ zakończony i zaakceptowany 3.12 (tag `fe-stage-1`) |
+| 2 | Prymitywy UI | zakres do akceptacji: [szkic](plans/2026-12-03-frontend-etap-2.md); nierozpoczęty |
+| 3–5 | Dane i trasy, nagłówek i stopka, formularz | — |
 | 6–9 | Strony w parach (sekcje razem ze stronami) | — |
 | 10–11 | SEO wersji demonstracyjnej, odbiór końcowy (`v1.0.0-rc.1`) | — |
 
 **Otwarte**
 - Formularz: w v1.0.0 tryb demonstracyjny, bez n8n; nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`. Wysyłka przez n8n: v1.1.0.
+- Badge `color=white`: propozycja D10 ([spec](specs/frontend-hi-fi.md), rozdz. 4) czeka na akceptację; do tego czasu kod nie łączy `white/fg` z `white/bg`.
+- Paleta Tailwinda: decyzja o jej wyłączeniu zapada na starcie etapu 2 ([backlog](backlog.md) B19).
 - Publikacja demonstracyjna na Vercelu — tylko po osobnej akceptacji.
 - Pozostałe pozycje (push gałęzi, materiały do produkcji, porządki w Figmie, migracja, CMS, blog): [backlog.md](backlog.md).
 
@@ -56,7 +59,7 @@ Plan makiety na 29.11 ([plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-
 |---|---|---|---|
 | [decisions.md](decisions.md) | living | in review | What did the owner decide, and why? |
 | [figma-links.md](figma-links.md) | living | in review | Where is a screen or section in Figma? |
-| [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md) | living | approved | How is the Figma Hi-Fi design built in `app/`: decisions D1–D8, component map, code structure? |
+| [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md) | living | approved | How is the Figma Hi-Fi design built in `app/`: decisions D1–D10, component map, code structure? |
 | [roadmap.md](roadmap.md) | living | in review | Which versions come after v1.0.0 and what goes into each? |
 | [backlog.md](backlog.md) | living | in review | Which features, fixes and deferred tasks are outside the current plan? |
 | [../CHANGELOG.md](../CHANGELOG.md) | living | — | What changed in each stage and release? |

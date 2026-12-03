@@ -4,6 +4,27 @@ Zmiany w stronie Publishing School (`app/`) i w dokumentacji projektu. Format: [
 
 ## [Unreleased]
 
+### Etap 1 — tokeny i fundamenty (tag `fe-stage-1`)
+
+#### Dodane
+- Tokeny z Figmy: eksport `design/tokens/figma-variables.json` (183 zmienne Semantic, 103 Primitive, 30 stylów tekstu, siatki, gradient), generator `scripts/build_tokens.py` i plik `app/app/tokens.css` (Mobile, tablet od 768 px, Desktop od 1024 px).
+- Typografia jako klasy Tailwinda `text-h1` … `text-caption`; gradient `bg-brand-gradient`; kontener `max-w-site` (1280 px).
+- Ikony Material Symbols: generator `scripts/build_icons.py`, 118 eksportów danych i komponent `Icon` (dostępny: dekoracyjny albo z etykietą).
+- Prymitywy `Section`, `Container`, `SectionHeader`.
+- `cn` w `lib/utils.ts` zna klasy z tokenów (`text-h1` … jako rozmiar tekstu, `bg-brand-gradient`, `max-w-site`); komponenty importują `cn` tylko stąd.
+- Testy: generatory (unittest), `Icon`, sekcje, `cn`, reguły źródeł (brak hex, trybu ciemnego i importów `cn` z pominięciem `lib/utils`), E2E na 4 szerokościach: wartości tokenów, typografia i odstęp sekcji na elementach, ciemny motyw systemu bez zmian kolorów na `/` i `/kontakt`.
+
+#### Zmienione
+- `globals.css`: aliasy shadcn wskazują role Semantic; zaokrąglenia i cienie domyślne Tailwinda (równe Figmie). Widoczne skutki zgodne z Figmą: karty #f5f5f5, tekst #0a0a0a, tekst pomocniczy #404040 (było #525252), błędy formularza #811b1d (było #ae2222), akcent tekstu #b04090 (było #96367b), kolory kategorii, promienie (`rounded-lg` 8 zamiast 10 px, karta 12 zamiast 14 px).
+
+#### Usunięte
+- Tryb ciemny: `next-themes`, `ThemeProvider`, `.dark`, zmienne `chart-*` i `sidebar-*`, Geist Mono. Klasy `dark:` w komponentach shadcn są nieaktywne (`@custom-variant dark (&:not(*))`), więc ciemny motyw systemu nie zmienia strony.
+
+#### Decyzje z odbioru (3.12)
+- Zaakceptowane zmiany kolorów, typografii i zaokrągleń; Badge „Nadtytuł” jak w Figmie; D8: H2 30/36 px Mobile, 40/48 px Desktop.
+- Badge `color=white`: propozycja D10 w [specu](docs/specs/frontend-hi-fi.md) czeka na akceptację; para `white/fg` na `white/bg` (1,26:1) nie jest używana.
+- Wyłączenie domyślnej palety Tailwinda: decyzja w etapie 2. Odłożone uwagi: [backlog](docs/backlog.md) B15–B25.
+
 ### Etap 0 — środowisko i dokumentacja (tag `fe-stage-0`)
 
 #### Dodane
