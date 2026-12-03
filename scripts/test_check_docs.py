@@ -111,7 +111,7 @@ class CheckDocsTest(unittest.TestCase):
         self.assertEqual(len(cd.check_instructions_file(self.t.root)), 1)
 
     def test_repo_root(self):
-        for name in ("README.md", "AGENTS.md", "PRODUCT.md"):
+        for name in ("README.md", "AGENTS.md", "PRODUCT.md", "CHANGELOG.md"):
             self.t.write(name)
         self.assertEqual(cd.check_repo_root(self.t.root), [])
         self.t.write("PODSUMOWANIE.md")

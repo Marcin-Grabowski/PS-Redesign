@@ -5,11 +5,11 @@ Status: approved
 
 > **Dla agentów:** wymagany skill `superpowers:subagent-driven-development` albo `superpowers:executing-plans`. Przed startem każdego etapu rozpisz go na kroki TDD (`superpowers:writing-plans`, kroki z checkboxami `- [ ]`) w tym pliku albo w pliku etapu `docs/plans/YYYY-MM-DD-frontend-etap-N.md`. Ten plan ustala zakres, pliki, interfejsy i kryteria odbioru etapów; kroki powstają dopiero wtedy, gdy znane są wyniki etapów wcześniejszych.
 
-**Cel:** docelowy front-end Publishing School w `app/`, zgodny z Figmą PS-Hi-Fi, 11 stron z mapy strony (bez bloga) i strony pomocnicze.
+**Cel:** v1.0.0 — kompletna strona demonstracyjna Publishing School w `app/` (portfolio UX/UI, prezentacja klientowi), zgodna z Figmą PS-Hi-Fi: 11 stron z mapy strony (bez bloga) i strony pomocnicze. Fundament dalszych wersji ([roadmap](../roadmap.md)), nie jednorazowa makieta.
 
 **Architektura:** tokeny generowane z eksportu zmiennych Figmy → prymitywy shadcn (Base UI) przestylowane tokenami → dane typowane w `content/` → obudowa strony w grupie tras `(site)` → formularz w 4 typach → pionowe plasterki: sekcje i strony razem, para po parze, każda strona porównywana z Figmą przy 390 i 1440 px.
 
-**Stos:** Next 16.4.6 (App Router, SSG, `proxy.ts`), React 19.3, TypeScript strict, Tailwind 4.3, shadcn `base-nova` + @base-ui/react, embla-carousel; testy: Vitest + Testing Library, Playwright + `@axe-core/playwright` (N1); narzędzia repo w Pythonie (biblioteka standardowa).
+**Stos:** Node `>=24.15.0 <25`, Next 16.4.6 (App Router, SSG), React 19.3, TypeScript strict, Tailwind 4.3, shadcn `base-nova` + @base-ui/react, embla-carousel; testy: Vitest + Testing Library, Playwright + `@axe-core/playwright` (N1); narzędzia repo w Pythonie (biblioteka standardowa).
 
 **Spec:** [docs/specs/frontend-hi-fi.md](../specs/frontend-hi-fi.md). Decyzje D1–D8 i N1–N3 tam, rozdz. 4.
 
@@ -26,7 +26,11 @@ Status: approved
 - Przed kodem w danym obszarze Next.js: przewodnik z `app/node_modules/next/dist/docs/`. Przed edycją UI: `craft-floor.md` z Impeccable.
 - Tryb Native, etapami: po każdym etapie raport i odbiór właściciela; następny etap dopiero po akceptacji. Bez samodzielnych zmian wizualnych, bez duplikowania istniejących komponentów. Push, merge i deploy tylko na polecenie właściciela.
 - Semantyka HTML niezależna od skali typograficznej: poziom nagłówka wynika ze struktury strony (jeden `h1`, bez pomijania poziomów), wygląd z klasy stylu (D8).
-- Placeholdery N2 i niezatwierdzone treści prawne nie trafiają na produkcję: blokuje to test wydania w etapie 11.
+- Placeholdery N2 i niezatwierdzone treści prawne nie trafiają na produkcję: blokuje to test wydania w etapie 11. Wydanie produkcyjne jest poza v1.0.0; o publikacji demonstracyjnej na Vercelu z placeholderami decyduje właściciel przy jej akceptacji.
+- Zakres v1.0.0 (decyzja z 3.12): strona demonstracyjna, uruchamiana lokalnie; bez hostingu produkcyjnego, migracji domeny, CMS, bazy danych, wysyłki e-maili, n8n, komunikatora AI i przekierowań produkcyjnych. Odłożone zadania trafiają do [backlogu](../backlog.md), nie do etapów.
+- Metoda każdego etapu: analiza wymagań → kontekst z Figmy → plan kroków → implementacja → testy → kontrola wizualna → przegląd kodu → raport → akceptacja właściciela → commit i tag. Niezależny recenzent (`superpowers:requesting-code-review`) przy kluczowych zmianach architektury i przed wydaniem.
+- Wersje: Semantic Versioning; tagi `fe-stage-N` i `fe-release-candidate`, wersja do odbioru `v1.0.0-rc.1`, tag `v1.0.0` dopiero po odbiorze. Bez automatycznego merge do `main`. Zmiany każdego etapu w `CHANGELOG.md` (sekcja Unreleased).
+- Architektura: UI oddzielone od danych i logiki, kompozycja, responsywność przez CSS, tokeny, typy TypeScript; YAGNI, DRY, KISS, bez abstrakcji na zapas.
 - Formularz z zaślepką wysyłki (D9) nie mówi, że wiadomość ani potwierdzenie zostały wysłane.
 - Link „Blog”: `https://publishingschool.pl/blog/` (sprawdzony 3.12).
 
@@ -63,6 +67,9 @@ Kroki (3.12):
 - [x] 0.7 Testy istniejących komponentów: `Accordion` (Base UI, rozwijanie kliknięciem) i `ContactForm` (`useActionState` + server action: podsumowanie błędów z fokusem, pole-pułapka, oraz test „KNOWN VIOLATION until stage 5” dla komunikatu o wysyłce przy zaślepce). Każdy sprawdzony mutacją: zepsuty krok, usunięte pole-pułapka, poprawiony komunikat → test pada.
 - [x] 0.8 Po przeglądzie kodu: `reuseExistingServer: false` (wcześniej Playwright po cichu testował obcy serwer na porcie 3100), poprawki dokumentów.
 - [x] 0.9 Test fokusu po błędzie czeka na efekt (`waitFor`): wcześniej wyścig z `useEffect`, 2/12 przebiegów czerwone; po poprawce 0/30; bez przeniesienia fokusu w komponencie test pada.
+- [x] 0.10 Zależności (zaakceptowane 3.12): `shadcn` w `devDependencies`, `npm audit fix` bez `--force` (16 → 0), `engines` Node `>=24.15.0 <25`, `app/.nvmrc`; `npm ci`, `npm audit` i `npm audit --omit=dev` → 0; zbudowany CSS identyczny bajtowo z poprzednim buildem; `shadcn/tailwind.css` rozwiązuje się do `node_modules/shadcn/dist/tailwind.css`.
+- [x] 0.11 Zakres v1.0.0 (demo): decyzje, spec, plan, `PRODUCT.md`, `AGENTS.md`, `docs/README.md`; nowe `docs/roadmap.md`, `docs/backlog.md`, `CHANGELOG.md` (dopuszczony w katalogu głównym przez `check_docs.py`).
+- [x] 0.12 Końcowy przegląd kodu etapu 0, commit, przesunięcie lokalnego tagu `fe-stage-0` (nieopublikowany).
 
 ## Etap 1. Tokeny i fundamenty
 
@@ -106,7 +113,7 @@ Kroki (3.12):
   - Zrzut każdego stanu (default/hover/focus/disabled) porównany ze screenshotem zestawu z Figmy; różnice wypisane w opisie commita.
   - 0 importów `lucide-react`; `Rating` czytany przez czytnik jako tekst, nie gwiazdki.
   - Lint, typecheck, build.
-- **Testy:** Vitest + Testing Library: klasy wariantów, `aria-invalid` i `data-invalid` w `Field`, klawiatura w Tabs i Accordion, etykieta `Rating`. Weryfikacja wizualna na stronach od etapu 6.
+- **Testy:** Vitest + Testing Library (`@testing-library/user-event` do testów klawiatury tylko po akceptacji nowej zależności): klasy wariantów, `aria-invalid` i `data-invalid` w `Field`, klawiatura w Tabs i Accordion, etykieta `Rating`. Weryfikacja wizualna na stronach od etapu 6.
 - **Git:** commit na grupę komponentów; tag `fe-stage-2`.
 
 ## Etap 3. Dane i treść
@@ -115,9 +122,8 @@ Kroki (3.12):
   - `content/courses.ts`: 4 kierunki roczne i 16 kursów krótkich (★ z mapy). Pola: `slug`, `kind`, `category`, `name`, `lead`, `price`, `hours`, `mode`, `term: string | null`, `program`, `faq`, `tools`; dane z copy-decku, braki według N2.
   - `content/navigation.ts`: menu, mega menu, stopka, linki prawne, link Blog (D4), strony z sekcją kontaktu dla CTA nagłówka.
   - `content/school.ts`: dane z `lib/contact.ts`.
-  - `content/redirects.ts`: 30 adresów z §4 mapy i 3 adresy 410.
   - Usunięcie `lib/courses.ts`, `lib/course-pages.ts`; z `lib/contact.ts` zostają typy formularza.
-- **Pliki:** utworzyć `app/content/{courses,navigation,school,redirects}.ts`, `app/tests/unit/content/*.test.ts`; zmienić importy w obecnych stronach; usunąć `app/lib/courses.ts`, `app/lib/course-pages.ts`.
+- **Pliki:** utworzyć `app/content/{courses,navigation,school}.ts`, `app/tests/unit/content/*.test.ts`; zmienić importy w obecnych stronach; usunąć `app/lib/courses.ts`, `app/lib/course-pages.ts`.
 - **Interfejsy:** `getCourse(slug)`, `getAnnualCourses()`, `getShortCourses(category?)`, `courseHref(course)` → `/grafika-3d/` lub `/kursy-krotkie/{slug}/`; `navigation.main`, `navigation.footer`, `headerCta(pathname)` → `{ label, href }`.
 - **Skille:** `vercel-react-best-practices` (`server-serialization`), `superpowers:test-driven-development`.
 - **Zależności:** etap 0 (decyzje N2, D4).
@@ -147,7 +153,7 @@ Kroki (3.12):
   - `aria-current` tylko na bieżącej stronie.
   - Zrzuty nagłówka, mega menu, menu mobilnego i stopki zgodne ze screenshotami Figmy.
   - axe: 0 naruszeń.
-- **Testy:** Playwright `shell.spec.ts` (klawiatura, menu, `aria-current`, linki z `navigation.ts` bez 404 po etapach 6–9), axe; Vitest `headerCta`.
+- **Testy:** projekt Playwright `mobile` z emulacją dotyku (`isMobile`, `hasTouch`; uwaga z przeglądu etapu 0); Playwright `shell.spec.ts` (klawiatura, menu, `aria-current`, linki z `navigation.ts` bez 404 po etapach 6–9), axe; Vitest `headerCta`.
 - **Git:** `feat(layout): header, mega menu, mobile menu, footer`; tag `fe-stage-4`.
 
 ## Etap 5. Formularz kontaktowy
@@ -155,7 +161,7 @@ Kroki (3.12):
 - **Zakres:**
   - `ContactForm` z `type`: general, course-annual, course-short, business. Pola według Contact form `7518:20900` i zmiennych `forms/*` (np. course-short: termin; business: liczba osób, temat, potrzeby). Listy Termin i Temat z nakładek `7884:88131`, `7884:88133`, `8279:19593`, `8279:19595`.
   - Stany: błąd, wysyłanie, sukces, porażka z ponowieniem; zachowanie danych po błędzie; fokus na podsumowaniu.
-  - Czysta walidacja i `handleContactSubmission(formData, sender)`; server action z wysyłką-zaślepką (D9). Dopóki sender jest zaślepką, formularz nie pokazuje komunikatu, że wiadomość lub potwierdzenie zostały wysłane (decyzja z 3.12); treść tego stanu do akceptacji właściciela.
+  - Czysta walidacja i `handleContactSubmission(formData, sender)`; server action z senderem demonstracyjnym (bez sieci, D9). Parametr `sender` to jedyne przygotowanie pod n8n w v1.1.0 (formularz → Server Action → webhook n8n); bez klienta n8n, zmiennych środowiskowych i kolejek. Dopóki sender jest zaślepką, formularz nie pokazuje komunikatu, że wiadomość lub potwierdzenie zostały wysłane (decyzja z 3.12); treść tego stanu do akceptacji właściciela.
   - Z obecnego kodu zostają honeypot, podsumowanie błędów i `useActionState`.
 - **Pliki:** utworzyć `app/lib/contact-form/{schema,submit,action}.ts`, `app/components/contact-form/{contact-form,fields}.tsx`, `app/tests/unit/contact-form/*.test.ts(x)`. Usunąć `app/components/contact-form.tsx`, `app/app/kontakt/actions.ts`.
 - **Interfejsy:** `type ContactFormType = "general" | "course-annual" | "course-short" | "business"`; `validateContact(type, data) → { errors, values }`; `handleContactSubmission(formData, sender: (msg) => Promise<void>) → ContactFormState`; `ContactForm({ type, courseSlug?, heading? })`.
@@ -192,34 +198,37 @@ Każdy plasterek ma ten sam schemat.
 | 8 | Rekrutacja `3873:19195` / `7233:23208`; Dofinansowanie `3873:19478` / `7328:23864`; Dla firm `6903:39539` / `8250:17296` | Enrollment paths i Funding paths (zakładki na desktopie, wybór ścieżki na mobile, jeden stan); Cards steps; Contact Business z formularzami general/business; Cards course 3 kol. i basic 3 kol. Usunięcie `/jak-sie-zapisac` | 6, 7 | `fe-stage-8` |
 | 9 | O nas `3873:19308` / `8250:20045`; Kadra `6673:94144` / `8250:22355`; Galeria `6706:44967` / `8250:21462`; Kontakt `6023:35282` / `8250:20853`; strony pomocnicze (N3) | Hero Profile i ContactSplit; Cards feature, teacher (`[NAUCZYCIEL]`), gallery (`[ZDJĘCIE]`); List / Teachers; List / Gallery (6 → 16) z Lightbox (Dialog, strzałki, licznik, Esc); Miejsce nauki; School details; `not-found.tsx`, `/dziekujemy/`, `/dla-firm/dziekujemy/`, polityka prywatności, procedura reklamacyjna. Usunięcie starego `/kontakt` i `/kurs/[slug]` | 6–8 | `fe-stage-9` |
 
-## Etap 10. Trasy i SEO
+## Etap 10. SEO wersji demonstracyjnej
 
 - **Zakres:**
-  - Przekierowania 301 z `content/redirects.ts` w `next.config.ts`; kod 410 w `proxy.ts` dla 3 usuniętych stron.
-  - `sitemap.ts`, `robots.ts`; canonical i OpenGraph na każdej stronie; dane strukturalne `EducationalOrganization` i `Course`.
-- **Pliki:** zmienić `app/next.config.ts`; utworzyć `app/proxy.ts`, `app/app/sitemap.ts`, `app/app/robots.ts`, `app/tests/e2e/routing.spec.ts`.
-- **Skille:** `vercel-react-best-practices`; przewodniki `proxy` i `redirecting` z `node_modules/next/dist/docs/`.
+  - Metadane każdej strony (tytuł, opis, OpenGraph, canonical z `/` na końcu względem adresu bazowego z konfiguracji), dane strukturalne `EducationalOrganization` i `Course`, `sitemap.ts`.
+  - Indeksowanie dla demo: `robots.ts` blokuje roboty i strony mają `noindex`, bo to nieoficjalna propozycja redesignu prawdziwej szkoły. Przełączenie na indeksowanie opisane w dokumencie migracji.
+  - Kontrola semantyki: landmarki, jeden `h1`, kolejność nagłówków, `lang`, teksty alternatywne.
+  - Dokumentacja ewentualnej przyszłej migracji: nowy `migration.md` w `docs/architecture/` (301 z §4 mapy strony, 410, domena, `/blog/`, indeksowanie). Przekierowań i `proxy.ts` nie implementujemy ([backlog](../backlog.md) B4, B5).
+- **Pliki:** utworzyć `app/app/sitemap.ts`, `app/app/robots.ts`, `app/tests/e2e/seo.spec.ts`, `migration.md` w `docs/architecture/`; zmienić metadane w `app/app/(site)/**`.
+- **Skille:** `vercel-react-best-practices`; przewodniki metadata, sitemap i robots z `node_modules/next/dist/docs/`.
 - **Zależności:** etapy 6–9.
-- **Kryteria akceptacji:** każdy stary adres z §4 zwraca 301 na nowy; 3 adresy zwracają 410; sitemap zawiera wszystkie trasy z mapy (bez bloga); canonical z `/` na końcu.
-- **Testy:** Playwright `routing.spec.ts` (`request.get` z `maxRedirects: 0`); Vitest dla generatora sitemap.
-- **Git:** `feat(routing): redirects, 410, sitemap`; tag `fe-stage-10`.
+- **Kryteria akceptacji:** każda trasa z mapy (bez bloga) ma tytuł, opis i canonical; sitemap zawiera wszystkie trasy; `robots.txt` i meta `noindex` w demo; semantyka bez błędów axe.
+- **Testy:** Playwright `seo.spec.ts` (metadane, `robots.txt`, `noindex`, jeden `h1`); Vitest dla generatora sitemap.
+- **Git:** `feat(seo): metadata, sitemap, demo indexing`; tag `fe-stage-10`.
 
 ## Etap 11. Odbiór końcowy
 
 - **Zakres:**
   - Pełny Playwright na 4 szerokościach i przy 320 px; powiększenie tekstu do 200%.
-  - `impeccable audit` (raport, bez zmian designu), `impeccable detect` na serwerze lokalnym.
+  - Impeccable `audit`, `critique`, `adapt`, `harden`, `optimize`, `polish` jako raport (bez zmian zatwierdzonego designu), `impeccable detect` na serwerze lokalnym; audyt dostępności (axe, klawiatura, czytnik), wydajności (Lighthouse) i kontrola wizualna 390/768/1024/1440.
   - Przegląd kodu całej gałęzi (`superpowers:requesting-code-review`).
-  - Aktualizacja `app/README.md`, `docs/README.md` i statusu spec.
+  - Aktualizacja `app/README.md`, `docs/README.md`, statusu spec i `CHANGELOG.md` (sekcja `1.0.0-rc.1`); `app/package.json` `version` → `1.0.0-rc.1`.
+  - Opcjonalna publikacja demonstracyjna na Vercelu tylko po osobnej akceptacji właściciela.
 - **Skille:** `impeccable`, `superpowers:requesting-code-review`, `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch`.
 - **Zależności:** etap 10.
 - **Kryteria akceptacji:**
   - Wszystkie testy zielone; build bez ostrzeżeń.
   - Raport Impeccable bez P0/P1 wynikających z kodu (uwagi do designu jako lista dla właściciela).
-  - Test wydania: zbudowany HTML (`.next/server/app/**/*.html`) nie zawiera `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` ani niezatwierdzonych tekstów prawnych. Dopóki brakuje treści, test jest czerwony, a wydanie produkcyjne zablokowane (N2).
+  - Test wydania: zbudowany HTML (`.next/server/app/**/*.html`) nie zawiera `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` ani niezatwierdzonych tekstów prawnych. Dopóki brakuje treści, test jest czerwony, a wydanie produkcyjne zablokowane (N2). W v1.0.0 (demo) wynik testu idzie do raportu; o publikacji demo z placeholderami decyduje właściciel.
   - Odbiór właściciela na 390 i 1440 px.
-- **Git:** tag `fe-release-candidate`; push i scalenie z `main` tylko na polecenie właściciela.
+- **Git:** tagi `fe-release-candidate` i `v1.0.0-rc.1`; tag `v1.0.0` dopiero po końcowym odbiorze. Push i scalenie z `main` tylko na polecenie właściciela.
 
 ## Poza planem
 
-D9 (dostawca e-mail i limit zapytań w server action), deploy na Vercel, blog, zmiany w Figmie z rozdz. 9 spec.
+Wszystko spoza zakresu v1.0.0 jest w [backlogu](../backlog.md) (m.in. n8n i wysyłka e-maili, komunikator AI, przekierowania i migracja domeny, CMS, blog, porządki w Figmie). Kolejne wersje: [roadmap](../roadmap.md). Publikacja demonstracyjna na Vercelu: tylko po osobnej akceptacji.

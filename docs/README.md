@@ -7,21 +7,21 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 
 ## Front-end Hi-Fi (od 2026-12-03)
 
-**Cel:** docelowy front-end w `app/` zgodny z Figmą PS-Hi-Fi: 11 stron z mapy strony (bez bloga) i strony pomocnicze. Projekt wdrożenia: [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md); etapy: [plans/2026-12-03-frontend-hi-fi.md](plans/2026-12-03-frontend-hi-fi.md). Gałąź `frontend-development`, tryb Native: właściciel odbiera każdy etap przed następnym ([decyzje z 3.12](decisions.md)).
+**Cel:** v1.0.0 — kompletna strona demonstracyjna w `app/` według Figmy PS-Hi-Fi, do portfolio UX/UI i prezentacji klientowi; bez wdrożenia komercyjnego i migracji domeny ([decyzje z 3.12](decisions.md)). Projekt wdrożenia: [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md); etapy: [plans/2026-12-03-frontend-hi-fi.md](plans/2026-12-03-frontend-hi-fi.md); kolejne wersje: [roadmap.md](roadmap.md); odłożone zadania: [backlog.md](backlog.md); zmiany: [CHANGELOG.md](../CHANGELOG.md). Gałąź `frontend-development`, tryb Native: właściciel odbiera każdy etap przed następnym.
 
 | Etap | Zakres | Stan |
 |---|---|---|
-| 0 | Decyzje D1–D8, N1–N3, rejestr linków Figmy, narzędzia testowe | do odbioru |
-| 1–5 | Tokeny, kontrolki UI, dane, nagłówek i stopka, formularz | po odbiorze etapu 0 |
+| 0 | Dokumentacja, decyzje, narzędzia testowe, zależności i bezpieczeństwo | ✓ zamknięty, tag `fe-stage-0` |
+| 1 | Tokeny i fundamenty | czeka na akceptację startu |
+| 2–5 | Kontrolki UI, dane i trasy, nagłówek i stopka, formularz | — |
 | 6–9 | Strony w parach (sekcje razem ze stronami) | — |
-| 10–11 | Przekierowania, SEO, odbiór końcowy | — |
+| 10–11 | SEO wersji demonstracyjnej, odbiór końcowy (`v1.0.0-rc.1`) | — |
 
-**Otwarte poza planem**
-- D9: dostawca e-mail formularza (odłożona). Do tego czasu formularz działa z zaślepką i nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`.
+**Otwarte**
+- Formularz: w v1.0.0 tryb demonstracyjny, bez n8n; nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`. Wysyłka przez n8n: v1.1.0.
 - Push `main` i `frontend-development` na GitHub — na polecenie właściciela.
-- Hosting (Vercel, root `app`) i to, co obsłuży `https://publishingschool.pl/blog/` po przeniesieniu domeny na nową aplikację.
-- Materiały do produkcji: zdjęcia prac i kadry, nauczyciele, terminy kursów krótkich, opinie, teksty prawne. Bez nich placeholdery `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` blokują wydanie produkcyjne (N2).
-- Propozycje zmian w Figmie ze specu, rozdz. 9 — do akceptacji.
+- Publikacja demonstracyjna na Vercelu — tylko po osobnej akceptacji.
+- Pozostałe pozycje (materiały do produkcji, porządki w Figmie, migracja, CMS, blog): [backlog.md](backlog.md).
 
 Plan makiety na 29.11 ([plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-25-makieta-29-listopada.md)) jest zamknięty. Jego decyzje D6 i D7 rozstrzygnął stan pliku: ramek `7107:48181` i `6511:53973` już nie ma, zostały `7056:22145` i `6903:39539`.
 
@@ -58,6 +58,9 @@ Plan makiety na 29.11 ([plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-
 | [decisions.md](decisions.md) | living | in review | What did the owner decide, and why? |
 | [figma-links.md](figma-links.md) | living | in review | Where is a screen or section in Figma? |
 | [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md) | living | approved | How is the Figma Hi-Fi design built in `app/`: decisions D1–D8, component map, code structure? |
+| [roadmap.md](roadmap.md) | living | in review | Which versions come after v1.0.0 and what goes into each? |
+| [backlog.md](backlog.md) | living | in review | Which features, fixes and deferred tasks are outside the current plan? |
+| [../CHANGELOG.md](../CHANGELOG.md) | living | — | What changed in each stage and release? |
 | [strategy/copy-deck.md](strategy/copy-deck.md) | living | in review | What copy and facts go on each page? |
 | [architecture/site-map.md](architecture/site-map.md) | living | in review | What pages, URLs, menus and breadcrumbs does the site have? |
 | [architecture/site-architecture.md](architecture/site-architecture.md) | living | in review | What was wrong with the old site map, navigation and the "Dla firm" page? |
@@ -82,6 +85,8 @@ Pick the folder by what the document **is**, regardless of the skill, plugin or 
 | a spec or solution design | `specs/` | `topic.md` | `Type: living`, `Status: draft` |
 | an audit or analysis | `audits/` | `YYYY-MM-DD-topic.md` | `Type: snapshot` |
 | a decision | a new row in `decisions.md` | — | — |
+| a future feature, fix or deferred task | a new row in `backlog.md` | — | — |
+| a change in a stage or release | an entry in `../CHANGELOG.md` (Unreleased) | — | — |
 | design-system knowledge | `design-system/` | `topic.md` | `Type: living`, `Status: draft` |
 | a Figma frame link | a row in `figma-links.md` | — | — |
 | content strategy or copy | `strategy/` | `topic.md` | `Type: living`, `Status: draft` |

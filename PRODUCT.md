@@ -32,7 +32,8 @@ Praktyczne zajęcia z praktykami są faktem wspierającym, nie rdzeniem pozycjon
 
 ## Capabilities and Constraints
 
-- Prototyp statyczny: `prototype/build.py` składa strony z komponentów, Tailwind CSS, interakcje w `prototype/assets/app.js`.
+- Wersja v1.0.0: strona demonstracyjna w `app/` (Next.js, shadcn, Tailwind) według Figmy Hi-Fi, do portfolio UX/UI i prezentacji klientowi. Bez wdrożenia komercyjnego, migracji domeny, CMS i wysyłki e-maili; formularze działają w trybie demonstracyjnym i nie mówią, że wiadomość została wysłana. Kolejne wersje (n8n, komunikator AI): `docs/roadmap.md`.
+- Prototyp statyczny (wcześniejszy etap): `prototype/build.py` składa strony z komponentów, Tailwind CSS, interakcje w `prototype/assets/app.js`.
 - Treści: `docs/strategy/copy-deck.md` (fakty z publishingschool.pl, stan na 15.09.2026).
 - Język strony: polski. Zwracamy się na „Ty”.
 - Informacje o dofinansowaniu są ogólne i wymagają zastrzeżenia, że nie są poradą prawną ani finansową.
