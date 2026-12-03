@@ -19,7 +19,7 @@ Wersja v1.0.0: kompletna, działająca strona demonstracyjna Publishing School w
 - Architektura: rozdzielenie UI od danych i logiki, kompozycja zamiast przełączników, responsywność przez CSS (bez duplikowania komponentów per viewport), tokeny zamiast wartości wpisanych ręcznie, typy TypeScript, semantyczny HTML. YAGNI, DRY, KISS: bez abstrakcji i infrastruktury na zapas.
 - Next 16: `proxy.ts` zamiast `middleware`; przed kodem czytać przewodnik w `app/node_modules/next/dist/docs/`.
 - AGENTS.md: sekcje płaskie, jeden gradient `bg/gradient`, nagłówek 80 px pozycjonowany absolutnie z rezerwą `spacing/hero/top`, kolory tylko z Semantic, nic z Preline, ścieżka `app/components/ui/` bez zmian.
-- Decyzje z 3.12 (do wpisania w decisions.md): bez trybu ciemnego, ikony Material Symbols, ocena „5,0 · 109 opinii” w kodzie, pierwsze wydanie bez bloga, dostawca e-mail później.
+- Decyzje z 3.12 (w [decisions.md](../decisions.md)): bez trybu ciemnego, ikony Material Symbols, ocena „5,0 · 109 opinii” w kodzie, pierwsze wydanie bez bloga, dostawca e-mail później.
 
 ## 3. Podejścia
 

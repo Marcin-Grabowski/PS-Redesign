@@ -27,7 +27,7 @@ Status: approved
 - Tryb Native, etapami: po każdym etapie raport i odbiór właściciela; następny etap dopiero po akceptacji. Bez samodzielnych zmian wizualnych, bez duplikowania istniejących komponentów. Push, merge i deploy tylko na polecenie właściciela.
 - Semantyka HTML niezależna od skali typograficznej: poziom nagłówka wynika ze struktury strony (jeden `h1`, bez pomijania poziomów), wygląd z klasy stylu (D8).
 - Placeholdery N2 i niezatwierdzone treści prawne nie trafiają na produkcję: blokuje to test wydania w etapie 11. Wydanie produkcyjne jest poza v1.0.0; o publikacji demonstracyjnej na Vercelu z placeholderami decyduje właściciel przy jej akceptacji.
-- Zakres v1.0.0 (decyzja z 3.12): strona demonstracyjna, uruchamiana lokalnie; bez hostingu produkcyjnego, migracji domeny, CMS, bazy danych, wysyłki e-maili, n8n, komunikatora AI i przekierowań produkcyjnych. Odłożone zadania trafiają do [backlogu](../backlog.md), nie do etapów.
+- Zakres v1.0.0 (decyzja z 3.12): strona demonstracyjna uruchamiana lokalnie; cele i wyłączenia w [specu](../specs/frontend-hi-fi.md), rozdz. 1. Odłożone zadania trafiają do [backlogu](../backlog.md), nie do etapów.
 - Metoda każdego etapu: analiza wymagań → kontekst z Figmy → plan kroków → implementacja → testy → kontrola wizualna → przegląd kodu → raport → akceptacja właściciela → commit i tag. Niezależny recenzent (`superpowers:requesting-code-review`) przy kluczowych zmianach architektury i przed wydaniem.
 - Wersje: Semantic Versioning; tagi `fe-stage-N` i `fe-release-candidate`, wersja do odbioru `v1.0.0-rc.1`, tag `v1.0.0` dopiero po odbiorze. Bez automatycznego merge do `main`. Zmiany każdego etapu w `CHANGELOG.md` (sekcja Unreleased).
 - Architektura: UI oddzielone od danych i logiki, kompozycja, responsywność przez CSS, tokeny, typy TypeScript; YAGNI, DRY, KISS, bez abstrakcji na zapas.
@@ -161,7 +161,7 @@ Kroki (3.12):
 - **Zakres:**
   - `ContactForm` z `type`: general, course-annual, course-short, business. Pola według Contact form `7518:20900` i zmiennych `forms/*` (np. course-short: termin; business: liczba osób, temat, potrzeby). Listy Termin i Temat z nakładek `7884:88131`, `7884:88133`, `8279:19593`, `8279:19595`.
   - Stany: błąd, wysyłanie, sukces, porażka z ponowieniem; zachowanie danych po błędzie; fokus na podsumowaniu.
-  - Czysta walidacja i `handleContactSubmission(formData, sender)`; server action z senderem demonstracyjnym (bez sieci, D9). Parametr `sender` to jedyne przygotowanie pod n8n w v1.1.0 (formularz → Server Action → webhook n8n); bez klienta n8n, zmiennych środowiskowych i kolejek. Dopóki sender jest zaślepką, formularz nie pokazuje komunikatu, że wiadomość lub potwierdzenie zostały wysłane (decyzja z 3.12); treść tego stanu do akceptacji właściciela.
+  - Czysta walidacja i `handleContactSubmission(formData, sender)`; server action z senderem demonstracyjnym (bez sieci, D9). Parametr `sender` to jedyne przygotowanie pod n8n w v1.1.0 (formularz → Server Action albo Route Handler → webhook n8n); bez klienta n8n, zmiennych środowiskowych i kolejek. Dopóki sender jest zaślepką, formularz nie pokazuje komunikatu, że wiadomość lub potwierdzenie zostały wysłane (decyzja z 3.12); treść tego stanu do akceptacji właściciela.
   - Z obecnego kodu zostają honeypot, podsumowanie błędów i `useActionState`.
 - **Pliki:** utworzyć `app/lib/contact-form/{schema,submit,action}.ts`, `app/components/contact-form/{contact-form,fields}.tsx`, `app/tests/unit/contact-form/*.test.ts(x)`. Usunąć `app/components/contact-form.tsx`, `app/app/kontakt/actions.ts`.
 - **Interfejsy:** `type ContactFormType = "general" | "course-annual" | "course-short" | "business"`; `validateContact(type, data) → { errors, values }`; `handleContactSubmission(formData, sender: (msg) => Promise<void>) → ContactFormState`; `ContactForm({ type, courseSlug?, heading? })`.
@@ -202,14 +202,14 @@ Każdy plasterek ma ten sam schemat.
 
 - **Zakres:**
   - Metadane każdej strony (tytuł, opis, OpenGraph, canonical z `/` na końcu względem adresu bazowego z konfiguracji), dane strukturalne `EducationalOrganization` i `Course`, `sitemap.ts`.
-  - Indeksowanie dla demo: `robots.ts` blokuje roboty i strony mają `noindex`, bo to nieoficjalna propozycja redesignu prawdziwej szkoły. Przełączenie na indeksowanie opisane w dokumencie migracji.
+  - Indeksowanie dla demo (nieoficjalna propozycja redesignu prawdziwej szkoły): jedno ustawienie indeksowania, w demo wyłączone. Wtedy każda strona ma `noindex` (meta `robots` i nagłówek `X-Robots-Tag`), a `robots.txt` nie blokuje robotów (blokada uniemożliwiłaby im odczyt `noindex`) i nie wskazuje sitemapy. Włączenie indeksowania opisane w dokumencie migracji.
   - Kontrola semantyki: landmarki, jeden `h1`, kolejność nagłówków, `lang`, teksty alternatywne.
   - Dokumentacja ewentualnej przyszłej migracji: nowy `migration.md` w `docs/architecture/` (301 z §4 mapy strony, 410, domena, `/blog/`, indeksowanie). Przekierowań i `proxy.ts` nie implementujemy ([backlog](../backlog.md) B4, B5).
 - **Pliki:** utworzyć `app/app/sitemap.ts`, `app/app/robots.ts`, `app/tests/e2e/seo.spec.ts`, `migration.md` w `docs/architecture/`; zmienić metadane w `app/app/(site)/**`.
 - **Skille:** `vercel-react-best-practices`; przewodniki metadata, sitemap i robots z `node_modules/next/dist/docs/`.
 - **Zależności:** etapy 6–9.
-- **Kryteria akceptacji:** każda trasa z mapy (bez bloga) ma tytuł, opis i canonical; sitemap zawiera wszystkie trasy; `robots.txt` i meta `noindex` w demo; semantyka bez błędów axe.
-- **Testy:** Playwright `seo.spec.ts` (metadane, `robots.txt`, `noindex`, jeden `h1`); Vitest dla generatora sitemap.
+- **Kryteria akceptacji:** każda trasa z mapy (bez bloga) ma tytuł, opis i canonical; sitemap zawiera wszystkie trasy; w demo każda strona ma `noindex` (meta i nagłówek), `robots.txt` nie ma `Disallow: /` ani wpisu `Sitemap`; semantyka bez błędów axe.
+- **Testy:** Playwright `seo.spec.ts` (metadane, `noindex` w meta i nagłówku, treść `robots.txt`, jeden `h1`); Vitest dla generatora sitemap.
 - **Git:** `feat(seo): metadata, sitemap, demo indexing`; tag `fe-stage-10`.
 
 ## Etap 11. Odbiór końcowy
@@ -223,9 +223,9 @@ Każdy plasterek ma ten sam schemat.
 - **Skille:** `impeccable`, `superpowers:requesting-code-review`, `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch`.
 - **Zależności:** etap 10.
 - **Kryteria akceptacji:**
-  - Wszystkie testy zielone; build bez ostrzeżeń.
+  - Wszystkie testy domyślnych zestawów (`npm run test`, `npm run test:e2e`) zielone; build bez ostrzeżeń. Test wydania produkcyjnego to osobny skrypt `npm run test:release`, poza domyślnymi zestawami.
   - Raport Impeccable bez P0/P1 wynikających z kodu (uwagi do designu jako lista dla właściciela).
-  - Test wydania: zbudowany HTML (`.next/server/app/**/*.html`) nie zawiera `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` ani niezatwierdzonych tekstów prawnych. Dopóki brakuje treści, test jest czerwony, a wydanie produkcyjne zablokowane (N2). W v1.0.0 (demo) wynik testu idzie do raportu; o publikacji demo z placeholderami decyduje właściciel.
+  - Test wydania: zbudowany HTML (`.next/server/app/**/*.html`) nie zawiera `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` ani niezatwierdzonych tekstów prawnych. Dopóki brakuje treści, test jest czerwony, a wydanie produkcyjne zablokowane (N2). W v1.0.0 (demo) test jest czerwony z założenia, a jego wynik idzie do raportu; o publikacji demo z placeholderami decyduje właściciel.
   - Odbiór właściciela na 390 i 1440 px.
 - **Git:** tagi `fe-release-candidate` i `v1.0.0-rc.1`; tag `v1.0.0` dopiero po końcowym odbiorze. Push i scalenie z `main` tylko na polecenie właściciela.
 

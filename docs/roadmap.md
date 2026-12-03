@@ -19,9 +19,7 @@ Numeracja według Semantic Versioning: `v1.0.x` to poprawki błędów, `v1.x.0` 
 
 ## v1.0.0 — strona demonstracyjna
 
-Zakres i kryteria: [spec front-endu](specs/frontend-hi-fi.md), rozdz. 1. W skrócie: design system w kodzie (tokeny Primitive i Semantic, komponenty), wszystkie zaakceptowane podstrony, responsywność 390–1440 px, nawigacja i interakcje z prototypu Figmy, filtrowanie kursów, galeria z lightboxem, formularze w trybie demonstracyjnym, lokalne typowane dane, podstawowe SEO, WCAG 2.2 AA, testy jednostkowe, funkcjonalne i wizualne. Uruchamiana lokalnie; publikacja demonstracyjna na Vercelu tylko po osobnej akceptacji.
-
-Bez: hostingu produkcyjnego, migracji domeny i WordPressa, CMS, bazy danych, wysyłki e-maili, n8n, komunikatora AI, przekierowań produkcyjnych.
+Strona demonstracyjna według Figmy Hi-Fi, uruchamiana lokalnie; publikacja na Vercelu tylko po osobnej akceptacji. Cele i wyłączenia: [spec front-endu](specs/frontend-hi-fi.md), rozdz. 1.
 
 ## v1.1.0 — formularze i n8n
 

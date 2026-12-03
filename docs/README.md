@@ -11,7 +11,7 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 
 | Etap | Zakres | Stan |
 |---|---|---|
-| 0 | Dokumentacja, decyzje, narzędzia testowe, zależności i bezpieczeństwo | ✓ zamknięty, tag `fe-stage-0` |
+| 0 | Dokumentacja, decyzje, narzędzia testowe, zależności i bezpieczeństwo | ✓ zakończony (tag `fe-stage-0`), raport do odbioru |
 | 1 | Tokeny i fundamenty | czeka na akceptację startu |
 | 2–5 | Kontrolki UI, dane i trasy, nagłówek i stopka, formularz | — |
 | 6–9 | Strony w parach (sekcje razem ze stronami) | — |
@@ -19,9 +19,8 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 
 **Otwarte**
 - Formularz: w v1.0.0 tryb demonstracyjny, bez n8n; nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`. Wysyłka przez n8n: v1.1.0.
-- Push `main` i `frontend-development` na GitHub — na polecenie właściciela.
 - Publikacja demonstracyjna na Vercelu — tylko po osobnej akceptacji.
-- Pozostałe pozycje (materiały do produkcji, porządki w Figmie, migracja, CMS, blog): [backlog.md](backlog.md).
+- Pozostałe pozycje (push gałęzi, materiały do produkcji, porządki w Figmie, migracja, CMS, blog): [backlog.md](backlog.md).
 
 Plan makiety na 29.11 ([plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-25-makieta-29-listopada.md)) jest zamknięty. Jego decyzje D6 i D7 rozstrzygnął stan pliku: ramek `7107:48181` i `6511:53973` już nie ma, zostały `7056:22145` i `6903:39539`.
 
