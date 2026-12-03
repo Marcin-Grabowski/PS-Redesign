@@ -22,7 +22,7 @@ Status: approved
 - Jeden gradient: `bg/gradient`. Sekcje płaskie. Bez trybu ciemnego. Ikony Material Symbols. Bez Preline.
 - Bez osi `viewport` w propsach. Mobile do 1023 px, Desktop od 1024 px, margines tabletu od 768 px (D3).
 - Treść: teksty UI z Figmy, fakty z copy-decku, treści tylko z makiety jako `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` (N2).
-- Impeccable (`audit`, `critique`, `polish`) tylko raportuje. Uwagi, które zmieniałyby zatwierdzony design, idą do właściciela.
+- Impeccable (`audit`, `critique`, `polish`) i `ui-ux-pro-max` tylko weryfikują i raportują: bez nowego design systemu, zmian palety, typografii, layoutu i komponentów. Uwagi wykraczające poza Figmę idą do właściciela. Hierarchia źródeł: Figma Hi-Fi → design system i zmienne → decyzje → spec → rekomendacje skilli.
 - Przed kodem w danym obszarze Next.js: przewodnik z `app/node_modules/next/dist/docs/`. Przed edycją UI: `craft-floor.md` z Impeccable.
 - Tryb Native, etapami: po każdym etapie raport i odbiór właściciela; następny etap dopiero po akceptacji. Bez samodzielnych zmian wizualnych, bez duplikowania istniejących komponentów. Push, merge i deploy tylko na polecenie właściciela.
 - Semantyka HTML niezależna od skali typograficznej: poziom nagłówka wynika ze struktury strony (jeden `h1`, bez pomijania poziomów), wygląd z klasy stylu (D8).
@@ -84,7 +84,7 @@ Kroki (3.12):
   - Prymitywy `Section`, `Container`, `SectionHeader`.
 - **Pliki:** utworzyć `design/tokens/figma-variables.json`, `scripts/build_tokens.py`, `scripts/test_build_tokens.py`, `scripts/build_icons.py`, `scripts/test_build_icons.py`, `app/app/tokens.css` (generowany), `app/components/icons/icon.tsx`, `app/components/icons/material-symbols.tsx` (generowany), `app/components/layout/section.tsx`, `app/tests/unit/icon.test.tsx`, `app/tests/e2e/tokens.spec.ts`. Zmienić `app/app/globals.css`, `app/app/layout.tsx`, `app/package.json`. Usunąć `app/components/theme-provider.tsx`.
 - **Interfejsy (produkuje):** klasy `text-h1|h2|h3|h4|subtitle|body-md|body-sm|caption`; zmienne `--section-x`, `--section-y`, `--section-y-compact`, `--section-gap`, `--hero-top`, `--input-min-height`; `Icon({ icon, size = 24, label?, className })`; eksporty `SchoolIcon`, `StarIcon` itd.; `Section({ id?, tone?: "default" | "muted" | "gradient" | "dark", compact?, children })`, `Container`, `SectionHeader({ badge?, title, description?, align? })`.
-- **Skille:** `figma-use` (tylko odczyt), `shadcn` (customization, design-system), `impeccable` (craft-floor), `vercel-react-best-practices` (bundle-barrel-imports, server-hoist-static-io).
+- **Skille:** `figma-use` (tylko odczyt), `shadcn` (customization, design-system), `impeccable` (craft-floor), `vercel-react-best-practices` (bundle-barrel-imports, server-hoist-static-io), `ui-ux-pro-max` (weryfikacja tokenów: typografia, kontrast, odstępy, breakpointy).
 - **Zależności:** etap 0.
 - **Kryteria akceptacji:**
   - Wartości zgodne z Figmą: `--foreground` #0a0a0a, `--muted-foreground` #404040, `--input` #737373, `--card` #f5f5f5, `--cat-3d-foreground` #4d3119.
@@ -106,7 +106,7 @@ Kroki (3.12):
   - Zamiana lucide na `Icon`, usunięcie `lucide-react`. Obecne strony mają się kompilować (nadpisania `h-11` usunięte).
 - **Pliki:** zmienić `app/components/ui/{button,badge,card,input,textarea,select,field,checkbox,accordion,carousel}.tsx`; utworzyć `app/components/ui/{breadcrumb,tabs,radio-group,dialog,sheet,navigation-menu,text-link,list,rating}.tsx`; testy `app/tests/unit/ui/*.test.tsx`; `app/README.md` (wymiana ikon po `shadcn add`).
 - **Interfejsy:** `buttonVariants({ variant, surface, size })`; `Badge({ variant, color, size })`; `Rating({ value: 5 | 4.5 | 4, count?: number, size?: "sm" | "md" })` z etykietą dostępności; `TextLink({ href, icon?, children })`.
-- **Skille:** `shadcn` (`npx shadcn@latest docs <komponent>` przed każdym komponentem, reguły base-vs-radix, forms, icons), `figma-design-to-code` (`get_design_context` każdego zestawu z rozdz. 5 spec), `vercel-composition-patterns` (jawne warianty), `impeccable`.
+- **Skille:** `shadcn` (`npx shadcn@latest docs <komponent>` przed każdym komponentem, reguły base-vs-radix, forms, icons), `figma-design-to-code` (`get_design_context` każdego zestawu z rozdz. 5 spec), `vercel-composition-patterns` (jawne warianty), `impeccable`, `ui-ux-pro-max` (stany, dostępność, wzorce shadcn).
 - **Zależności:** etap 1.
 - **Kryteria akceptacji:**
   - Każdy wariant i stan z Figmy ma odpowiednik w `cva`.
@@ -145,7 +145,7 @@ Kroki (3.12):
   - `StickyCta` (montowany w etapie 6). Logo SVG z `8080:563`.
   - `trailingSlash: true`. Usunięcie `site-shell.tsx` i `app/kontakt/layout.tsx`.
 - **Pliki:** utworzyć `app/app/(site)/layout.tsx`, `app/components/layout/site-header/{site-header,desktop-nav,mega-menu,mobile-menu,header-cta}.tsx`, `app/components/layout/site-footer.tsx`, `app/components/layout/sticky-cta.tsx`, `app/public/brand/logo.svg`, `app/tests/e2e/shell.spec.ts`. Zmienić `app/next.config.ts`. Usunąć `app/components/{site-header,site-footer,site-shell}.tsx`, `app/app/kontakt/layout.tsx`. Przenieść obecne trasy do `(site)`.
-- **Skille:** `figma-design-to-code` (`6788:32338`, `6994:40818`, `6929:58365`, `8359:70585`, `7058:12616`, `7055:36704`), `shadcn` (navigation-menu, sheet), `vercel-react-best-practices` (mała wyspa klienta), `vercel-composition-patterns`, `impeccable`.
+- **Skille:** `figma-design-to-code` (`6788:32338`, `6994:40818`, `6929:58365`, `8359:70585`, `7058:12616`, `7055:36704`), `shadcn` (navigation-menu, sheet), `vercel-react-best-practices` (mała wyspa klienta), `vercel-composition-patterns`, `impeccable`, `ui-ux-pro-max` (nawigacja: klawiatura, cele dotyku, responsywność; tylko raport).
 - **Zależności:** etapy 2 i 3.
 - **Kryteria akceptacji:**
   - Nagłówek 80 px na 390 i 1440, nad hero, bez przesunięcia treści.
@@ -182,7 +182,7 @@ Każdy plasterek ma ten sam schemat.
 
 - **Zakres:** sekcje, których jeszcze nie ma (płaskie, jawne warianty), strony z metadata, usunięcie zastąpionych tras.
 - **Pliki:** `app/components/sections/**`, `app/components/cards/**`, `app/app/(site)/**/page.tsx`, `app/public/img/**`, `app/tests/e2e/<strona>.spec.ts`.
-- **Skille:** `figma-design-to-code` (`get_design_context` każdej sekcji i ekranu, zasoby pobrane do `public/img`), `vercel-composition-patterns`, `vercel-react-best-practices`, `shadcn`, `impeccable` (`audit` na koniec, bez zmian designu).
+- **Skille:** `figma-design-to-code` (`get_design_context` każdej sekcji i ekranu, zasoby pobrane do `public/img`), `vercel-composition-patterns`, `vercel-react-best-practices`, `shadcn`, `impeccable` (`audit` na koniec, bez zmian designu), `ui-ux-pro-max` (responsywność, użyteczność, dostępność; tylko raport).
 - **Kryteria akceptacji:**
   - Każda strona przy 390 i 1440 px zgodna ze screenshotem ramki z Figmy: układ i odstępy ±2 px, style tekstu i kolory identyczne. Różnice tylko z N2 i D6, wypisane.
   - Przy 768 i 1024 px brak poziomego przewijania i nachodzenia.
@@ -220,7 +220,7 @@ Każdy plasterek ma ten sam schemat.
   - Przegląd kodu całej gałęzi (`superpowers:requesting-code-review`).
   - Aktualizacja `app/README.md`, `docs/README.md`, statusu spec i `CHANGELOG.md` (sekcja `1.0.0-rc.1`); `app/package.json` `version` → `1.0.0-rc.1`.
   - Opcjonalna publikacja demonstracyjna na Vercelu tylko po osobnej akceptacji właściciela.
-- **Skille:** `impeccable`, `superpowers:requesting-code-review`, `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch`.
+- **Skille:** `impeccable`, `ui-ux-pro-max` (przegląd design systemu, dostępności i responsywności; tylko raport), `superpowers:requesting-code-review`, `superpowers:verification-before-completion`, `superpowers:finishing-a-development-branch`.
 - **Zależności:** etap 10.
 - **Kryteria akceptacji:**
   - Wszystkie testy domyślnych zestawów (`npm run test`, `npm run test:e2e`) zielone; build bez ostrzeżeń. Test wydania produkcyjnego to osobny skrypt `npm run test:release`, poza domyślnymi zestawami.

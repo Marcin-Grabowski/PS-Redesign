@@ -47,6 +47,7 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Do not delete files, layers, variables or collections without an approved list — deleted Figma nodes and files outside git do not come back.
 - Colours: only the owner's `Semantic` variables; no shadcn default colours and no new roles with shadcn names — parallel colour sources caused the variable mess.
 - Nothing from Preline — the system must be self-contained and match the code (shadcn + Tailwind v4).
+- Skills for the front-end: Figma Design to Code (+ Figma MCP), Superpowers, Impeccable, Vercel React Best Practices, Vercel Composition Patterns, shadcn, `ui-ux-pro-max`. Source of truth: Figma Hi-Fi > design system and variables > decisions > spec > skill advice. `impeccable` and `ui-ux-pro-max` only verify and report — they never create a design system or change palette, type, layout or components; advice beyond Figma goes to the owner.
 - Do not use the `design-taste-frontend` skill (taste-skill), even when its description matches the task — its house rules contradict project decisions: no carousels, no violet, addresses without house numbers, no real phone numbers, `.example` contacts.
 - Extend existing styles and variables; never build a parallel set; ask when in doubt — a duplicate typography set was created by mistake on 2026-11-13.
 - Section components stay flat; nest only small shared elements (button, badge, accordion, card) — nested panels block layout edits in instances.
