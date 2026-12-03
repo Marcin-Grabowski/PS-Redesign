@@ -5,36 +5,25 @@ Status: in review
 
 Redesign of the Publishing School website. Mockups in Figma ([links](figma-links.md)), static prototype in `prototype/`, Next.js app in `app/`. Product goals and audience: [PRODUCT.md](../PRODUCT.md). Owner decisions: [decisions.md](decisions.md).
 
-## Plan prac — makieta na nd 29.11, 20:00
+## Front-end Hi-Fi (od 2026-12-03)
 
-**Cel:** wszystkie podstrony z [mapy strony](architecture/site-map.md) w Figmie (desktop 1440 i mobile 360) oraz makieta w kodzie na Vercelu. Szczegóły zadań i warunki „gotowe”: [plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-25-makieta-29-listopada.md). Zrobione zadanie oznacz ✓ przy numerze.
+**Cel:** docelowy front-end w `app/` zgodny z Figmą PS-Hi-Fi: 11 stron z mapy strony (bez bloga) i strony pomocnicze. Projekt wdrożenia: [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md); etapy: [plans/2026-12-03-frontend-hi-fi.md](plans/2026-12-03-frontend-hi-fi.md). Gałąź `frontend-development`, tryb Native: właściciel odbiera każdy etap przed następnym ([decyzje z 3.12](decisions.md)).
 
-**Decyzje właściciela (blokery)**
-
-| # | Decyzja | Do kiedy |
+| Etap | Zakres | Stan |
 |---|---|---|
-| D1 ✓ | Next.js 16.4.0 → 16.4.6. Bez tego nie ma builda, testów w przeglądarce ani Vercela | zdecydowane i wykonane 29.11 |
-| D2 | Push `main` na GitHub, razem z audytami z 23–24.11 | na polecenie właściciela |
-| D3 | Projekt na Vercelu, root `app` | sob 28.11, 12:00 |
-| D4 | Akceptacja hero kursu na desktopie. Bez niej mobile kursów nie dostaje zmian | pt 27.11 |
-| D5 ✓ | Termin Blendera; `sekretariat@` czy `krystyna@`; „Nabór 2026/27 trwa” | zdecydowane: termin 28.11, nabór trwa i sekretariat@ 29.11 |
-| D6 | Która ramka „Kurs krótki <wzór> - mobile” zostaje: `7056:22145` czy `7107:48181` | pt 27.11 |
-| D7 | Która wersja „Dla firm” zostaje: `6511:53973` czy `6903:39539` | pt 27.11 |
+| 0 | Decyzje D1–D8, N1–N3, rejestr linków Figmy, narzędzia testowe | do odbioru |
+| 1–5 | Tokeny, kontrolki UI, dane, nagłówek i stopka, formularz | po odbiorze etapu 0 |
+| 6–9 | Strony w parach (sekcje razem ze stronami) | — |
+| 10–11 | Przekierowania, SEO, odbiór końcowy | — |
 
-**Harmonogram**
+**Otwarte poza planem**
+- D9: dostawca e-mail formularza (odłożona). Do tego czasu formularz działa z zaślepką i nie mówi, że wiadomość lub potwierdzenie zostały wysłane.
+- Push `main` i `frontend-development` na GitHub — na polecenie właściciela.
+- Hosting (Vercel, root `app`) i to, co obsłuży `https://publishingschool.pl/blog/` po przeniesieniu domeny na nową aplikację.
+- Materiały do produkcji: zdjęcia prac i kadry, nauczyciele, terminy kursów krótkich, opinie, teksty prawne. Bez nich placeholdery `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` blokują wydanie produkcyjne (N2).
+- Propozycje zmian w Figmie ze specu, rozdz. 9 — do akceptacji.
 
-| Kiedy | Figma | Kod |
-|---|---|---|
-| śr 25.11 | decyzje D1–D7 | C1 sprawdzanie linków |
-| czw 26.11 | F1 lista kursów krótkich · F2 Jak się zapisać, mobile · F3 Kontakt, mobile | C0 Next.js 16.4.6 · C2 adresy kursów · C3 `/rekrutacja/` |
-| pt 27.11 | F4 kurs roczny, mobile · F5 kurs krótki, mobile · F6 poprawki wzorów kursów · F7 Dofinansowanie, mobile | C4 16 kursów krótkich i `/kursy-krotkie/` · C5 nagłówek i stopka |
-| sob 28.11 | F8 Dla firm, desktop · F9 Dla firm, mobile · F10 O szkole, mobile · F11 Kadra, mobile | C6 360/1440 i dostępność |
-| nd 29.11 do 16:00 | F12 Galeria, mobile · F13 Blog – lista · F14 Blog – artykuł · F15 Blog, mobile | — |
-| nd 29.11, 16–20 | F16 strony pomocnicze (prawna, 404, „Dziękujemy”) | R1 dokumentacja · sprawdzenie końcowe |
-
-R2 (push i Vercel) — tylko na polecenie właściciela, bez stałego terminu.
-
-**Przed startem strony (polecenie właściciela 29.11):** podłączyć wysyłkę e-maili formularza (`app/app/kontakt/actions.ts`, TODO). Potwierdzenia w `Contact form` i w kodzie mówią „Potwierdzenie wysłaliśmy na Twój e-mail”, a dziś nic nie jest wysyłane.
+Plan makiety na 29.11 ([plans/2026-11-25-makieta-29-listopada.md](plans/2026-11-25-makieta-29-listopada.md)) jest zamknięty. Jego decyzje D6 i D7 rozstrzygnął stan pliku: ramek `7107:48181` i `6511:53973` już nie ma, zostały `7056:22145` i `6903:39539`.
 
 ## Project status (2026-11-19)
 
@@ -52,7 +41,7 @@ R2 (push i Vercel) — tylko na polecenie właściciela, bez stałego terminu.
 - A03: main CTAs do not lead to the next step.
 
 **Open since 2026-10-25** ([summary](archive/2026-10-25-summary.md); items 1–2 there are closed):
-1. Choose the target implementation: `prototype/` or `app/`.
+1. ✓ Target implementation: `app/` (2026-12-03, [spec](specs/frontend-hi-fi.md)).
 2. Audit fixes in code: mobile, contrast, keyboard support.
 3. Hero: shorten it on course pages; move the Kontakt form higher.
 4. Materials from the owner: photos of student work, brand-book colours, enrolment dates.
@@ -68,6 +57,7 @@ R2 (push i Vercel) — tylko na polecenie właściciela, bez stałego terminu.
 |---|---|---|---|
 | [decisions.md](decisions.md) | living | in review | What did the owner decide, and why? |
 | [figma-links.md](figma-links.md) | living | in review | Where is a screen or section in Figma? |
+| [specs/frontend-hi-fi.md](specs/frontend-hi-fi.md) | living | approved | How is the Figma Hi-Fi design built in `app/`: decisions D1–D8, component map, code structure? |
 | [strategy/copy-deck.md](strategy/copy-deck.md) | living | in review | What copy and facts go on each page? |
 | [architecture/site-map.md](architecture/site-map.md) | living | in review | What pages, URLs, menus and breadcrumbs does the site have? |
 | [architecture/site-architecture.md](architecture/site-architecture.md) | living | in review | What was wrong with the old site map, navigation and the "Dla firm" page? |
@@ -89,7 +79,7 @@ Pick the folder by what the document **is**, regardless of the skill, plugin or 
 | It is… | Save to | Name | Header |
 |---|---|---|---|
 | a plan | `plans/` | `YYYY-MM-DD-topic.md` | plan's own header |
-| a spec or solution design | `specs/` (create with the first one) | `topic.md` | `Type: living`, `Status: draft` |
+| a spec or solution design | `specs/` | `topic.md` | `Type: living`, `Status: draft` |
 | an audit or analysis | `audits/` | `YYYY-MM-DD-topic.md` | `Type: snapshot` |
 | a decision | a new row in `decisions.md` | — | — |
 | design-system knowledge | `design-system/` | `topic.md` | `Type: living`, `Status: draft` |
