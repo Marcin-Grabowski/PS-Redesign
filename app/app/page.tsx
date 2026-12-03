@@ -532,7 +532,7 @@ export default function HomePage() {
         {/* CTA */}
         <section aria-labelledby="cta-title" className="pb-20">
           <Container>
-            <div className="flex flex-col items-center gap-4 rounded-3xl bg-brand-deep px-6 py-14 text-center text-white">
+            <div className="flex flex-col items-center gap-4 rounded-3xl bg-(--color-gradient-end) px-6 py-14 text-center text-white">
               <h2 id="cta-title" className="text-3xl font-medium tracking-tight sm:text-4xl">
                 Nie wiesz, który kurs wybrać?
               </h2>
