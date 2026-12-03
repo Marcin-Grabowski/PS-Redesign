@@ -27,11 +27,12 @@ export default defineConfig({
     name,
     use: { ...devices["Desktop Chrome"], viewport },
   })),
-  // Tests run against the production build, the same output that ships.
+  // Tests run against a fresh production build, the same output that ships.
+  // Never reuse a server already on the port: it may serve stale code.
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 240_000,
   },
 })

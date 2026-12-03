@@ -17,7 +17,7 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Build the prototype: `cd prototype && python3 build.py`
 - Preview: `python3 -m http.server 8765 --directory prototype` → http://localhost:8765/index.html
 - App: `cd app && npm run dev` · `npm run lint` · `npm run typecheck`
-- App tests: `cd app && npm run test` (Vitest, unit) · `npm run test:e2e` (Playwright: builds, starts on port 3100, runs at 390/768/1024/1440 px)
+- App tests: `cd app && npm run test` (Vitest, unit) · `npm run test:e2e` (Playwright: builds, starts on port 3100 — the port must be free, runs at 390/768/1024/1440 px)
 - Check docs: `python3 scripts/check_docs.py` (exit 0 = OK)
 - Test the checker: `python3 -m unittest scripts/test_check_docs.py`
 - Download Material Symbols SVGs: `bash scripts/download-icons.sh` (add `design/icons/material-symbols --missing` for only the new ones)

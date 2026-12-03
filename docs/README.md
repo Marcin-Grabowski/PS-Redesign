@@ -17,7 +17,7 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 | 10–11 | Przekierowania, SEO, odbiór końcowy | — |
 
 **Otwarte poza planem**
-- D9: dostawca e-mail formularza (odłożona). Do tego czasu formularz działa z zaślepką i nie mówi, że wiadomość lub potwierdzenie zostały wysłane.
+- D9: dostawca e-mail formularza (odłożona). Do tego czasu formularz działa z zaślepką i nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`.
 - Push `main` i `frontend-development` na GitHub — na polecenie właściciela.
 - Hosting (Vercel, root `app`) i to, co obsłuży `https://publishingschool.pl/blog/` po przeniesieniu domeny na nową aplikację.
 - Materiały do produkcji: zdjęcia prac i kadry, nauczyciele, terminy kursów krótkich, opinie, teksty prawne. Bez nich placeholdery `[OPINIA]`, `[TERMIN]`, `[NAUCZYCIEL]`, `[ZDJĘCIE]` blokują wydanie produkcyjne (N2).

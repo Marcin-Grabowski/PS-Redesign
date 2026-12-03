@@ -45,7 +45,7 @@ Najbardziej prawdopodobne problemy, których nie sprawdzą testy pojedynczych za
 ## Etap 0. Decyzje, dokumentacja i narzędzia testowe
 
 - **Zakres:** wpisy D1–D8, N1–N3 i decyzji z 3.12 w `docs/decisions.md`; `docs/figma-links.md` (nazwa PS-Hi-Fi, aktualne node-id ekranów i wzorcowych komponentów, nieistniejące ID usunięte z tabel); `AGENTS.md` (nazwa pliku Figmy, struktura `app/components/` z rozdz. 7 spec); `docs/README.md` (status). Konfiguracja testów (N1).
-- **Pliki:** `docs/decisions.md`, `docs/figma-links.md`, `docs/README.md`, `AGENTS.md`, `app/package.json` (skrypty `test`, `test:e2e`), `app/vitest.config.ts`, `app/playwright.config.ts` (projekty 390×844, 768×1024, 1024×768, 1440×900; `webServer`: build i start), `app/tests/unit/smoke.test.ts`, `app/tests/e2e/smoke.spec.ts`.
+- **Pliki:** `docs/decisions.md`, `docs/figma-links.md`, `docs/README.md`, `AGENTS.md`, `app/package.json` (skrypty `test`, `test:e2e`), `app/vitest.config.ts`, `app/playwright.config.ts` (projekty 390×844, 768×1024, 1024×768, 1440×900; `webServer`: build i start), `app/tests/setup.ts`, `app/tests/unit/smoke.test.tsx`, `app/tests/unit/ui/accordion.test.tsx`, `app/tests/unit/contact-form/contact-form.test.tsx`, `app/tests/e2e/smoke.spec.ts`.
 - **Skille:** `superpowers:verification-before-completion`.
 - **Zależności:** akceptacja decyzji W (D3, D4 link Blog, D6, N1, N2, N3).
 - **Kryteria akceptacji:** `python3 scripts/check_docs.py` → „Docs OK”; `npm run test` i `npm run test:e2e` przechodzą (smoke: `/` zwraca 200 na 4 szerokościach); lint, typecheck, build.
@@ -57,9 +57,12 @@ Kroki (3.12):
 - [x] 0.1 Decyzje D1–D8, N1–N3 i zasady z 3.12 jako wiersze w `docs/decisions.md`; adres bloga sprawdzony (`curl`: 200, canonical).
 - [x] 0.2 `docs/figma-links.md`: nazwa PS-Hi-Fi, ekrany Hi-Fi, wzorcowe komponenty; ID sprawdzone w pliku przez `use_figma` (odczyt), nieistniejące usunięte z tabel.
 - [x] 0.3 `AGENTS.md` (nazwa pliku, struktura `app/`, komendy testów), `docs/README.md` (status), status spec i planu: approved.
-- [x] 0.4 Test jednostkowy `tests/unit/smoke.test.tsx` (render `Button` z aliasem `@/`) — uruchomiony przed konfiguracją: FAIL; po `vitest.config.ts` i `tests/setup.ts` (jest-dom, cleanup): PASS. Bez `@vitejs/plugin-react` i `vite-tsconfig-paths`: Vite 8 kompiluje JSX (Oxc) i czyta aliasy z tsconfig; `@types/node` ^24 (wymóg Vitest 5, runtime Node 24).
+- [x] 0.4 Test jednostkowy `tests/unit/smoke.test.tsx` (render `Button` z aliasem `@/`) — uruchomiony przed konfiguracją: FAIL; po `vitest.config.ts` i `tests/setup.ts` (jest-dom, cleanup): PASS. Bez `@vitejs/plugin-react` i `vite-tsconfig-paths`: Vite 8 kompiluje JSX (Oxc) i czyta aliasy z tsconfig; `@types/node` ^24 (wymóg Vitest 5, runtime Node 24). W drzewie produkcyjnym npm podniósł `postcss` 8.5.31 → 8.5.34 (Vite 8 wymaga `^8.5.34`) i `source-map-js` 1.2.2 → 1.3.0 (postcss 8.5.34 wymaga `^1.2.4`); obie zmiany to wersje poprawkowe, build bez zmian w wyniku testów — do akceptacji właściciela.
 - [x] 0.5 Test E2E `tests/e2e/smoke.spec.ts` (`/` → 200, `lang="pl"`, `h1` widoczny) na projektach `mobile` 390×844, `tablet` 768×1024, `laptop` 1024×768, `desktop` 1440×900; `webServer`: `npm run build && npm run start -- --port 3100`; przeglądarka Chromium.
 - [x] 0.6 Weryfikacja: `check_docs.py`, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:e2e`, `npm run build`.
+- [x] 0.7 Testy istniejących komponentów: `Accordion` (Base UI, rozwijanie kliknięciem) i `ContactForm` (`useActionState` + server action: podsumowanie błędów z fokusem, pole-pułapka, oraz test „KNOWN VIOLATION until stage 5” dla komunikatu o wysyłce przy zaślepce). Każdy sprawdzony mutacją: zepsuty krok, usunięte pole-pułapka, poprawiony komunikat → test pada.
+- [x] 0.8 Po przeglądzie kodu: `reuseExistingServer: false` (wcześniej Playwright po cichu testował obcy serwer na porcie 3100), poprawki dokumentów.
+- [x] 0.9 Test fokusu po błędzie czeka na efekt (`waitFor`): wcześniej wyścig z `useEffect`, 2/12 przebiegów czerwone; po poprawce 0/30; bez przeniesienia fokusu w komponencie test pada.
 
 ## Etap 1. Tokeny i fundamenty
 
@@ -159,7 +162,7 @@ Kroki (3.12):
 - **Skille:** `shadcn` (forms), `figma-design-to-code` (`7518:20900`), `vercel-react-best-practices` (`server-auth-actions`), `superpowers:test-driven-development`.
 - **Zależności:** etapy 2 i 3.
 - **Kryteria akceptacji:**
-  - Każdy typ ma pola, etykiety, podpowiedzi i komunikaty z Figmy.
+  - Każdy typ ma pola, etykiety, podpowiedzi i komunikaty z Figmy. Wyjątek: komunikat sukcesu — w Figmie „Potwierdzenie wysłaliśmy”, co przy zaślepce łamie decyzję z 3.12; nowa treść do akceptacji właściciela. Test „KNOWN VIOLATION until stage 5” w `tests/unit/contact-form/` zmienia się wtedy w zwykłą asercję.
   - Sender z błędem daje stan „failed” z ponowieniem.
   - Bez JS: wysłanie i błędy działają (server action).
   - Podwójne kliknięcie nie wysyła dwa razy (przycisk zablokowany w `pending`).
