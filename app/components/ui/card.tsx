@@ -1,102 +1,70 @@
-import * as React from "react"
+import type { ComponentProps } from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { Icon, type IconData } from "@/components/icons/icon"
 import { cn } from "@/lib/utils"
 
-function Card({
-  className,
-  size = "default",
-  ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+// Figma: Card 6501:59233, property Background = Grey | White | On gradient (here `surface`).
+// radius/2xl 16, padding spacing/6 24, gap/5 20 between the icon tile and the text block, gap/3 12 between
+// title (subtitle/semibold 20/28) and description (body/md/regular). Text colour/text/primary, on the
+// gradient colour/text/inverse. Domain cards (course, teacher, review, gallery) compose these parts in
+// components/cards/ (stages 6–9).
+const cardVariants = cva("group/card flex flex-col gap-5 rounded-2xl p-6", {
+  variants: {
+    surface: {
+      grey: "bg-card text-foreground",
+      white: "bg-background text-foreground",
+      "on-gradient": "bg-(--color-bg-on-gradient) text-(--color-text-inverse)",
+    },
+  },
+  defaultVariants: { surface: "grey" },
+})
+
+function Card({ className, surface, ...props }: ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
+  return <div data-slot="card" className={cn(cardVariants({ surface }), className)} {...props} />
+}
+
+/** Figma Wrapper type=soft, color=brand, size=md: 48 px tile, radius/xl 12, padding 8, icon 32 px. */
+function CardIcon({ icon, className }: { icon: IconData; className?: string }) {
   return (
-    <div
-      data-slot="card"
-      data-size={size}
+    <span
+      data-slot="card-icon"
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
-        className
+        "inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--color-icon-bg-brand) p-2 text-(--color-icon-brand)",
+        className,
       )}
-      {...props}
-    />
+    >
+      <Icon icon={icon} size={32} />
+    </span>
   )
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-header"
-      className={cn(
-        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
-        className
-      )}
-      {...props}
-    />
-  )
+/** Figma text-block: title and description, 12 px apart. */
+function CardHeader({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-header" className={cn("flex flex-col gap-3", className)} {...props} />
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn(
-        "font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
-        className
-      )}
-      {...props}
-    />
-  )
+/** subtitle/semibold; a word longer than the card breaks instead of spilling out. A div by default; pass `render={<h3 />}` (or another level) to fit the page outline (D8). */
+function CardTitle({ className, render, ...props }: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">({ "data-slot": "card-title", className: cn("text-subtitle font-semibold wrap-anywhere", className) } as ComponentProps<"div">, props),
+    render,
+  })
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
+function CardDescription({ className, ...props }: ComponentProps<"p">) {
+  return <p data-slot="card-description" className={cn("text-body-md wrap-anywhere", className)} {...props} />
 }
 
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-action"
-      className={cn(
-        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
-        className
-      )}
-      {...props}
-    />
-  )
+function CardContent({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-content" className={cn("flex flex-col gap-5", className)} {...props} />
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-content"
-      className={cn("px-(--card-spacing)", className)}
-      {...props}
-    />
-  )
+function CardFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div data-slot="card-footer" className={cn("mt-auto flex items-center gap-4", className)} {...props} />
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn(
-        "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-export {
-  Card,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-  CardAction,
-  CardDescription,
-  CardContent,
-}
+export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardIcon, CardTitle, cardVariants }
