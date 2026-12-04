@@ -1,14 +1,6 @@
 import type { Metadata } from "next"
-import {
-  ArrowUpRightIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  LandmarkIcon,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
-  SchoolIcon,
-} from "lucide-react"
+import { Icon } from "@/components/icons/icon"
+import { AccountBalanceIcon, ArrowRightAltIcon, CallIcon, ChevronRightIcon, LocationOnIcon, MailIcon, ScheduleIcon, SchoolIcon } from "@/components/icons/material-symbols"
 
 import { ContactForm } from "@/components/contact-form"
 import { Wordmark } from "@/components/site-header"
@@ -80,7 +72,7 @@ export default function ContactPage() {
             </a>
           </li>
           <li aria-hidden="true">
-            <ChevronRightIcon className="size-4" />
+            <Icon icon={ChevronRightIcon} className="size-4" />
           </li>
           <li aria-current="page" className="font-medium text-primary">
             Kontakt
@@ -109,7 +101,7 @@ export default function ContactPage() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <div className="flex items-start gap-3">
-              <PhoneIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <Icon icon={CallIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <p className="flex flex-col">
                 {CONTACT.phones.map((p) => (
                   <a key={p.href} href={p.href} className={linkClass}>
@@ -119,17 +111,17 @@ export default function ContactPage() {
               </p>
             </div>
             <div className="flex items-start gap-3">
-              <MailIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <Icon icon={MailIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <a href={`mailto:${CONTACT.email}`} className={cn(linkClass, "break-all")}>
                 {CONTACT.email}
               </a>
             </div>
             <div className="flex items-start gap-3">
-              <ClockIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <Icon icon={ScheduleIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <p>Sekretariat czynny {CONTACT.secretariatHours}</p>
             </div>
             <div className="flex items-start gap-3">
-              <MapPinIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <Icon icon={LocationOnIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <p>
                 {CONTACT.address.city} {CONTACT.address.street}
               </p>
@@ -147,7 +139,7 @@ export default function ContactPage() {
           <Card className="h-full">
             <CardHeader>
               <IconTile>
-                <PhoneIcon className="size-5" />
+                <Icon icon={CallIcon} className="size-5" />
               </IconTile>
               <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                 Zadzwoń
@@ -166,7 +158,7 @@ export default function ContactPage() {
           <Card className="h-full">
             <CardHeader>
               <IconTile>
-                <MailIcon className="size-5" />
+                <Icon icon={MailIcon} className="size-5" />
               </IconTile>
               <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                 Napisz do nas
@@ -186,7 +178,7 @@ export default function ContactPage() {
           <Card className="h-full">
             <CardHeader>
               <IconTile>
-                <SchoolIcon className="size-5" />
+                <Icon icon={SchoolIcon} className="size-5" />
               </IconTile>
               <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                 Odwiedź sekretariat
@@ -206,7 +198,7 @@ export default function ContactPage() {
                 className={cn(linkClass, "inline-flex items-center gap-1")}
               >
                 Pokaż na mapie
-                <ArrowUpRightIcon className="size-4" aria-hidden="true" />
+                <Icon icon={ArrowRightAltIcon} className="size-4" aria-hidden="true" />
                 <span className="sr-only">(otwiera się w nowej karcie)</span>
               </a>
             </CardContent>
@@ -253,7 +245,7 @@ export default function ContactPage() {
             <Card>
               <CardHeader>
                 <IconTile>
-                  <ClockIcon className="size-5" />
+                  <Icon icon={ScheduleIcon} className="size-5" />
                 </IconTile>
                 <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                   Sekretariat
@@ -272,7 +264,7 @@ export default function ContactPage() {
             <Card>
               <CardHeader>
                 <IconTile>
-                  <LandmarkIcon className="size-5" />
+                  <Icon icon={AccountBalanceIcon} className="size-5" />
                 </IconTile>
                 <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                   Konto bankowe
@@ -293,7 +285,7 @@ export default function ContactPage() {
           <Card>
             <CardHeader>
               <IconTile>
-                <SchoolIcon className="size-5" />
+                <Icon icon={SchoolIcon} className="size-5" />
               </IconTile>
               <CardTitle role="heading" aria-level={3} className="pt-2 text-base">
                 Dane szkoły

@@ -1,7 +1,8 @@
 "use client"
 
 import { useActionState, useEffect, useRef, useState } from "react"
-import { CheckCircle2Icon, SendIcon } from "lucide-react"
+import { Icon } from "@/components/icons/icon"
+import { CheckCircleIcon, MailIcon } from "@/components/icons/material-symbols"
 
 import { sendContactMessage } from "@/app/kontakt/actions"
 import { Button } from "@/components/ui/button"
@@ -65,7 +66,7 @@ export function ContactForm() {
         role="status"
         className="flex flex-col items-start gap-3 rounded-xl bg-accent p-6 outline-none"
       >
-        <CheckCircle2Icon className="size-8 text-primary" aria-hidden="true" />
+        <Icon icon={CheckCircleIcon} className="size-8 text-primary" aria-hidden="true" />
         <h3 className="text-lg font-semibold text-accent-foreground">
           Dziękujemy za wiadomość
         </h3>
@@ -124,7 +125,6 @@ export function ContactForm() {
               onChange={touch("imie")}
               aria-invalid={!!err("imie")}
               aria-describedby={err("imie") ? "imie-error" : undefined}
-              className="h-11"
             />
             <FieldError id="imie-error">{err("imie")}</FieldError>
           </Field>
@@ -140,7 +140,6 @@ export function ContactForm() {
               defaultValue={v.firma}
               placeholder="np. Przykładowa sp. z o.o."
               aria-describedby="firma-hint"
-              className="h-11"
             />
             <FieldDescription id="firma-hint">
               Jeśli pytasz o kurs dla zespołu albo fakturę na firmę.
@@ -163,7 +162,6 @@ export function ContactForm() {
               onChange={touch("email")}
               aria-invalid={!!err("email")}
               aria-describedby={err("email") ? "email-error" : undefined}
-              className="h-11"
             />
             <FieldError id="email-error">{err("email")}</FieldError>
           </Field>
@@ -181,7 +179,6 @@ export function ContactForm() {
               onChange={touch("telefon")}
               aria-invalid={!!err("telefon")}
               aria-describedby={err("telefon") ? "telefon-error" : "telefon-hint"}
-              className="h-11"
             />
             <FieldDescription id="telefon-hint">
               Podaj, jeśli wolisz rozmowę telefoniczną.
@@ -215,10 +212,13 @@ export function ContactForm() {
             onCheckedChange={touch("zgoda")}
             aria-invalid={!!err("zgoda")}
             aria-describedby={err("zgoda") ? "zgoda-error" : undefined}
+            // The checkbox root is a span and its input is hidden, so Base UI adds the name from <label for> only after
+            // hydration; this puts it in the server HTML as well (backlog B35).
+            aria-labelledby="zgoda-label"
             className="mt-0.5 size-5"
           />
           <div className="flex flex-col gap-1">
-            <FieldLabel htmlFor="zgoda" className="font-normal">
+            <FieldLabel id="zgoda-label" htmlFor="zgoda" className="font-normal">
               <span className="leading-snug">
                 Wyrażam zgodę na przetwarzanie moich danych osobowych przez
                 Publishing School w celu odpowiedzi na wiadomość. Szczegóły w{" "}
@@ -240,8 +240,8 @@ export function ContactForm() {
       </FieldGroup>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-        <Button type="submit" size="lg" disabled={pending} className="h-11 px-6">
-          <SendIcon data-icon="inline-start" aria-hidden="true" />
+        <Button type="submit" disabled={pending}>
+          <Icon icon={MailIcon} data-icon="inline-start" aria-hidden="true" />
           {pending ? "Wysyłanie…" : "Wyślij wiadomość"}
         </Button>
         <p className="text-sm text-muted-foreground">

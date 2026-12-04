@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { CheckIcon, ChevronRightIcon } from "lucide-react"
+import { Icon } from "@/components/icons/icon"
+import { CheckIcon, ChevronRightIcon } from "@/components/icons/material-symbols"
 
 import { SiteShell } from "@/components/site-shell"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -30,11 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-const primaryCta = cn(buttonVariants(), "h-11 px-5 text-base")
-const outlineCta = cn(
-  buttonVariants({ variant: "outline" }),
-  "h-11 border-primary px-5 text-base text-primary hover:text-primary"
-)
+const primaryCta = buttonVariants()
+const outlineCta = buttonVariants({ variant: "secondary" })
 const arrowLink =
   "inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
@@ -92,7 +90,7 @@ export default async function CoursePage({ params }: Props) {
                 <Link href={c.href} className="hover:text-foreground hover:underline">
                   {c.label}
                 </Link>
-                <ChevronRightIcon aria-hidden="true" className="size-3.5" />
+                <Icon icon={ChevronRightIcon} aria-hidden="true" className="size-3.5" />
               </span>
             ))}
             <span aria-current="page" className="text-foreground">{course.name}</span>
@@ -185,7 +183,7 @@ export default async function CoursePage({ params }: Props) {
           <ul className="grid gap-4 md:grid-cols-2">
             {course.staff.map((s) => (
               <li key={s.name} className="flex items-start gap-3 rounded-2xl bg-muted p-5">
-                <CheckIcon aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+                <Icon icon={CheckIcon} aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
                 <div>
                   <p className="font-medium">{s.name}</p>
                   <p className="text-sm text-muted-foreground">{s.role}</p>
@@ -231,19 +229,20 @@ export default async function CoursePage({ params }: Props) {
       )}
 
       {/* Zakończenie */}
-      <section className="bg-primary py-12 text-primary-foreground sm:py-16">
+      {/* Dark band like the home page CTA: the Figma secondary button has no fill, so it needs a dark surface. */}
+      <section aria-labelledby="kurs-cta-title" className="bg-(--color-gradient-end) py-12 text-(--color-text-inverse) sm:py-16">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 sm:px-6">
-          <h2 className="text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+          <h2 id="kurs-cta-title" className="text-3xl font-medium tracking-tight text-balance sm:text-4xl">
             Nie wiesz, czy to dla Ciebie?
           </h2>
           <p className="max-w-2xl text-lg text-pretty opacity-90">
             Opowiedz, co chcesz robić, a sekretariat podpowie kurs i poziom.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href={enrollHref} className={cn(buttonVariants({ variant: "secondary" }), "h-11 px-5 text-base")}>
+            <Link href={enrollHref} className={buttonVariants()}>
               Zapisz się na kurs
             </Link>
-            <Link href="/kontakt#formularz" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-5 text-base")}>
+            <Link href="/kontakt#formularz" className={buttonVariants({ variant: "secondary", surface: "dark" })}>
               Zadaj pytanie
             </Link>
           </div>

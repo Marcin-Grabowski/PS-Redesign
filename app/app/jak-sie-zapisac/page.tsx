@@ -5,7 +5,6 @@ import { SiteShell } from "@/components/site-shell"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { buttonVariants } from "@/components/ui/button"
 import { CONTACT, LINKS } from "@/lib/contact"
-import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Jak się zapisać",
@@ -42,7 +41,7 @@ const FAQ = [
   { q: "Czy jest limit wieku?", a: "Nie. Zajęcia są dla dorosłych w każdym wieku." },
 ]
 
-const primaryCta = cn(buttonVariants(), "h-11 px-5 text-base")
+const primaryCta = buttonVariants()
 
 function Steps({ steps }: { steps: { title: string; text: string }[] }) {
   return (
@@ -85,7 +84,7 @@ export default function EnrollPage() {
             <a href="#roczny" className={primaryCta}>
               Kurs roczny · 4 kroki
             </a>
-            <a href="#krotki" className={cn(buttonVariants({ variant: "outline" }), "h-11 px-5 text-base")}>
+            <a href="#krotki" className={buttonVariants({ variant: "secondary" })}>
               Kurs krótki · 3 kroki
             </a>
           </div>

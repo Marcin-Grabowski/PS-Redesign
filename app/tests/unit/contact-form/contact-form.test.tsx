@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { renderToString } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { ContactForm } from "@/components/contact-form"
@@ -19,6 +20,19 @@ describe("ContactForm", () => {
     expect(
       screen.queryByRole("textbox", { name: "Nie wypełniaj tego pola" })
     ).not.toBeInTheDocument()
+  })
+
+  // The Base UI checkbox root is a span and its input is hidden, so the name from <label for> is added only after
+  // hydration. The server HTML has to carry it already, or the consent has no accessible name before hydration (B35).
+  it("names the consent checkbox in the server HTML, before hydration", () => {
+    const host = document.createElement("div")
+    host.innerHTML = renderToString(<ContactForm />)
+
+    const checkbox = host.querySelector('[role="checkbox"]')
+    expect(checkbox).not.toBeNull()
+    const labelId = checkbox?.getAttribute("aria-labelledby")
+    expect(labelId).toBeTruthy()
+    expect(host.querySelector(`[id="${labelId}"]`)?.textContent).toMatch(/Wyrażam zgodę na przetwarzanie/)
   })
 
   it("shows an error summary with focus and marks invalid fields", async () => {

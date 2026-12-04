@@ -1,21 +1,6 @@
 import Image from "next/image"
-import {
-  BoxIcon,
-  CalendarDaysIcon,
-  CheckIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  GraduationCapIcon,
-  LandmarkIcon,
-  MapPinIcon,
-  MegaphoneIcon,
-  PanelsTopLeftIcon,
-  PhoneIcon,
-  PiggyBankIcon,
-  PrinterIcon,
-  StarIcon,
-  WalletIcon,
-} from "lucide-react"
+import { Icon, type IconData } from "@/components/icons/icon"
+import { AccountBalanceIcon, CalendarMonthIcon, CallIcon, CheckIcon, ChevronRightIcon, LocationOnIcon, MenuBookIcon, PaletteIcon, PaymentsIcon, SavingsIcon, ScheduleIcon, SchoolIcon, StarFilledIcon, ViewInArIcon, WebIcon } from "@/components/icons/material-symbols"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -50,18 +35,15 @@ import { cn } from "@/lib/utils"
 
 const SITE = "https://publishingschool.pl"
 
-const CATEGORY_ICON: Record<CategoryKey, typeof BoxIcon> = {
-  "3d": BoxIcon,
-  dtp: PrinterIcon,
-  web: PanelsTopLeftIcon,
-  marketing: MegaphoneIcon,
+const CATEGORY_ICON: Record<CategoryKey, IconData> = {
+  "3d": ViewInArIcon,
+  dtp: MenuBookIcon,
+  web: WebIcon,
+  marketing: PaletteIcon,
 }
 
-const primaryCta = cn(buttonVariants(), "h-11 px-5 text-base")
-const outlineCta = cn(
-  buttonVariants({ variant: "outline" }),
-  "h-11 border-primary px-5 text-base text-primary hover:text-primary"
-)
+const primaryCta = buttonVariants()
+const outlineCta = buttonVariants({ variant: "secondary" })
 const arrowLink =
   "inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
 
@@ -96,7 +78,6 @@ function SectionHead({
 }
 
 function CategoryTile({ category }: { category: CategoryKey }) {
-  const Icon = CATEGORY_ICON[category]
   return (
     <span
       aria-hidden="true"
@@ -105,7 +86,7 @@ function CategoryTile({ category }: { category: CategoryKey }) {
         CATEGORY[category].tile
       )}
     >
-      <Icon className="size-6" />
+      <Icon icon={CATEGORY_ICON[category]} className="size-6" />
     </span>
   )
 }
@@ -122,10 +103,10 @@ function CategoryBadge({ category }: { category: CategoryKey }) {
 const courseCard = "h-full rounded-3xl bg-muted py-6 ring-0 [--card-spacing:--spacing(6)]"
 
 const PROOF = [
-  { icon: ClockIcon, title: "28 lat", text: "doświadczenia w uczeniu grafiki" },
-  { icon: LandmarkIcon, title: "Rejestr MEN", text: "RSPO nr 277460" },
-  { icon: GraduationCapIcon, title: "Dyplom PL/EN", text: "legitymacja i zaświadczenia" },
-  { icon: PiggyBankIcon, title: "Dofinansowanie", text: "urząd pracy lub KFS" },
+  { icon: ScheduleIcon, title: "28 lat", text: "doświadczenia w uczeniu grafiki" },
+  { icon: AccountBalanceIcon, title: "Rejestr MEN", text: "RSPO nr 277460" },
+  { icon: SchoolIcon, title: "Dyplom PL/EN", text: "legitymacja i zaświadczenia" },
+  { icon: SavingsIcon, title: "Dofinansowanie", text: "urząd pracy lub KFS" },
 ]
 
 const FUNDING = [
@@ -179,15 +160,15 @@ export default function HomePage() {
               </p>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                  <CalendarDaysIcon className="size-4 text-primary" aria-hidden="true" />
+                  <Icon icon={CalendarMonthIcon} className="size-4 text-primary" aria-hidden="true" />
                   Zajęcia co drugi weekend
                 </li>
                 <li className="flex items-center gap-2">
-                  <MapPinIcon className="size-4 text-primary" aria-hidden="true" />
+                  <Icon icon={LocationOnIcon} className="size-4 text-primary" aria-hidden="true" />
                   Online lub w Krakowie
                 </li>
                 <li className="flex items-center gap-2">
-                  <WalletIcon className="size-4 text-primary" aria-hidden="true" />
+                  <Icon icon={PaymentsIcon} className="size-4 text-primary" aria-hidden="true" />
                   11 rat 0% lub dofinansowanie KFS
                 </li>
               </ul>
@@ -239,13 +220,13 @@ export default function HomePage() {
         <section aria-label="Dlaczego Publishing School" className="bg-muted py-10">
           <Container>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PROOF.map(({ icon: Icon, title, text }) => (
+              {PROOF.map(({ icon, title, text }) => (
                 <li key={title} className="flex items-center gap-3 rounded-2xl bg-background p-4">
                   <span
                     aria-hidden="true"
                     className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground"
                   >
-                    <Icon className="size-5" />
+                    <Icon icon={icon} className="size-5" />
                   </span>
                   <span className="text-sm">
                     <span className="block font-medium">{title}</span>
@@ -274,7 +255,7 @@ export default function HomePage() {
                       <div className="flex items-start justify-between gap-4">
                         <CategoryTile category={c.category} />
                         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                          <ClockIcon className="size-4" aria-hidden="true" />
+                          <Icon icon={ScheduleIcon} className="size-4" aria-hidden="true" />
                           200 godzin zajęć
                         </span>
                       </div>
@@ -302,7 +283,7 @@ export default function HomePage() {
                       <CategoryBadge category={c.category} />
                       <a href={c.href} className={arrowLink}>
                         Zobacz program<span className="sr-only"> kursu {c.name}</span>
-                        <ChevronRightIcon className="size-4" aria-hidden="true" />
+                        <Icon icon={ChevronRightIcon} className="size-4" aria-hidden="true" />
                       </a>
                     </CardFooter>
                   </Card>
@@ -328,11 +309,11 @@ export default function HomePage() {
                     <CategoryTile category="3d" />
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                       <span className="flex items-center gap-1.5">
-                        <CalendarDaysIcon className="size-4" aria-hidden="true" />
+                        <Icon icon={CalendarMonthIcon} className="size-4" aria-hidden="true" />
                         17, 18 i 24.10.2026
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <ClockIcon className="size-4" aria-hidden="true" />
+                        <Icon icon={ScheduleIcon} className="size-4" aria-hidden="true" />
                         16 godz. · 870 zł
                       </span>
                     </div>
@@ -348,7 +329,7 @@ export default function HomePage() {
                     <CategoryBadge category="3d" />
                     <a href={`${SITE}/najblizsze-kursy-2/`} className={arrowLink}>
                       Program i termin<span className="sr-only"> kursu Blender 3D od podstaw</span>
-                      <ChevronRightIcon className="size-4" aria-hidden="true" />
+                      <Icon icon={ChevronRightIcon} className="size-4" aria-hidden="true" />
                     </a>
                   </CardFooter>
                 </Card>
@@ -378,7 +359,7 @@ export default function HomePage() {
                     <CardFooter className="mt-auto justify-end bg-transparent">
                       <a href={c.href} className={arrowLink}>
                         {c.cta}
-                        <ChevronRightIcon className="size-4" aria-hidden="true" />
+                        <Icon icon={ChevronRightIcon} className="size-4" aria-hidden="true" />
                       </a>
                     </CardFooter>
                   </Card>
@@ -414,12 +395,12 @@ export default function HomePage() {
                   "Prowadzący pokazują, jak robi się to w prawdziwych projektach",
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-2">
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <Icon icon={CheckIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     {p}
                   </li>
                 ))}
               </ul>
-              <a href={`${SITE}/o-szkole/`} className={cn(outlineCta, "h-10 text-sm")}>
+              <a href={`${SITE}/o-szkole/`} className={outlineCta}>
                 Poznaj szkołę
               </a>
               <ul className="grid w-full gap-3 pt-2 sm:grid-cols-2">
@@ -452,7 +433,7 @@ export default function HomePage() {
                 Jesteśmy w Rejestrze Instytucji Szkoleniowych WUP (nr 2.12/00188/2021), więc za kurs
                 może zapłacić urząd pracy albo KFS. Sekretariat pomoże przygotować dokumenty.
               </p>
-              <a href={LINKS.footer.Rekrutacja[1].href} className={cn(outlineCta, "h-10 bg-transparent text-sm")}>
+              <a href={LINKS.footer.Rekrutacja[1].href} className={outlineCta}>
                 Zobacz wszystkie opcje dofinansowania
               </a>
               <p className="text-xs text-muted-foreground">
@@ -468,7 +449,7 @@ export default function HomePage() {
                     <ul className="flex flex-col gap-1.5">
                       {f.points.map((p) => (
                         <li key={p} className="flex items-start gap-2">
-                          <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                          <Icon icon={CheckIcon} className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                           {p}
                         </li>
                       ))}
@@ -493,7 +474,7 @@ export default function HomePage() {
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
                     <span className="flex text-muted-foreground/50" aria-hidden="true">
                       {Array.from({ length: 5 }, (_, i) => (
-                        <StarIcon key={i} className="size-4" />
+                        <Icon icon={StarFilledIcon} key={i} className="size-4" />
                       ))}
                     </span>
                     [OCENA] średnia i liczba opinii z wizytówki Google szkoły
@@ -532,16 +513,16 @@ export default function HomePage() {
         {/* CTA */}
         <section aria-labelledby="cta-title" className="pb-20">
           <Container>
-            <div className="flex flex-col items-center gap-4 rounded-3xl bg-(--color-gradient-end) px-6 py-14 text-center text-white">
+            <div className="flex flex-col items-center gap-4 rounded-3xl bg-(--color-gradient-end) px-6 py-14 text-center text-(--color-text-inverse)">
               <h2 id="cta-title" className="text-3xl font-medium tracking-tight sm:text-4xl">
                 Nie wiesz, który kurs wybrać?
               </h2>
-              <p className="max-w-xl text-pretty text-white/80">
+              <p className="max-w-xl text-pretty text-(--color-text-inverse)/80">
                 Nabór na kursy roczne trwa do 30 września. Sekretariat pomoże wybrać kurs i sprawdzi,
                 z jakiego dofinansowania możesz skorzystać.
               </p>
               <p className="flex flex-wrap items-center justify-center gap-x-2 font-medium">
-                <PhoneIcon className="size-4" aria-hidden="true" />
+                <Icon icon={CallIcon} className="size-4" aria-hidden="true" />
                 Zadzwoń:
                 {CONTACT.phones.map((p, i) => (
                   <span key={p.href}>
@@ -551,7 +532,7 @@ export default function HomePage() {
                     </a>
                   </span>
                 ))}
-                <span className="font-normal text-white/80">({CONTACT.phoneHours})</span>
+                <span className="font-normal text-(--color-text-inverse)/80">({CONTACT.phoneHours})</span>
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <a href="/kontakt#formularz" className={primaryCta}>
@@ -559,10 +540,7 @@ export default function HomePage() {
                 </a>
                 <a
                   href="#kursy-roczne"
-                  className={cn(
-                    buttonVariants({ variant: "outline" }),
-                    "h-11 border-white/60 bg-transparent px-5 text-base text-white hover:bg-white/10 hover:text-white"
-                  )}
+                  className={buttonVariants({ variant: "secondary", surface: "dark" })}
                 >
                   Zobacz kursy roczne
                 </a>

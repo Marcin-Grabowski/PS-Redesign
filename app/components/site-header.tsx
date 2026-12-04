@@ -44,7 +44,7 @@ export function SiteHeader() {
         </nav>
         <a
           href={LINKS.nav[1].href}
-          className={cn(buttonVariants({ size: "lg" }), "h-10 px-4")}
+          className={buttonVariants()}
         >
           Zapisz się
         </a>

@@ -9,7 +9,7 @@ mkdir -p "$OUT/fill"
 BASE="https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web"
 ICONS=(
   # A. używane
-  chevron_right chevron_left keyboard_arrow_down keyboard_arrow_up check check_circle
+  chevron_right chevron_left keyboard_arrow_down keyboard_arrow_up check check_circle arrow_right_alt
   calendar_month schedule location_on school paid monetization_on business_center
   design_services computer alt_route deployed_code diamond_shine account_circle radio_button_checked
   # B. zamiany

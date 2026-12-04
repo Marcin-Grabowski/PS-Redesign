@@ -18,7 +18,7 @@ export function SiteFooter() {
           </p>
           <a
             href="/kontakt#formularz"
-            className={cn(buttonVariants({ size: "lg" }), "h-11 shrink-0 px-5")}
+            className={cn(buttonVariants(), "shrink-0")}
           >
             Zapytaj o szkolenie
           </a>
