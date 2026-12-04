@@ -10,11 +10,12 @@ Pobranie wszystkich naraz: `bash scripts/download-icons.sh` (zapis do `design/ic
 
 Inwentarz zrobiony 29.10.2026 na 11 stronach z sekcji „PS lo-fi” (3873:18430).
 
-## A. Już używane — zostają (20)
+## A. Już używane — zostają (21)
 
 | Ikona | Użycia | Gdzie |
 |---|---|---|
 | `chevron_right` | 172 | linki, przyciski, breadcrumb, stopka |
+| `arrow_right_alt` | w komponencie Link | strzałka linku w stanie hover i active (Link `4310:11110`); dodana do kodu 3.12 (etap 2) |
 | `check` | 89 | listy punktów, akordeony |
 | `keyboard_arrow_up` / `keyboard_arrow_down` | 38 / 34 | akordeony, menu „Kurs”, „Zapisy”, „O nas” |
 | `calendar_month` | 28 | terminy kursów, hero |

@@ -115,7 +115,7 @@ Kroki (3.12):
   - 0 importów `lucide-react`; `Rating` czytany przez czytnik jako tekst, nie gwiazdki.
   - Lint, typecheck, build.
 - **Testy:** Vitest + Testing Library (`@testing-library/user-event` do testów klawiatury tylko po akceptacji nowej zależności): klasy wariantów, `aria-invalid` i `data-invalid` w `Field`, klawiatura w Tabs i Accordion, etykieta `Rating`. Weryfikacja wizualna na stronach od etapu 6.
-- **Git:** commit na grupę komponentów; tag `fe-stage-2`.
+- **Git:** commit na grupę komponentów; tag `fe-stage-2`. Etap zaakceptowany 4.12 ([odbiór](2026-12-03-frontend-etap-2.md#odbiór-412)).
 
 ## Etap 3. Dane i treść
 

@@ -18,7 +18,9 @@ Redesign of the website of Publishing School, a computer-graphics school in Krak
 - Preview: `python3 -m http.server 8765 --directory prototype` → http://localhost:8765/index.html
 - App: `cd app && nvm install && npm ci` (Node >=24.15 <25 from `app/.nvmrc`; `nvm install` takes the newest 24.x) · `npm run dev` · `npm run lint` · `npm run typecheck`
 - Tokens and icons from Figma: `cd app && npm run tokens` regenerates `app/app/tokens.css` and `app/components/icons/material-symbols.ts` from `design/tokens/figma-variables.json` and `design/icons/material-symbols/` — never edit those generated files
-- App tests: `cd app && npm run test` (Vitest, unit) · `npm run test:e2e` (Playwright: builds, starts on port 3100 — the port must be free, runs at 390/768/1024/1440 px)
+- App tests: `cd app && npm run test` (Vitest, unit) · `npm run test:e2e` (Playwright: builds with the test-only `/ui-preview`, starts on port 3100 — the port must be free, runs at 390/768/1024/1440 px) · `npm run test:build` (normal build must not contain `/ui-preview`; every variant class in the source must have CSS)
+- Component preview (test-only, not in the demo): `cd app && npm run dev:preview` → http://localhost:3000/ui-preview
+- Visual QA against Figma: `cd app && sh tests/visual/serve.sh && node tests/visual/run.mjs [filter]` (details in `app/README.md`)
 - Check docs: `python3 scripts/check_docs.py` (exit 0 = OK)
 - Test the checker: `python3 -m unittest scripts/test_check_docs.py`
 - Download Material Symbols SVGs: `bash scripts/download-icons.sh` (add `design/icons/material-symbols --missing` for only the new ones)

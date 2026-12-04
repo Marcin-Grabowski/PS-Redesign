@@ -13,15 +13,14 @@ Redesign of the Publishing School website. Mockups in Figma ([links](figma-links
 |---|---|---|
 | 0 | Dokumentacja, decyzje, narzędzia testowe, zależności i bezpieczeństwo | ✓ zakończony (tag `fe-stage-0`), raport do odbioru |
 | 1 | Tokeny i fundamenty | ✓ zakończony i zaakceptowany 3.12 (tag `fe-stage-1`) |
-| 2 | Prymitywy UI | zakres do akceptacji: [szkic](plans/2026-12-03-frontend-etap-2.md); nierozpoczęty |
+| 2 | Prymitywy UI | ✓ zakończony i zaakceptowany 4.12 (tag `fe-stage-2`; [plan i wynik](plans/2026-12-03-frontend-etap-2.md)) |
 | 3–5 | Dane i trasy, nagłówek i stopka, formularz | — |
 | 6–9 | Strony w parach (sekcje razem ze stronami) | — |
 | 10–11 | SEO wersji demonstracyjnej, odbiór końcowy (`v1.0.0-rc.1`) | — |
 
 **Otwarte**
 - Formularz: w v1.0.0 tryb demonstracyjny, bez n8n; nie może mówić, że wiadomość lub potwierdzenie zostały wysłane. **Dziś obecny formularz (`app/components/contact-form.tsx`) nadal pokazuje „Potwierdzenie wysłaliśmy na Twój e-mail”**; poprawka w etapie 5, naruszenie pilnuje test w `app/tests/unit/contact-form/`. Wysyłka przez n8n: v1.1.0.
-- Badge `color=white`: propozycja D10 ([spec](specs/frontend-hi-fi.md), rozdz. 4) czeka na akceptację; do tego czasu kod nie łączy `white/fg` z `white/bg`.
-- Paleta Tailwinda: decyzja o jej wyłączeniu zapada na starcie etapu 2 ([backlog](backlog.md) B19).
+- Propozycje porządków w Figmie z etapu 2 (Figma bez zmian, zostają w backlogu): [spec](specs/frontend-hi-fi.md), rozdz. 9, pkt 9–20 ([backlog](backlog.md) B26, B36–B39).
 - Publikacja demonstracyjna na Vercelu — tylko po osobnej akceptacji.
 - Pozostałe pozycje (push gałęzi, materiały do produkcji, porządki w Figmie, migracja, CMS, blog): [backlog.md](backlog.md).
 

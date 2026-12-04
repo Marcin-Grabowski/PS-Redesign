@@ -9,7 +9,7 @@ Orientacyjny kierunek rozwoju strony Publishing School w `app/`. Konkretne wersj
 
 | Wersja | Zakres | Stan |
 |---|---|---|
-| v1.0.0 | Kompletna implementacja Figmy Hi-Fi jako strona demonstracyjna (portfolio UX/UI, prezentacja klientowi) | w realizacji: [plan](plans/2026-12-03-frontend-hi-fi.md), etapy 0–11 |
+| v1.0.0 | Kompletna implementacja Figmy Hi-Fi jako strona demonstracyjna (portfolio UX/UI, prezentacja klientowi) | w realizacji: [plan](plans/2026-12-03-frontend-hi-fi.md), etapy 0–2 zakończone (tagi `fe-stage-0` … `fe-stage-2`), następny etap 3 z 11 |
 | v1.0.1 | Poprawki UX, UI i błędów technicznych po odbiorze v1.0.0 | — |
 | v1.1.0 | Integracja formularzy z n8n i automatyzacja e-maili | — |
 | v1.2.0 | Komunikator AI i baza wiedzy | — |
