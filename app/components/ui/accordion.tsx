@@ -1,12 +1,22 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
+import { Icon } from "@/components/icons/icon"
+import { KeyboardArrowDownIcon, KeyboardArrowUpIcon } from "@/components/icons/material-symbols"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
-function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
+// Figma: Accordion / Item 6516:68391, theme light | dark (here `surface` on the root). Each item is a card:
+// radius/2xl 16, padding from component/accordion/padding-x and -y (24 × 32; 16 × 24 on Mobile), colour/bg/card on light, colour/bg/on-gradient on dark (hover:
+// on-gradient-hover); title body/md/semibold, answer body/md/regular, 16 px between them when open;
+// Material keyboard_arrow_down / _up 24 px. Base UI handles Enter, Space and the arrow keys.
+// Hover: the light item takes the effect style shadow/md (Figma state=hover, theme=light); the dark item has none.
+// Items are 16 px apart (Figma Accordion 4383:7387, auto-layout gap 16); a section may override it through `className` on the root.
+type AccordionProps = AccordionPrimitive.Root.Props & { surface?: "light" | "dark" }
+
+function Accordion({ className, surface = "light", ...props }: AccordionProps) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex w-full flex-col", className)}
+      data-surface={surface}
+      className={cn("group/accordion flex w-full flex-col gap-4", className)}
       {...props}
     />
   )
@@ -16,30 +26,29 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("not-last:border-b", className)}
+      className={cn(
+        "rounded-2xl bg-card px-(--component-accordion-padding-x) py-(--component-accordion-padding-y) text-foreground transition-[color,background-color,box-shadow] group-data-[surface=light]/accordion:hover:shadow-md group-data-[surface=dark]/accordion:bg-(--color-bg-on-gradient) group-data-[surface=dark]/accordion:text-(--color-text-inverse) group-data-[surface=dark]/accordion:hover:bg-(--color-bg-on-gradient-hover)",
+        className,
+      )}
       {...props}
     />
   )
 }
 
-function AccordionTrigger({
-  className,
-  children,
-  ...props
-}: AccordionPrimitive.Trigger.Props) {
+function AccordionTrigger({ className, children, ...props }: AccordionPrimitive.Trigger.Props) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
-          className
+          "group/accordion-trigger flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-sm text-left text-body-md font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-ring group-data-[surface=dark]/accordion:focus-visible:outline-ring-inverse aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          className,
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <ChevronUpIcon data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <Icon icon={KeyboardArrowDownIcon} className="group-aria-expanded/accordion-trigger:hidden" />
+        <Icon icon={KeyboardArrowUpIcon} className="hidden group-aria-expanded/accordion-trigger:block" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
@@ -54,19 +63,12 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="h-(--accordion-panel-height) overflow-hidden text-body-md transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
       {...props}
     >
-      <div
-        className={cn(
-          "h-(--accordion-panel-height) pt-0 pb-2.5 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
-          className
-        )}
-      >
-        {children}
-      </div>
+      <div className={cn("pt-4 [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-4", className)}>{children}</div>
     </AccordionPrimitive.Panel>
   )
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger }
