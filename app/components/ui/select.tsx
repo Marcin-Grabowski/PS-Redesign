@@ -3,7 +3,9 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
+import { Icon } from "@/components/icons/icon"
+import { CheckIcon, KeyboardArrowDownIcon, KeyboardArrowUpIcon } from "@/components/icons/material-symbols"
+import { fieldControlClasses } from "@/components/ui/input"
 
 const Select = SelectPrimitive.Root
 
@@ -27,34 +29,37 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   )
 }
 
-function SelectTrigger({
-  className,
-  size = "default",
-  children,
-  ...props
-}: SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default"
-}) {
+// Figma: Select 6274:42782. The trigger is the form field of D1 (same height, radius, text and focus as
+// Input), because it sits in the same forms; the Figma Select variant (32 px, radius 8, body/sm) predates
+// D1 and its own description says "44 px jak Input". Chevron: Material keyboard_arrow_down, 16 px,
+// keyboard_arrow_up while open (Figma state=open).
+function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        fieldControlClasses,
+        "flex cursor-pointer items-center justify-between gap-2 text-left whitespace-nowrap select-none not-aria-invalid:not-data-placeholder:border-(--component-input-border-hover) not-aria-invalid:data-popup-open:border-(--component-input-border-hover) data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon
-        render={
-          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
-        }
-      />
+      <SelectPrimitive.Icon className="flex text-foreground">
+        <Icon icon={KeyboardArrowDownIcon} className="in-data-popup-open:hidden" />
+        <Icon icon={KeyboardArrowUpIcon} className="hidden in-data-popup-open:block" />
+      </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
 }
 
+// Figma: Select / Content 6274:42804 (bg/popover, 1 px border/default inside, radius/2xl 16, padding 8, 2 px between
+// options, shadow 0 8 24 −4 at 10 %: a custom effect of that component, not an effect style) and Select / Item
+// 6274:42803: 32 px high, radius/md 6, padding 0 8 0 12, body/sm; highlighted = color/bg/muted; selected = medium
+// weight and a 20 px check in color/text/brand; disabled = color/text/disabled (no opacity). Figma has no keyboard
+// focus for the option, so :focus-visible adds the 2 px color/ring outline (WCAG 2.4.7; mouse hover only highlights).
+// Base UI sets data-selected without a value, so the bare data-selected: variant of shadcn (= [data-selected="true"]) never
+// matches: use data-[selected]:.
 function SelectContent({
   className,
   children,
@@ -82,11 +87,11 @@ function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+          className={cn("relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-[0_8px_24px_-4px_rgb(0_0_0/0.1)] duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectPrimitive.List className="flex flex-col gap-0.5">{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -101,7 +106,7 @@ function SelectLabel({
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn("px-1.5 py-1 text-xs text-muted-foreground", className)}
+      className={cn("px-3 py-1 text-caption text-muted-foreground", className)}
       {...props}
     />
   )
@@ -116,7 +121,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "flex h-8 w-full cursor-pointer items-center gap-2 rounded-md pr-2 pl-3 text-body-sm outline-none select-none data-highlighted:bg-(--color-bg-muted) focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring data-[selected]:font-medium data-disabled:pointer-events-none data-disabled:text-(--color-text-disabled) [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -126,10 +131,10 @@ function SelectItem({
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
+          <span className="pointer-events-none flex text-(--color-text-brand)" />
         }
       >
-        <CheckIcon className="pointer-events-none" />
+        <Icon icon={CheckIcon} size={20} />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
@@ -161,8 +166,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronUpIcon
-      />
+      <Icon icon={KeyboardArrowUpIcon} size={20} />
     </SelectPrimitive.ScrollUpArrow>
   )
 }
@@ -180,8 +184,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronDownIcon
-      />
+      <Icon icon={KeyboardArrowDownIcon} size={20} />
     </SelectPrimitive.ScrollDownArrow>
   )
 }
