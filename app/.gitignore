@@ -43,3 +43,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# visual QA output
+/tests/visual/out/

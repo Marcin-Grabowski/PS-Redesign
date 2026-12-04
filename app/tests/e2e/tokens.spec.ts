@@ -74,6 +74,9 @@ for (const path of ["/", "/kontakt"]) {
       )
     await page.emulateMedia({ colorScheme: "light" })
     await page.goto(path)
+    // Next adds <next-route-announcer> to the body once the app has hydrated. Without waiting for it the two snapshots race
+    // against hydration and the element count differs (22 of 100 repeated runs failed on a build with more client code).
+    await page.locator("next-route-announcer").waitFor({ state: "attached" })
     const light = await snapshot()
     await page.emulateMedia({ colorScheme: "dark" })
     const dark = await snapshot()

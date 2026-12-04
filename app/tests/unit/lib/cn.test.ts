@@ -27,3 +27,19 @@ describe("cn knows the utilities generated from Figma tokens", () => {
     expect(cn("max-w-site", "max-w-md")).toBe("max-w-md")
   })
 })
+
+describe("cn keeps the state callbacks that Base UI accepts in className", () => {
+  it("returns a function when an input is a callback: the base classes merge with what it returns for the state", () => {
+    const merged = cn("px-2 bg-muted", (state: { open: boolean }) => (state.open ? "bg-primary" : undefined), "px-4")
+    expect(typeof merged).toBe("function")
+    if (typeof merged !== "function") throw new Error("expected a callback")
+    expect(merged({ open: true })).toBe("bg-primary px-4")
+    expect(merged({ open: false })).toBe("bg-muted px-4")
+  })
+
+  it("still returns a plain string when every input is a class value", () => {
+    expect(typeof cn("a", false, undefined, "b")).toBe("string")
+    expect(cn("a", undefined, null)).toBe("a")
+  })
+})
+

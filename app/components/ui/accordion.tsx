@@ -45,11 +45,12 @@ function AccordionTrigger({
   )
 }
 
+// `className` styles the inner wrapper (the panel itself animates its height), so it is a string, not a Base UI state callback.
 function AccordionContent({
   className,
   children,
   ...props
-}: AccordionPrimitive.Panel.Props) {
+}: Omit<AccordionPrimitive.Panel.Props, "className"> & { className?: string }) {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"

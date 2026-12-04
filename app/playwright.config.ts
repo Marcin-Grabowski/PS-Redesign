@@ -27,10 +27,12 @@ export default defineConfig({
     name,
     use: { ...devices["Desktop Chrome"], viewport },
   })),
-  // Tests run against a fresh production build, the same output that ships.
+  // Tests run against a fresh production build. PS_UI_PREVIEW=1 adds the test-only component preview
+  // (/ui-preview); a build without it is checked by `npm run test:build`.
   // Never reuse a server already on the port: it may serve stale code.
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,
+    env: { PS_UI_PREVIEW: "1" },
     url: baseURL,
     reuseExistingServer: false,
     timeout: 240_000,
