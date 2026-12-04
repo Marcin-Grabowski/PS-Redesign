@@ -20,8 +20,11 @@ type IconProps = Omit<SVGProps<SVGSVGElement>, "children" | "width" | "height" |
   label?: string
 }
 
-export function Icon({ icon, size = icon.size, label, className, ...props }: IconProps) {
-  const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true }
+export function Icon({ icon, size = icon.size, label, className, "aria-label": ariaLabel, ...props }: IconProps) {
+  // The accessible name comes from `label` (or an aria-label prop). Without one the icon is decorative.
+  // These attributes are applied after the other props, so callers cannot undo them by accident.
+  const name = label ?? ariaLabel
+  const a11y = name ? { role: "img", "aria-label": name, "aria-hidden": undefined } : { role: undefined, "aria-hidden": true }
 
   return (
     <svg
@@ -31,8 +34,8 @@ export function Icon({ icon, size = icon.size, label, className, ...props }: Ico
       fill="currentColor"
       focusable="false"
       className={cn("shrink-0", className)}
-      {...a11y}
       {...props}
+      {...a11y}
     >
       <path d={icon.d} />
     </svg>

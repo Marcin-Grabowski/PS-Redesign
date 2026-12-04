@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+/*
+ * Default Tailwind palette off (owner decision of 2026-12-03): colour utilities exist only for the Semantic
+ * roles defined below and in tokens.css. Placed before tokens.css so the reset does not remove them.
+ * A palette class such as text-white or bg-neutral-500 now produces no CSS; tests/unit/source-rules.test.ts
+ * rejects them in the source.
+ */
+@theme {
+  --color-*: initial;
+}
+
 @import "./tokens.css";
 
 /*

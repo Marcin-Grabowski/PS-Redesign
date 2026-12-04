@@ -41,4 +41,15 @@ describe("Icon", () => {
     expect(svg).toHaveClass("text-primary")
     expect(svg).toHaveAttribute("data-icon", "inline-start")
   })
+
+  it("treats an aria-label prop as the accessible name instead of hiding the icon (B16)", () => {
+    render(<Icon icon={StarIcon} aria-label="Ulubione" />)
+    const svg = screen.getByRole("img", { name: "Ulubione" })
+    expect(svg).not.toHaveAttribute("aria-hidden")
+  })
+
+  it("keeps a decorative icon hidden even if a caller passes aria-hidden={false} (B16)", () => {
+    const { container } = render(<Icon icon={StarIcon} aria-hidden={false} />)
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
+  })
 })

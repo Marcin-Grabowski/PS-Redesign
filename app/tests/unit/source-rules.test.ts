@@ -34,9 +34,23 @@ describe("source rules", () => {
     expect(offenders).toEqual([])
   })
 
-  // dark: classes in components/ui are inert (@custom-variant dark in globals.css; e2e checks OS dark mode).
-  it("has no dark mode outside shadcn primitives", () => {
-    const offenders = all.filter((f) => !f.startsWith("components/ui/") && /\bdark:[\w[(-]|\.dark\b|next-themes/.test(read(f)))
+  // Stage 2: shadcn primitives restyled from Figma; no dark: classes anywhere (no dark mode, decision of 2026-12-03).
+  it("has no dark mode", () => {
+    const offenders = all.filter((f) => /\bdark:[\w[(-]|\.dark\b|next-themes/.test(read(f)))
+    expect(offenders).toEqual([])
+  })
+
+  it("uses Material Symbols only, no lucide-react", () => {
+    const offenders = all.filter((f) => /from ["']lucide-react["']/.test(read(f)))
+    expect(offenders).toEqual([])
+  })
+
+  // Colours come only from Semantic tokens: the default Tailwind palette is switched off in globals.css
+  // (owner decision of 2026-12-03), so a palette class would silently produce no CSS.
+  it("uses no Tailwind palette colour classes", () => {
+    const palette =
+      /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|outline|fill|stroke|from|to|via|divide|decoration|shadow|accent|caret|placeholder|inset-ring)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?(?:\/\d+)?(?![\w-])/
+    const offenders = all.filter((f) => /\.tsx?$/.test(f) && palette.test(read(f)))
     expect(offenders).toEqual([])
   })
 })
