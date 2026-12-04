@@ -1,0 +1,2939 @@
+[
+ {
+  "specimen": "button/primary/light",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 32,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/light",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 32,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/light",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 32,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/light",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 32,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 32,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/primary/light",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 32,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/light",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 32,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/light",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 32,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/light",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 32,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 32,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button/secondary/light",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 120,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/light",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 120,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/light",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 120,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/light",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 120,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 120,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/secondary/light",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 120,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/light",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 120,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/light",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 120,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/light",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 120,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 120,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button/ghost/light",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 208,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/light",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 208,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/light",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 208,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/light",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 208,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 208,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/ghost/light",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 208,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/light",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 208,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/light",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 208,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/light",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 208,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/light/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 208,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button/primary/dark",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 296,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 296,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/dark",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 296,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 296,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/primary/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 296,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/primary/dark",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 296,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 296,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/dark",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 296,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 296,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/primary/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 296,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button/secondary/dark",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 384,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 384,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/dark",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 384,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 384,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/secondary/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 384,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/secondary/dark",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/dark",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/secondary/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 384,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button/ghost/dark",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 32,
+   "y": 472,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button.png",
+   "x": 184,
+   "y": 472,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/dark",
+  "state": "active",
+  "figma": {
+   "file": "button.png",
+   "x": 336,
+   "y": 472,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button.png",
+   "x": 488,
+   "y": 472,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button/ghost/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button.png",
+   "x": 640,
+   "y": 472,
+   "w": 91,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6501:61124"
+ },
+ {
+  "specimen": "button-icon/ghost/dark",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 32,
+   "y": 472,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/dark",
+  "state": "hover",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 144,
+   "y": 472,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/dark",
+  "state": "active",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 256,
+   "y": 472,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/dark",
+  "state": "focus",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 368,
+   "y": 472,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 4,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "button-icon/ghost/dark/disabled",
+  "state": "default",
+  "figma": {
+   "file": "button-icon.png",
+   "x": 480,
+   "y": 472,
+   "w": 48,
+   "h": 48
+  },
+  "pad": 0,
+  "figmaNode": "6638:61558"
+ },
+ {
+  "specimen": "badge/default/dtp/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 40,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/dtp/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 40,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/dtp/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 40,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/dtp/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 40,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/3d/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 84,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/3d/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 84,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/3d/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 84,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/3d/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 84,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/web/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 128,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/web/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 128,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/web/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 128,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/web/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 128,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/marketing/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 172,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/marketing/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 172,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/marketing/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 172,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/marketing/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 172,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/important/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 216,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/important/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 216,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/important/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 216,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/important/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 216,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/info/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 260,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/info/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 260,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/info/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 260,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/info/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 260,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/neutral/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 304,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/neutral/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 304,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/neutral/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 304,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/neutral/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 304,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/destructive/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 528,
+   "y": 304,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/white/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 796,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/white/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 796,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/white/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 796,
+   "w": 89,
+   "h": 20
+  },
+  "figmaNode": "6501:62129",
+  "note": "Figma frame is light; app specimen is on bg/gradient by D10 — colour check only"
+ },
+ {
+  "specimen": "badge/ghost/white/sm",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 796,
+   "w": 73,
+   "h": 20
+  },
+  "figmaNode": "6501:62129",
+  "note": "Figma frame is light; app specimen is on bg/gradient by D10 — colour check only"
+ },
+ {
+  "specimen": "badge/default/dtp/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 380,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/dtp/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 380,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/dtp/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 380,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/dtp/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 380,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/3d/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 428,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/3d/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 428,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/3d/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 428,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/3d/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 428,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/web/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 476,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/web/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 476,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/web/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 476,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/web/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 476,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/marketing/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 524,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/marketing/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 524,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/marketing/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 524,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/marketing/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 524,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/important/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 572,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/important/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 572,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/important/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 572,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/important/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 572,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/info/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 620,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/info/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 620,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/info/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 620,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/info/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 620,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/neutral/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 668,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/neutral/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 668,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/neutral/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 668,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/ghost/neutral/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 668,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/destructive/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 528,
+   "y": 668,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/default/white/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 40,
+   "y": 840,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/secondary/white/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 162,
+   "y": 840,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129"
+ },
+ {
+  "specimen": "badge/outline/white/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 284,
+   "y": 840,
+   "w": 89,
+   "h": 24
+  },
+  "figmaNode": "6501:62129",
+  "note": "Figma frame is light; app specimen is on bg/gradient by D10 — colour check only"
+ },
+ {
+  "specimen": "badge/ghost/white/default",
+  "state": "default",
+  "figma": {
+   "file": "badge.png",
+   "x": 406,
+   "y": 840,
+   "w": 73,
+   "h": 24
+  },
+  "figmaNode": "6501:62129",
+  "note": "Figma frame is light; app specimen is on bg/gradient by D10 — colour check only"
+ },
+ {
+  "specimen": "card/grey",
+  "state": "default",
+  "figma": {
+   "file": "card.png",
+   "x": 37,
+   "y": 21,
+   "w": 419,
+   "h": 252
+  },
+  "figmaNode": "6501:59233",
+  "note": "icon glyph differs: Figma globe, app school"
+ },
+ {
+  "specimen": "card/on-gradient",
+  "state": "default",
+  "figma": {
+   "file": "card.png",
+   "x": 507,
+   "y": 15,
+   "w": 419,
+   "h": 252
+  },
+  "figmaNode": "6501:59233",
+  "note": "icon glyph differs: Figma globe, app school"
+ },
+ {
+  "specimen": "card/white",
+  "state": "default",
+  "figma": {
+   "file": "card.png",
+   "x": 950,
+   "y": 15,
+   "w": 419,
+   "h": 252
+  },
+  "figmaNode": "6501:59233",
+  "note": "icon glyph differs: Figma globe, app school"
+ },
+ {
+  "specimen": "input/default",
+  "state": "default",
+  "figma": {
+   "file": "input.png",
+   "x": 30,
+   "y": 20,
+   "w": 231,
+   "h": 88
+  },
+  "figmaNode": "6726:45029",
+  "note": "Figma default/invalid/disabled draw the 1 px border outside (field 42 px with stroke); code keeps 40 px (D1)"
+ },
+ {
+  "specimen": "input/filled",
+  "state": "default",
+  "figma": {
+   "file": "input.png",
+   "x": 30,
+   "y": 172,
+   "w": 195,
+   "h": 88
+  },
+  "figmaNode": "6726:45029",
+  "note": ""
+ },
+ {
+  "specimen": "input/invalid",
+  "state": "default",
+  "figma": {
+   "file": "input.png",
+   "x": 30,
+   "y": 324,
+   "w": 231,
+   "h": 88
+  },
+  "figmaNode": "6726:45029",
+  "note": "Figma default/invalid/disabled draw the 1 px border outside (field 42 px with stroke); code keeps 40 px (D1)"
+ },
+ {
+  "specimen": "input/disabled",
+  "state": "default",
+  "figma": {
+   "file": "input.png",
+   "x": 30,
+   "y": 476,
+   "w": 231,
+   "h": 88
+  },
+  "figmaNode": "6726:45029",
+  "note": "Figma default/invalid/disabled draw the 1 px border outside (field 42 px with stroke); code keeps 40 px (D1)"
+ },
+ {
+  "specimen": "input/default",
+  "state": "hover",
+  "target": "input",
+  "figma": null,
+  "note": "no Figma hover variant in 6726:45029; derived from component/input/border-hover (Textarea hover, Select hover)"
+ },
+ {
+  "specimen": "input/default",
+  "state": "focus",
+  "target": "input",
+  "pad": 4,
+  "figma": null,
+  "note": "no Figma focus variant; derived from D1 (Button ring: color/ring 2 px, gap 2 px)"
+ },
+ {
+  "specimen": "textarea/default",
+  "state": "default",
+  "figma": {
+   "file": "textarea.png",
+   "x": 21,
+   "y": 21,
+   "w": 530,
+   "h": 144
+  },
+  "figmaNode": "6726:45074"
+ },
+ {
+  "specimen": "textarea/invalid",
+  "state": "default",
+  "figma": {
+   "file": "textarea.png",
+   "x": 21,
+   "y": 437,
+   "w": 530,
+   "h": 144
+  },
+  "figmaNode": "6726:45074"
+ },
+ {
+  "specimen": "textarea/disabled",
+  "state": "default",
+  "figma": {
+   "file": "textarea.png",
+   "x": 21,
+   "y": 645,
+   "w": 530,
+   "h": 144
+  },
+  "figmaNode": "6726:45074"
+ },
+ {
+  "specimen": "textarea/default",
+  "state": "hover",
+  "target": "textarea",
+  "figma": {
+   "file": "textarea.png",
+   "x": 21,
+   "y": 229,
+   "w": 530,
+   "h": 144
+  },
+  "figmaNode": "6726:45074"
+ },
+ {
+  "specimen": "select/default",
+  "state": "default",
+  "target": "[role=combobox]",
+  "figma": {
+   "file": "select.png",
+   "x": 24,
+   "y": 24,
+   "w": 372,
+   "h": 32
+  },
+  "figmaNode": "6274:42782",
+  "note": "Ruling: trigger uses the D1 field (40 px, radius 6, body-md); Figma Select variant is 32 px, radius 8, body-sm — size differs by design",
+  "clip": "target",
+  "accept": {
+   "height": {
+    "delta": 8,
+    "reason": "D1 (docs/decisions.md): the trigger is the 40 px field, Figma Select is 32 px"
+   }
+  }
+ },
+ {
+  "specimen": "select/invalid",
+  "state": "default",
+  "target": "[role=combobox]",
+  "figma": {
+   "file": "select.png",
+   "x": 424,
+   "y": 96,
+   "w": 372,
+   "h": 32
+  },
+  "figmaNode": "6274:42782",
+  "note": "Ruling: trigger uses the D1 field (40 px, radius 6, body-md); Figma Select variant is 32 px, radius 8, body-sm — size differs by design",
+  "clip": "target",
+  "accept": {
+   "height": {
+    "delta": 8,
+    "reason": "D1 (docs/decisions.md): the trigger is the 40 px field, Figma Select is 32 px"
+   }
+  }
+ },
+ {
+  "specimen": "select/disabled",
+  "state": "default",
+  "target": "[role=combobox]",
+  "figma": {
+   "file": "select.png",
+   "x": 824,
+   "y": 96,
+   "w": 372,
+   "h": 32
+  },
+  "figmaNode": "6274:42782",
+  "note": "Ruling: trigger uses the D1 field (40 px, radius 6, body-md); Figma Select variant is 32 px, radius 8, body-sm — size differs by design",
+  "clip": "target",
+  "accept": {
+   "height": {
+    "delta": 8,
+    "reason": "D1 (docs/decisions.md): the trigger is the 40 px field, Figma Select is 32 px"
+   },
+   "colour": {
+    "min": 0,
+    "reason": "D1: the trigger shares the field control, whose disabled state is 50% opacity (Figma Input); Figma Select disabled is a color/bg/muted fill with a full border"
+   }
+  }
+ },
+ {
+  "specimen": "select/default",
+  "state": "hover",
+  "target": "[role=combobox]",
+  "figma": {
+   "file": "select.png",
+   "x": 424,
+   "y": 24,
+   "w": 372,
+   "h": 32
+  },
+  "figmaNode": "6274:42782",
+  "clip": "target",
+  "accept": {
+   "height": {
+    "delta": 8,
+    "reason": "D1 (docs/decisions.md): the trigger is the 40 px field, Figma Select is 32 px"
+   }
+  }
+ },
+ {
+  "specimen": "select/default",
+  "state": "focus",
+  "target": "[role=combobox]",
+  "pad": 4,
+  "figma": null,
+  "note": "focus per D1 (Button ring); Figma Select focus = teal border + 3 px halo (pre-D1)",
+  "clip": "target"
+ },
+ {
+  "specimen": "checkbox/false",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 24,
+   "y": 24,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/true",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 24,
+   "y": 76,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/indeterminate",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 24,
+   "y": 128,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/invalid",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 711,
+   "y": 24,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/disabled",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 940,
+   "y": 24,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/true-disabled",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 940,
+   "y": 76,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/false",
+  "state": "hover",
+  "target": "[role=checkbox]",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 253,
+   "y": 24,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/true",
+  "state": "hover",
+  "target": "[role=checkbox]",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 253,
+   "y": 76,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/false",
+  "state": "focus",
+  "target": "[role=checkbox]",
+  "pad": 4,
+  "figma": {
+   "file": "checkbox.png",
+   "x": 482,
+   "y": 24,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/false",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 24,
+   "y": 180,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/true",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 24,
+   "y": 232,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/disabled",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 940,
+   "y": 180,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/false",
+  "state": "hover",
+  "target": "[role=radio]",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 253,
+   "y": 180,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/true",
+  "state": "focus",
+  "target": "[role=radio]",
+  "pad": 4,
+  "figma": {
+   "file": "checkbox.png",
+   "x": 482,
+   "y": 232,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "accordion/light/closed",
+  "state": "default",
+  "figma": {
+   "file": "accordion.png",
+   "x": 25,
+   "y": 24,
+   "w": 988,
+   "h": 120
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "accordion/dark/closed",
+  "state": "default",
+  "figma": {
+   "file": "accordion.png",
+   "x": 1037,
+   "y": 24,
+   "w": 988,
+   "h": 120
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "accordion/light/open",
+  "state": "default",
+  "figma": {
+   "file": "accordion.png",
+   "x": 25,
+   "y": 168,
+   "w": 988,
+   "h": 160
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "accordion/dark/open",
+  "state": "default",
+  "figma": {
+   "file": "accordion.png",
+   "x": 1037,
+   "y": 168,
+   "w": 988,
+   "h": 160
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "accordion/dark/closed",
+  "state": "hover",
+  "target": "[data-slot=accordion-item]",
+  "figma": {
+   "file": "accordion.png",
+   "x": 1037,
+   "y": 352,
+   "w": 988,
+   "h": 120
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "accordion/light/closed",
+  "state": "focus",
+  "target": "button",
+  "pad": 6,
+  "figma": null,
+  "note": "no Figma focus variant; Button ring (color/ring) 4 px from the header text"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 20,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "focus",
+  "target": "[role=tab]:nth-child(2)",
+  "pad": 4,
+  "figma": null,
+  "note": "no Figma focus variant; Button focus ring"
+ },
+ {
+  "specimen": "breadcrumb/default",
+  "state": "default",
+  "figma": {
+   "file": "breadcrumb.png",
+   "x": 0,
+   "y": 0,
+   "w": 445,
+   "h": 24
+  },
+  "figmaNode": "4113:7365",
+  "bg": "#ffffff"
+ },
+ {
+  "specimen": "link/primary",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 40,
+   "y": 40,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/primary",
+  "state": "hover",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 170,
+   "y": 40,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/primary",
+  "state": "focus",
+  "target": "a",
+  "pad": 4,
+  "figma": {
+   "file": "link.png",
+   "x": 430,
+   "y": 40,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 40,
+   "y": 116,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary",
+  "state": "hover",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 170,
+   "y": 116,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary",
+  "state": "focus",
+  "target": "a",
+  "pad": 4,
+  "figma": {
+   "file": "link.png",
+   "x": 430,
+   "y": 116,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/tertiary",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 40,
+   "y": 268,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/tertiary",
+  "state": "hover",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 170,
+   "y": 268,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/tertiary",
+  "state": "focus",
+  "target": "a",
+  "pad": 4,
+  "figma": {
+   "file": "link.png",
+   "x": 430,
+   "y": 268,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/primary/disabled",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 560,
+   "y": 40,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary/dark",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 40,
+   "y": 192,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110",
+  "note": "dark surface: Figma crop flattened on the dark colour",
+  "bg": "#2b1224",
+  "flatten": "#2b1224"
+ },
+ {
+  "specimen": "list/dot",
+  "state": "default",
+  "figma": {
+   "file": "list.png",
+   "x": 20,
+   "y": 20,
+   "w": 616,
+   "h": 192
+  },
+  "figmaNode": "6221:32560",
+  "note": "soft/solid: Figma globe glyph, app school"
+ },
+ {
+  "specimen": "list/check",
+  "state": "default",
+  "figma": {
+   "file": "list.png",
+   "x": 684,
+   "y": 20,
+   "w": 616,
+   "h": 192
+  },
+  "figmaNode": "6221:32560",
+  "note": "soft/solid: Figma globe glyph, app school"
+ },
+ {
+  "specimen": "rating/5/sm",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 24,
+   "y": 24,
+   "w": 88,
+   "h": 16
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "rating/4.5/sm",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 184,
+   "y": 24,
+   "w": 88,
+   "h": 16
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "rating/4/sm",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 344,
+   "y": 24,
+   "w": 88,
+   "h": 16
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "rating/5/md",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 24,
+   "y": 72,
+   "w": 108,
+   "h": 20
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "rating/4.5/md",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 184,
+   "y": 72,
+   "w": 108,
+   "h": 20
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "rating/4/md",
+  "state": "default",
+  "bg": "#ffffff",
+  "figma": {
+   "file": "rating.png",
+   "x": 344,
+   "y": 72,
+   "w": 108,
+   "h": 20
+  },
+  "figmaNode": "6236:34984",
+  "target": "[data-slot=rating-stars]",
+  "clip": "target",
+  "note": "Figma draws the stars only: the crop is the group of stars (a rating below 5 also shows its score, owner decision of 2026-12-04)"
+ },
+ {
+  "specimen": "select/figma-content",
+  "state": "open",
+  "scope": "page",
+  "clip": "target",
+  "trigger": "[role=combobox]",
+  "hover": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "popup": "[data-slot=select-content][data-open]",
+  "target": "[data-slot=select-content][data-open]",
+  "pad": 20,
+  "figma": {
+   "file": "select-content.png",
+   "x": 20,
+   "y": 20,
+   "w": 374,
+   "h": 152
+  },
+  "figmaNode": "6274:42804",
+  "note": "Select / Content incl. its drop shadow (0 8 24 −4 at 10 %, a custom effect of the Figma component); item 3 hovered = highlighted, item 2 = selected",
+  "name": "select-list__popup--open"
+ },
+ {
+  "specimen": "select/figma-content",
+  "state": "open",
+  "scope": "page",
+  "clip": "target",
+  "trigger": "[role=combobox]",
+  "hover": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "popup": "[data-slot=select-content][data-open]",
+  "target": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(1)",
+  "figma": {
+   "file": "select-item.png",
+   "x": 24,
+   "y": 24,
+   "w": 356,
+   "h": 32
+  },
+  "figmaNode": "6274:42803",
+  "note": "Select / Item 6274:42803; Figma has no focus state for the option (outline added for keyboard users, see spec ch. 5) · state=default",
+  "name": "select-list__item-default--open"
+ },
+ {
+  "specimen": "select/figma-content",
+  "state": "open",
+  "scope": "page",
+  "clip": "target",
+  "trigger": "[role=combobox]",
+  "hover": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "popup": "[data-slot=select-content][data-open]",
+  "target": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "figma": {
+   "file": "select-item.png",
+   "x": 24,
+   "y": 80,
+   "w": 356,
+   "h": 32
+  },
+  "figmaNode": "6274:42803",
+  "note": "Select / Item 6274:42803; Figma has no focus state for the option (outline added for keyboard users, see spec ch. 5) · state=highlighted (hover)",
+  "name": "select-list__item-highlighted--open"
+ },
+ {
+  "specimen": "select/figma-content",
+  "state": "open",
+  "scope": "page",
+  "clip": "target",
+  "trigger": "[role=combobox]",
+  "hover": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "popup": "[data-slot=select-content][data-open]",
+  "target": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(2)",
+  "figma": {
+   "file": "select-item.png",
+   "x": 24,
+   "y": 136,
+   "w": 356,
+   "h": 32
+  },
+  "figmaNode": "6274:42803",
+  "note": "Select / Item 6274:42803; Figma has no focus state for the option (outline added for keyboard users, see spec ch. 5) · state=selected",
+  "name": "select-list__item-selected--open"
+ },
+ {
+  "specimen": "select/with-disabled-item",
+  "state": "open",
+  "scope": "page",
+  "clip": "target",
+  "trigger": "[role=combobox]",
+  "popup": "[data-slot=select-content][data-open]",
+  "target": "[data-slot=select-content][data-open] [data-slot=select-item]:nth-child(3)",
+  "figma": {
+   "file": "select-item.png",
+   "x": 24,
+   "y": 192,
+   "w": 356,
+   "h": 32
+  },
+  "figmaNode": "6274:42803",
+  "note": "Select / Item 6274:42803; Figma has no focus state for the option (outline added for keyboard users, see spec ch. 5) · state=disabled",
+  "name": "select-list__item-disabled--open"
+ },
+ {
+  "specimen": "list/horizontal-dot",
+  "state": "default",
+  "figma": {
+   "file": "list.png",
+   "x": 20,
+   "y": 231,
+   "w": 523,
+   "h": 69
+  },
+  "figmaNode": "6221:32560",
+  "note": "type=default, direction=horizontal: 1 px separator, 8 px, rows 24 px with 12 px gap, columns 20 px"
+ },
+ {
+  "specimen": "list/horizontal-check",
+  "state": "default",
+  "figma": {
+   "file": "list.png",
+   "x": 591,
+   "y": 231,
+   "w": 523,
+   "h": 60
+  },
+  "figmaNode": "6221:32560",
+  "note": "type=check, direction=horizontal: no separator, columns 16 px, rows 12 px"
+ },
+ {
+  "specimen": "accordion/light/closed",
+  "state": "hover",
+  "target": "[data-slot=accordion-item]",
+  "figma": {
+   "file": "accordion.png",
+   "x": 25,
+   "y": 352,
+   "w": 988,
+   "h": 120
+  },
+  "figmaNode": "6516:68391",
+  "note": "Figma theme=light, state=hover also has effect style shadow/md outside this crop (the Figma frame is black, so a wider crop would not show it): asserted as a computed style in e2e"
+ },
+ {
+  "specimen": "accordion/light/open",
+  "state": "hover",
+  "target": "[data-slot=accordion-item]",
+  "figma": {
+   "file": "accordion.png",
+   "x": 25,
+   "y": 496,
+   "w": 988,
+   "h": 160
+  },
+  "figmaNode": "6516:68391",
+  "note": "Figma theme=light, state=hover also has effect style shadow/md outside this crop (the Figma frame is black, so a wider crop would not show it): asserted as a computed style in e2e"
+ },
+ {
+  "specimen": "accordion/dark/open",
+  "state": "hover",
+  "target": "[data-slot=accordion-item]",
+  "figma": {
+   "file": "accordion.png",
+   "x": 1037,
+   "y": 496,
+   "w": 988,
+   "h": 160
+  },
+  "figmaNode": "6516:68391"
+ },
+ {
+  "specimen": "checkbox/indeterminate",
+  "state": "hover",
+  "target": "[role=checkbox]",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 253,
+   "y": 128,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/true",
+  "state": "hover",
+  "target": "[role=radio]",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 253,
+   "y": 232,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/true",
+  "state": "focus",
+  "target": "[role=checkbox]",
+  "pad": 4,
+  "figma": {
+   "file": "checkbox.png",
+   "x": 482,
+   "y": 76,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/indeterminate",
+  "state": "focus",
+  "target": "[role=checkbox]",
+  "pad": 4,
+  "figma": {
+   "file": "checkbox.png",
+   "x": 482,
+   "y": 128,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/false",
+  "state": "focus",
+  "target": "[role=radio]",
+  "pad": 4,
+  "figma": {
+   "file": "checkbox.png",
+   "x": 482,
+   "y": 180,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/true-invalid",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 711,
+   "y": 76,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/indeterminate-invalid",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 711,
+   "y": 128,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/invalid",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 711,
+   "y": 180,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/true-invalid",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 711,
+   "y": 232,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "checkbox/indeterminate-disabled",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 940,
+   "y": 128,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "radio/true-disabled",
+  "state": "default",
+  "figma": {
+   "file": "checkbox.png",
+   "x": 940,
+   "y": 232,
+   "w": 186,
+   "h": 20
+  },
+  "figmaNode": "6511:62798"
+ },
+ {
+  "specimen": "link/primary",
+  "state": "active",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 300,
+   "y": 40,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary",
+  "state": "active",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 300,
+   "y": 116,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary/disabled",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 560,
+   "y": 116,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/secondary/dark",
+  "state": "hover",
+  "target": "a",
+  "bg": "#2b1224",
+  "flatten": "#2b1224",
+  "figma": {
+   "file": "link.png",
+   "x": 170,
+   "y": 192,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110",
+  "note": "dark surface: Figma crop flattened on the dark colour"
+ },
+ {
+  "specimen": "link/secondary/dark",
+  "state": "focus",
+  "target": "a",
+  "pad": 4,
+  "bg": "#2b1224",
+  "flatten": "#2b1224",
+  "figma": {
+   "file": "link.png",
+   "x": 430,
+   "y": 192,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110",
+  "note": "dark surface: Figma crop flattened on the dark colour"
+ },
+ {
+  "specimen": "link/secondary/dark",
+  "state": "active",
+  "target": "a",
+  "bg": "#2b1224",
+  "flatten": "#2b1224",
+  "figma": {
+   "file": "link.png",
+   "x": 300,
+   "y": 192,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110",
+  "note": "dark surface: Figma crop flattened on the dark colour"
+ },
+ {
+  "specimen": "link/secondary/dark/disabled",
+  "state": "default",
+  "bg": "#2b1224",
+  "flatten": "#2b1224",
+  "figma": {
+   "file": "link.png",
+   "x": 560,
+   "y": 192,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110",
+  "note": "dark surface: Figma crop flattened on the dark colour"
+ },
+ {
+  "specimen": "link/tertiary",
+  "state": "active",
+  "target": "a",
+  "figma": {
+   "file": "link.png",
+   "x": 300,
+   "y": 268,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "link/tertiary/disabled",
+  "state": "default",
+  "figma": {
+   "file": "link.png",
+   "x": 560,
+   "y": 268,
+   "w": 63,
+   "h": 26
+  },
+  "figmaNode": "4310:11110"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "name": "tabs__desktop-active-2--default",
+  "click": "[role=tab]:nth-child(2)",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 92,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "name": "tabs__desktop-active-3--default",
+  "click": "[role=tab]:nth-child(3)",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 164,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "name": "tabs__desktop-active-4--default",
+  "click": "[role=tab]:nth-child(4)",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 236,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "name": "tabs__desktop-active-5--default",
+  "click": "[role=tab]:nth-child(5)",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 308,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "tabs/desktop",
+  "state": "default",
+  "name": "tabs__desktop-active-6--default",
+  "click": "[role=tab]:nth-child(6)",
+  "figma": {
+   "file": "tabs.png",
+   "x": 20,
+   "y": 380,
+   "w": 807,
+   "h": 48
+  },
+  "figmaNode": "5299:117852"
+ },
+ {
+  "specimen": "link-list/light",
+  "state": "default",
+  "figma": {
+   "file": "link-list.png",
+   "x": 24,
+   "y": 24,
+   "w": 185,
+   "h": 162
+  },
+  "figmaNode": "6250:38274",
+  "note": "Link List surface=light: title + five primary links with the chevron; labels as in Figma"
+ },
+ {
+  "specimen": "link-list/dark",
+  "state": "default",
+  "figma": {
+   "file": "link-list.png",
+   "x": 283,
+   "y": 24,
+   "w": 183,
+   "h": 162
+  },
+  "figmaNode": "6250:38274",
+  "note": "Link List surface=dark: secondary links for dark surfaces; Figma crop flattened on the dark colour",
+  "bg": "#2b1224",
+  "flatten": "#2b1224"
+ },
+ {
+  "specimen": "separator/horizontal",
+  "state": "default",
+  "figma": {
+   "file": "separator.png",
+   "x": 24,
+   "y": 48,
+   "w": 320,
+   "h": 1
+  },
+  "figmaNode": "6207:32535"
+ },
+ {
+  "specimen": "separator/vertical",
+  "state": "default",
+  "figma": {
+   "file": "separator.png",
+   "x": 368,
+   "y": 24,
+   "w": 1,
+   "h": 48
+  },
+  "figmaNode": "6207:32535"
+ },
+ {
+  "specimen": "select/default",
+  "state": "open",
+  "trigger": "[role=combobox]",
+  "target": "[role=combobox]",
+  "popup": "[data-slot=select-content][data-open]",
+  "clip": "target",
+  "note": "No pixel comparison possible: Figma state=open (6274:42767) is the focus look (1 px color/ring border + 3 px halo, pre-D1), which D1 replaced by the Button ring for fields, and with item alignment (Base UI default) the list covers the trigger on desktop. The open trigger keeps component/input/border-hover; whether it should take the D1 ring is an owner decision (report, stage 2)",
+  "name": "select__open--default",
+  "figma": null
+ }
+]

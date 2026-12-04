@@ -1,0 +1,50 @@
+[
+ {
+  "reason": "No Figma set for overlays: Dialog, Sheet and NavigationMenu get their look with the lightbox (stage 9) and the header (stage 4); focus trap, Esc, focus return and long content are asserted in e2e",
+  "specimens": [
+   "dialog/trigger",
+   "dialog/long",
+   "sheet/trigger",
+   "sheet/long",
+   "navigation-menu/default"
+  ]
+ },
+ {
+  "reason": "Edge case or composition of a compared component (long text, wrapping, an extra property): Figma defines no such variant; the behaviour is asserted in unit and e2e tests",
+  "specimens": [
+   "accordion/faq",
+   "badge/dot-left",
+   "badge/eyebrow",
+   "badge/link",
+   "badge/long",
+   "breadcrumb/narrow",
+   "button/long-label",
+   "button/submit",
+   "button-link/primary",
+   "card/footer",
+   "card/minimal",
+   "field/long-label",
+   "input/no-placeholder",
+   "link/icon",
+   "link-list/heading",
+   "link-list/untitled",
+   "list/dividers",
+   "radio/group",
+   "rating/label",
+   "rating/partial-default",
+   "select/selected",
+   "tabs/with-panels"
+  ]
+ },
+ {
+  "reason": "Button with icons: the show-left-icon and show-right-icon properties of the Figma variants that are compared with their labels; the icon is 24 px in every variant",
+  "specimens": [
+   "button/ghost/dark/icons",
+   "button/ghost/light/icons",
+   "button/primary/dark/icons",
+   "button/primary/light/icons",
+   "button/secondary/dark/icons",
+   "button/secondary/light/icons"
+  ]
+ }
+]
